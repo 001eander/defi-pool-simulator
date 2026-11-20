@@ -1,0 +1,7 @@
+# Simio 模型走 Git LFS；-text 禁止行尾转换，避免模型字节被改写
+*.spfx filter=lfs diff=lfs merge=lfs -text
+
+# 归档的输入、结果与验证文件必须保持原始字节：
+# 仓库启用 core.autocrlf=input，若按文本处理会把 CRLF 改成 LF，导致 SHA256 校验失败
+simio/**/*.csv -text
+simio/**/*.json -text

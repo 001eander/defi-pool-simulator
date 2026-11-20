@@ -13,6 +13,17 @@ uv run pytest    # 运行测试
 
 源码位于 `src/defi_pool_simulator/`。
 
+## 两种建模实现
+
+本案例用两条路线建模同一系统，共用同一份参数与随机事件日历：
+
+| 路线 | 位置 | 说明 |
+| --- | --- | --- |
+| Python（salabim） | `src/defi_pool_simulator/`、`tests/` | 规范实现与数值参考，可在 macOS/Linux 直接运行 |
+| Simio（原生功能对象） | `simio/` | 完整流程模型、输入日历、10 组基准结果与验证记录；模型需 Windows + Simio 运行，`.spfx` 由 Git LFS 管理 |
+
+Simio 只接收到达时刻与随机属性，金融状态由模型独立重算；其 10 组结果与 Python reference 的 28 项公共指标在容差内一致。详见 [`simio/README.md`](simio/README.md) 与 [ADR-0001](docs/adr/0001-dual-implementation-python-simio.md)。
+
 ## 仿真模型
 
 第2次课的概念模型已实现为 salabim 离散事件模型，时间单位为小时。同刻事件按「外部价格 > LP 操作 > 交易」排序；交易与 LP 操作服务时长为 0，不形成等待队列。三类交易规模均按参数表使用离散均匀分布，默认基准随机种子为 `20261026`。

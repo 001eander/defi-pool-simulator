@@ -20,8 +20,10 @@ Single-context 布局：根目录 `GLOSSARY.md` + `docs/adr/`。See `docs/agents
 
 ```text
 src/defi_pool_simulator/   仿真包源码（src 布局）
+simio/                     Simio 建模路线归档（模型、输入、结果、验证）
 tests/                     功能测试，随新功能开发建立
 scripts/                   课程文档处理脚本
+docs/adr/                  架构决策记录
 docs/agents/               Agent 工作流说明
 docs/diagrams/             流程图 Mermaid 源码与渲染图
 docs/*.docx                课程模板、案例材料与提交稿

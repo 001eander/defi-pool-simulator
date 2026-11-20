@@ -280,3 +280,7 @@ tmbootpicker.efi
 
 # 仿真输出
 results/
+
+# Simio 归档结果保留（不受上面的 results/ 规则影响）
+!simio/results/
+!simio/results/**

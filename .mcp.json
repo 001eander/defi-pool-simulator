@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "simio-desktop-interact": {
+      "type": "http",
+      "url": "http://localhost:51310"
+    },
+    "simio-documentation": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\Simio LLC\\Simio\\SimioDocsMcp\\SimioDocsMcp.exe",
+      "args": []
+    }
+  }
+}

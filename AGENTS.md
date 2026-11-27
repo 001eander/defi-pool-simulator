@@ -16,21 +16,16 @@ Issues 托管在 GitHub Issues，使用 `gh` CLI 读写。See `docs/agents/issue
 
 Single-context 布局：根目录 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain.md`.
 
-## 项目结构
+## Simio 建模
 
-```text
-src/defi_pool_simulator/   仿真包源码（src 布局）
-simio/                     Simio 建模路线归档（模型、输入、结果、验证）
-tests/                     功能测试，随新功能开发建立
-scripts/                   课程文档处理脚本
-docs/adr/                  架构决策记录
-docs/agents/               Agent 工作流说明
-docs/diagrams/             流程图 Mermaid 源码与渲染图
-docs/*.docx                课程模板、案例材料与提交稿
-pyproject.toml             依赖、ruff 与 mypy 配置
-.pre-commit-config.yaml    pre-commit 钩子（ruff、mypy）
-uv.lock                    依赖锁定
-```
+涉及 Simio 桌面软件的任何工作（建模、改模型、跑仿真、看结果）前，先完整阅读 `docs/agents/simio.md` 并遵循其中的指导。
+
+如果你是 Claude Code，你也可以直接使用 simio subagent。
+
+MCP 服务器在 `.mcp.json` 和 `.pi/mcp.json` 中配置：
+
+- `simio-desktop-interact`：通过 `http://localhost:51310` 操作已运行的 Simio 桌面程序
+- `simio-documentation`：查询 Simio 文档、建模概念与示例模型
 
 ## 测试
 

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "simio-desktop-interact": {
+      "type": "http",
+      "url": "http://localhost:51310",
+      "description": "Interact with the running Simio desktop app: inspect and modify models, tables, processes, and run results."
+    },
+    "simio-documentation": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\Simio LLC\\Simio\\SimioDocsMcp\\SimioDocsMcp.exe",
+      "args": [],
+      "description": "Search Simio documentation, modeling concepts, and example models."
+    }
+  }
+}

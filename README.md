@@ -20,9 +20,9 @@ uv run pytest    # 运行测试
 | 路线 | 位置 | 说明 |
 | --- | --- | --- |
 | Python（salabim） | `src/defi_pool_simulator/`、`tests/` | 规范实现与数值参考，可在 macOS/Linux 直接运行 |
-| Simio（原生功能对象） | `simio/` | 完整流程模型、输入日历、10 组基准结果与验证记录；模型需 Windows + Simio 运行，`.spfx` 由 Git LFS 管理 |
+| Simio（原生功能对象） | `simio/` | 完整流程模型、输入日历、10 组基准结果与验证记录，以及第 5 次课 8 方案全因子实验的逐次响应；模型需 Windows + Simio 运行，`.spfx` 由 Git LFS 管理 |
 
-Simio 只接收到达时刻与随机属性，金融状态由模型独立重算；其 10 组结果与 Python reference 的 28 项公共指标在容差内一致。详见 [`simio/README.md`](simio/README.md) 与 [ADR-0001](docs/adr/0001-dual-implementation-python-simio.md)。
+Simio 只接收到达时刻与随机属性，金融状态由模型独立重算；其 10 组结果与 Python reference 的 28 项公共指标在容差内一致。第 5 次课以 11-13 版为源模型扩展出 8 个实验方案，80 次运行结果归档在 `simio/results/lesson5/`。详见 [`simio/README.md`](simio/README.md) 与 [ADR-0001](docs/adr/0001-dual-implementation-python-simio.md)。
 
 ## 仿真模型
 

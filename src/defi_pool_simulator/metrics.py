@@ -1,8 +1,9 @@
 """逐次仿真指标累计、期末派生字段与小时快照。
 
-T1 只实现中立日历 + 普通成交 + LP 进出所需的基线指标。T3 会把
-``METRIC_COLUMNS`` 扩展到与 Simio 修订版逐次结果一致的完整 67 项
-（套利、固定份额对照、池级损益与资金核账）。
+T1 实现中立日历 + 普通成交 + LP 进出的基线指标；T2 增加套利指标
+（``ArbTrades``、``ArbNetProfitB``、``ArbGapNarrowed``、``ArbFeeMarketB``）。
+T3 会把 ``METRIC_COLUMNS`` 扩展到与 Simio 修订版逐次结果一致的完整 67 项
+（固定份额对照、池级损益与资金核账）。
 """
 
 from __future__ import annotations
@@ -13,7 +14,14 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from .amm import AddLiquidityResult, Direction, LiquidityPool, RemoveLiquidityResult, TradeQuote
+from .amm import (
+    AddLiquidityResult,
+    ArbitrageQuote,
+    Direction,
+    LiquidityPool,
+    RemoveLiquidityResult,
+    TradeQuote,
+)
 from .parameters import Scenario, SimulationParameters
 
 # T1 基线指标集合；T3 将扩展为完整 67 项，顺序与 Simio 结果 CSV 对齐。
@@ -44,6 +52,10 @@ METRIC_COLUMNS: tuple[str, ...] = (
     "QueueMean",
     "SwapNetA",
     "SwapNetB",
+    "ArbTrades",
+    "ArbNetProfitB",
+    "ArbGapNarrowed",
+    "ArbFeeMarketB",
     "LpInA",
     "LpInB",
     "LpOutA",
@@ -142,6 +154,26 @@ class MetricsRecorder:
         self.metrics["SwapNetA"] += delta_a
         self.metrics["SwapNetB"] += delta_b
 
+    # ---------- 套利 ----------
+
+    def record_arbitrage(
+        self,
+        quote: ArbitrageQuote,
+        delta_a: float,
+        delta_b: float,
+        external_price: float,
+        fixed_cost_b: float,
+    ) -> None:
+        """累计一笔套利成交；固定成本只影响净收益，不扣减池内储备。"""
+        fee_a = quote.fee if quote.direction is Direction.A_TO_B else 0.0
+        fee_b = quote.fee if quote.direction is Direction.B_TO_A else 0.0
+        self.metrics["ArbTrades"] += 1.0
+        self.metrics["ArbNetProfitB"] += quote.profit_b - fixed_cost_b
+        self.metrics["ArbGapNarrowed"] += 1.0
+        self.metrics["ArbFeeMarketB"] += external_price * fee_a + fee_b
+        self.metrics["SwapNetA"] += delta_a
+        self.metrics["SwapNetB"] += delta_b
+
     # ---------- LP 操作 ----------
 
     def record_lp_add(self, result: AddLiquidityResult, external_price: float) -> None:
@@ -192,9 +224,9 @@ class MetricsRecorder:
                 "passive_hold_b": passive_hold_b,
                 "passive_hold_shortfall_b": passive_hold_b - passive_share_b,
                 "passive_vs_hold_pct": 100.0 * (passive_share_b / passive_hold_b - 1.0),
-                # T1 没有套利与市场手续费分项；T2/T3 再填充。
-                "market_fee_b": 0.0,
-                "arb_trades": 0.0,
+                # T2 先记录套利手续费分项；普通订单分项由 T3 补全。
+                "market_fee_b": self.metrics["ArbFeeMarketB"],
+                "arb_trades": self.metrics["ArbTrades"],
                 "lp_net_income_b": (
                     pool_value_b - initial_value_b - self._lp_in_value_b + self._lp_out_value_b
                 ),

@@ -1,0 +1,1 @@
+﻿scenario,metric,unit,n_python,n_simio,python_mean,simio_mean,mean_diff,se,df,t_critical,ci95_low,ci95_high,delta,tost_p,equivalent,bh_adjusted_p,bh_reject

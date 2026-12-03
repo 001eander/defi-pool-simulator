@@ -32,6 +32,9 @@ dev = [
     "ruff>=0.17.2",
 ]
 
+[tool.pytest.ini_options]
+markers = ["alignment: 读取 Simio 归档结果的对齐测试"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

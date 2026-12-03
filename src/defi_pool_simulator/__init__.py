@@ -20,6 +20,7 @@ from .calendar import (
 from .metrics import METRIC_COLUMNS, MetricsRecorder, RunResult
 from .model import run_once
 from .parameters import (
+    ALL_SCENARIOS,
     CALENDAR_SEED_BASES,
     CONTROL_SCENARIOS,
     FORMAL_SCENARIOS,
@@ -40,6 +41,7 @@ from .runner import (
 __version__ = version("defi-pool-simulator")
 
 __all__ = [
+    "ALL_SCENARIOS",
     "AddLiquidityResult",
     "CALENDAR_SEED_BASES",
     "CONTROL_SCENARIOS",

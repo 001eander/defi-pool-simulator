@@ -1,0 +1,149 @@
+{
+  "spec_version": "1.0.0",
+  "calendar_mode": "common",
+  "calendar_set": "common",
+  "seeds": [
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261032,
+    20261033,
+    20261034,
+    20261035,
+    20261036,
+    20261037,
+    20261038,
+    20261039,
+    20261040,
+    20261041,
+    20261042,
+    20261043,
+    20261044,
+    20261045,
+    20261046,
+    20261047,
+    20261048,
+    20261049,
+    20261050,
+    20261051,
+    20261052,
+    20261053,
+    20261054,
+    20261055
+  ],
+  "run_ids": {
+    "20261026": 1,
+    "20261027": 2,
+    "20261028": 3,
+    "20261029": 4,
+    "20261030": 5,
+    "20261031": 6,
+    "20261032": 7,
+    "20261033": 8,
+    "20261034": 9,
+    "20261035": 10,
+    "20261036": 12,
+    "20261037": 13,
+    "20261038": 14,
+    "20261039": 15,
+    "20261040": 16,
+    "20261041": 17,
+    "20261042": 18,
+    "20261043": 19,
+    "20261044": 20,
+    "20261045": 21,
+    "20261046": 22,
+    "20261047": 23,
+    "20261048": 24,
+    "20261049": 25,
+    "20261050": 26,
+    "20261051": 27,
+    "20261052": 28,
+    "20261053": 29,
+    "20261054": 30,
+    "20261055": 31
+  },
+  "scenarios": [
+    {
+      "name": "S1",
+      "fee": 0.003,
+      "sigma": 0.02,
+      "mix_level": 0,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S2",
+      "fee": 0.003,
+      "sigma": 0.02,
+      "mix_level": 1,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S3",
+      "fee": 0.003,
+      "sigma": 0.05,
+      "mix_level": 0,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S4",
+      "fee": 0.003,
+      "sigma": 0.05,
+      "mix_level": 1,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S5",
+      "fee": 0.005,
+      "sigma": 0.02,
+      "mix_level": 0,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S6",
+      "fee": 0.005,
+      "sigma": 0.02,
+      "mix_level": 1,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S7",
+      "fee": 0.005,
+      "sigma": 0.05,
+      "mix_level": 0,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "S8",
+      "fee": 0.005,
+      "sigma": 0.05,
+      "mix_level": 1,
+      "arbitrage_enabled": true
+    },
+    {
+      "name": "ArbOffS1",
+      "fee": 0.003,
+      "sigma": 0.02,
+      "mix_level": 0,
+      "arbitrage_enabled": false
+    },
+    {
+      "name": "ArbOffS3",
+      "fee": 0.003,
+      "sigma": 0.05,
+      "mix_level": 0,
+      "arbitrage_enabled": false
+    }
+  ],
+  "duration_hours": 168,
+  "slippage_tolerance": 0.03,
+  "arbitrage_fixed_cost_b": 25.0,
+  "snapshot_rows": 50700,
+  "results_sha256": "95695362e52f5335642a502ff582ffacf2c7b6e53c2bde914f71be368d4d1a57",
+  "rows": 300,
+  "seed_semantics": "calendar label",
+  "seed_semantics_note": "种子是日历标签，不是引擎随机数种子；组件内部不抽样"
+}

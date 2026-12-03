@@ -127,8 +127,10 @@ CONTROL_SCENARIOS: tuple[Scenario, ...] = (
     Scenario("ArbOffS3", 0.003, 0.05, 0, arbitrage_enabled=False),
 )
 
+ALL_SCENARIOS: tuple[Scenario, ...] = (*FORMAL_SCENARIOS, *CONTROL_SCENARIOS)
+
 SCENARIOS_BY_NAME: dict[str, Scenario] = {
-    scenario.name: scenario for scenario in (*FORMAL_SCENARIOS, *CONTROL_SCENARIOS)
+    scenario.name: scenario for scenario in ALL_SCENARIOS
 }
 
 

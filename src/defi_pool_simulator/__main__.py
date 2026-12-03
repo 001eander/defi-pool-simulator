@@ -30,7 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--scenarios",
         default="S1",
-        help="逗号分隔的方案名，例如 S1 或 S1,S2",
+        help="逗号分隔的方案名或 all，例如 S1、S1,S2 或 all",
     )
     run.add_argument(
         "--seeds",

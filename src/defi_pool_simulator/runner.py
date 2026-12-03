@@ -15,6 +15,7 @@ from .calendar import build_calendar
 from .metrics import METRIC_COLUMNS, RunResult
 from .model import run_once
 from .parameters import (
+    ALL_SCENARIOS,
     DEFAULT_PARAMETERS,
     FORMAL_SCENARIOS,
     SCENARIOS_BY_NAME,
@@ -243,7 +244,9 @@ def scenario_by_name(name: str) -> Scenario:
 
 
 def parse_scenario_names(spec: str) -> tuple[Scenario, ...]:
-    """把逗号分隔的方案名解析为方案对象。"""
+    """把 ``all`` 或逗号分隔的方案名解析为方案对象。"""
+    if spec.strip().lower() == "all":
+        return ALL_SCENARIOS
     names = [name.strip() for name in spec.split(",") if name.strip()]
     if not names:
         raise ValueError("至少需要一个方案名")

@@ -36,9 +36,9 @@
     "RemoveInputs": 1696,
     "MarketInputs": 5070
   },
-  "exported_at": "2026-12-03T16:53:50+00:00",
+  "exported_at": "2026-12-03T23:26:46+00:00",
   "operator": "陶唐",
   "seed_semantics": "seed 是日历标签（calendar label），不是 Simio 随机数种子",
-  "results_sha256": "3a14b3692951a6d2d0a8e5ced41945ae7733e7006dca27f8495e612d345a45cb",
+  "results_sha256": "0d5bc550c4f1b27383b249218ec2674ac8fcfccaf15019d060c9cbef26e68ed3",
   "results_rows": 300
 }

@@ -45,6 +45,16 @@ def _archive_metrics() -> list[str]:
     return metrics
 
 
+def _extreme_row(scenario: str) -> str:
+    """返回 §7 极端值表中指定场景的整行。"""
+    text = _read_spec()
+    section = text[text.index("## 7.") : text.index("## 8.")]
+    for line in section.splitlines():
+        if line.startswith(f"| {scenario} |"):
+            return line
+    raise AssertionError(f"§7 缺少极端值场景 {scenario}")
+
+
 def test_spec_covers_required_sections_and_terms() -> None:
     text = _read_spec()
     missing = [term for term in REQUIRED_TERMS if term not in text]
@@ -71,3 +81,24 @@ def test_adr_records_single_source_and_read_only_acceptance() -> None:
     assert "唯一真相" in text
     assert "pytest 只读结果文件" in text
     assert "统计等价" in text
+
+
+def test_x4_keeps_one_share_and_proportional_reserves() -> None:
+    """修订版不能把储备归零：超额撤出必须保留 1 份份额与 1/s 比例的储备。"""
+    row = _extreme_row("X4")
+
+    assert "Shares == 1" in row
+    assert "x0/s0" in row
+    assert "y0/s0" in row
+    assert "不允许" in row and "归零" in row
+    assert "x = y = 0" not in row
+    assert "StockReject = 1" not in row
+
+
+def test_boundary_extremes_use_epsilon_and_price_floor() -> None:
+    """3% 与 25 B 边界用 ε 避开浮点相等，价格极值写明 1e-9 钳制下限。"""
+    for scenario in ("X3", "X9"):
+        row = _extreme_row(scenario)
+        assert "ε = 1e-9" in row, f"{scenario} 未用 ε 避免浮点相等歧义"
+
+    assert "1e-9" in _extreme_row("X6")

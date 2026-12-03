@@ -183,9 +183,13 @@ def write_outputs(experiment: ExperimentResult, output_dir: str | Path) -> None:
     experiment.snapshots.to_csv(snapshots_path, index=False, encoding="utf-8-sig")
     experiment.summary.to_csv(summary_path, index=False, encoding="utf-8-sig")
 
+    calendar_mode = (
+        "common" if experiment.calendar_set is CalendarSet.COMMON else "independent"
+    )
     manifest = {
-        "spec_version": "t1-baseline",
-        "calendar_mode": experiment.calendar_set.value,
+        "spec_version": "1.0.0",
+        "calendar_mode": calendar_mode,
+        "calendar_set": experiment.calendar_set.value,
         "seeds": list(experiment.seeds),
         "run_ids": {
             str(seed): experiment.parameters.run_id(seed, experiment.calendar_set)
@@ -209,7 +213,8 @@ def write_outputs(experiment: ExperimentResult, output_dir: str | Path) -> None:
         "snapshot_rows": len(experiment.snapshots),
         "results_sha256": hashlib.sha256(runs_path.read_bytes()).hexdigest(),
         "rows": len(experiment.runs_frame),
-        "seed_semantics": "种子是日历标签，不是引擎随机数种子；组件内部不抽样",
+        "seed_semantics": "calendar label",
+        "seed_semantics_note": "种子是日历标签，不是引擎随机数种子；组件内部不抽样",
     }
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"

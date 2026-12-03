@@ -1,0 +1,44 @@
+{
+  "spec_version": "1.0.0",
+  "model_file": "simio/model/DeFiPool_Revised_20261127.spfx",
+  "model_sha256": "34bab7bffd96bc1ecb9ce823e4bd3226aa27e77bc0c93735a66ccf8db13677a3",
+  "simio_version": "21.298.57236.0",
+  "calendar_mode": "common",
+  "calendar_seed_base": 20261026,
+  "calendar_set_sha256": "5b9dcdc4d2ce53b2983cec9a28a45878fd79cb89e7d801eef56f920f756b39c6",
+  "scenario_grid": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "ArbOffS1",
+    "ArbOffS3"
+  ],
+  "replication_counts": {
+    "S1": 1,
+    "S2": 1,
+    "S3": 1,
+    "S4": 1,
+    "S5": 1,
+    "S6": 1,
+    "S7": 1,
+    "S8": 1,
+    "ArbOffS1": 1,
+    "ArbOffS3": 1
+  },
+  "input_table_row_counts": {
+    "TradeInputs": 60503,
+    "AddInputs": 2522,
+    "RemoveInputs": 1696,
+    "MarketInputs": 5070
+  },
+  "exported_at": "2026-12-03T16:53:50+00:00",
+  "operator": "陶唐",
+  "seed_semantics": "seed 是日历标签（calendar label），不是 Simio 随机数种子",
+  "results_sha256": "3a14b3692951a6d2d0a8e5ced41945ae7733e7006dca27f8495e612d345a45cb",
+  "results_rows": 300
+}

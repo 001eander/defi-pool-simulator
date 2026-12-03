@@ -1,37 +1,73 @@
-"""命令行入口：运行基准情景并输出 CSV 结果。"""
+"""命令行入口：``python -m defi_pool_simulator run ...``。"""
 
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 from pathlib import Path
 
-from .parameters import SimulationParameters
-from .runner import key_means, run_replications, write_outputs
+from .parameters import DEFAULT_PARAMETERS, CalendarSet
+from .runner import (
+    key_means,
+    parse_scenario_names,
+    parse_seed_spec,
+    run_experiment,
+    write_outputs,
+)
 
 
-def main() -> None:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="DeFi 流动性池离散事件仿真")
-    parser.add_argument("--replications", type=int, default=10, help="重复仿真次数")
-    parser.add_argument("--seed", type=int, default=20261026, help="基准随机种子")
-    parser.add_argument("--output-dir", type=Path, default=Path("results"), help="结果输出目录")
-    parser.add_argument("--fee-rate", type=float, default=None, help="覆盖手续费率，例如 0.005")
-    parser.add_argument("--price-sigma", type=float, default=None, help="覆盖每小时价格波动率")
-    parser.add_argument("--duration-hours", type=float, default=None, help="覆盖仿真时长")
-    args = parser.parse_args()
+    subparsers = parser.add_subparsers(dest="command", required=True)
 
-    defaults = SimulationParameters()
-    params = SimulationParameters(
-        duration_hours=(
-            defaults.duration_hours if args.duration_hours is None else args.duration_hours
-        ),
-        fee_rate=defaults.fee_rate if args.fee_rate is None else args.fee_rate,
-        price_sigma=defaults.price_sigma if args.price_sigma is None else args.price_sigma,
+    run = subparsers.add_parser("run", help="按方案 × 日历运行实验并写出结果")
+    run.add_argument(
+        "--calendar",
+        choices=[item.value for item in CalendarSet],
+        default=CalendarSet.COMMON.value,
+        help="日历集合：共同 / Python 独立 / Simio 独立",
     )
-    aggregate = run_replications(params, replications=args.replications, seed=args.seed)
-    write_outputs(aggregate, args.output_dir)
+    run.add_argument(
+        "--scenarios",
+        default="S1",
+        help="逗号分隔的方案名，例如 S1 或 S1,S2",
+    )
+    run.add_argument(
+        "--seeds",
+        default="all",
+        help="逗号分隔的种子标签或 RunID；all 表示整个日历集合",
+    )
+    run.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("results"),
+        help="结果输出目录",
+    )
+    return parser
 
-    print(f"重复次数：{args.replications}")
-    for name, value in key_means(aggregate).items():
+
+def main(argv: Sequence[str] | None = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command != "run":  # pragma: no cover - argparse 已限制
+        parser.error(f"未知命令 {args.command}")
+
+    calendar_set = CalendarSet(args.calendar)
+    params = DEFAULT_PARAMETERS
+    scenarios = parse_scenario_names(args.scenarios)
+    seeds = parse_seed_spec(args.seeds, calendar_set, params)
+    experiment = run_experiment(
+        scenarios=scenarios,
+        seeds=seeds,
+        calendar_set=calendar_set,
+        params=params,
+    )
+    write_outputs(experiment, args.output_dir)
+
+    print(f"日历集合：{calendar_set.value}")
+    print(f"方案：{', '.join(scenario.name for scenario in scenarios)}")
+    print(f"种子数：{len(seeds)}")
+    for name, value in key_means(experiment).items():
         print(f"{name}: {value:.4f}")
     print(f"结果目录：{args.output_dir}")
 

@@ -1,31 +1,63 @@
-"""参数校验与交易类型抽样测试。"""
+"""日历种子集合、RunID 映射与方案网格的行为测试。"""
 
 import pytest
 
-from defi_pool_simulator.parameters import SimulationParameters, TradeType
+from defi_pool_simulator.parameters import (
+    CALENDAR_SEED_BASES,
+    FORMAL_SCENARIOS,
+    CalendarSet,
+    SimulationParameters,
+    seeds_for,
+)
 
 
-def test_trade_type_sampling_follows_cumulative_probabilities() -> None:
+def test_calendar_seed_sets_cover_three_disjoint_blocks() -> None:
+    common = seeds_for(CalendarSet.COMMON)
+    python = seeds_for(CalendarSet.PYTHON_INDEPENDENT)
+    simio = seeds_for(CalendarSet.SIMIO_INDEPENDENT)
+
+    assert common == tuple(range(20261026, 20261026 + 30))
+    assert python == tuple(range(20271026, 20271026 + 30))
+    assert simio == tuple(range(20281026, 20281026 + 30))
+    assert not set(common) & set(python)
+    assert not set(common) & set(simio)
+    assert not set(python) & set(simio)
+    assert CALENDAR_SEED_BASES[CalendarSet.COMMON] == 20261026
+
+
+def test_common_run_ids_skip_the_historical_boundary_calendar() -> None:
     params = SimulationParameters()
 
-    assert params.sample_trade_type(0.0).code == "small"
-    assert params.sample_trade_type(0.599).code == "small"
-    assert params.sample_trade_type(0.6).code == "medium"
-    assert params.sample_trade_type(0.899).code == "medium"
-    assert params.sample_trade_type(0.9).code == "large"
-    assert params.sample_trade_type(0.999_999).code == "large"
+    run_ids = [params.run_id(seed, CalendarSet.COMMON) for seed in seeds_for(CalendarSet.COMMON)]
+
+    assert run_ids == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, *range(12, 32)]
 
 
-def test_rejects_trade_probabilities_that_do_not_sum_to_one() -> None:
-    trade_types = (
-        TradeType("small", "小额", 0.5, 100.0, 1_000.0, 0.01),
-        TradeType("large", "大额", 0.3, 10_000.0, 50_000.0, 0.05),
-    )
+def test_independent_calendar_run_ids_stay_one_to_thirty() -> None:
+    params = SimulationParameters()
 
-    with pytest.raises(ValueError, match="概率之和"):
-        SimulationParameters(trade_types=trade_types)
+    for calendar_set in (CalendarSet.PYTHON_INDEPENDENT, CalendarSet.SIMIO_INDEPENDENT):
+        run_ids = [params.run_id(seed, calendar_set) for seed in seeds_for(calendar_set)]
+        assert run_ids == list(range(1, 31))
 
 
-def test_rejects_invalid_lp_amount_range() -> None:
-    with pytest.raises(ValueError, match="LP 添加规模区间"):
-        SimulationParameters(lp_add_amount_a=(100_000, 10_000))
+def test_run_id_rejects_a_seed_from_another_calendar_set() -> None:
+    params = SimulationParameters()
+
+    with pytest.raises(ValueError, match="不属于"):
+        params.run_id(20271026, CalendarSet.COMMON)
+    with pytest.raises(ValueError, match="不属于"):
+        params.run_id(20261026, CalendarSet.PYTHON_INDEPENDENT)
+
+
+def test_formal_scenarios_are_the_complete_two_by_two_by_two_grid() -> None:
+    grid = {(scenario.fee, scenario.sigma, scenario.mix_level) for scenario in FORMAL_SCENARIOS}
+
+    assert len(FORMAL_SCENARIOS) == 8
+    assert grid == {
+        (fee, sigma, mix)
+        for fee in (0.003, 0.005)
+        for sigma in (0.02, 0.05)
+        for mix in (0, 1)
+    }
+    assert all(scenario.arbitrage_enabled for scenario in FORMAL_SCENARIOS)

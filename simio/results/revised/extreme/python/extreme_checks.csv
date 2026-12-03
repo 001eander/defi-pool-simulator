@@ -1,0 +1,88 @@
+﻿scenario,check,expected,actual,passed,kind
+X1,snapshots,169,169,True,invariant
+X2,snapshots,169,169,True,invariant
+X3,snapshots,169,169,True,invariant
+X4,snapshots,169,169,True,invariant
+X5,snapshots,169,169,True,invariant
+X6a,snapshots,169,169,True,invariant
+X6b,snapshots,169,169,True,invariant
+X7,snapshots,169,169,True,invariant
+X8base,snapshots,169,169,True,invariant
+X8mix,snapshots,169,169,True,invariant
+X9a,snapshots,169,169,True,invariant
+X9b,snapshots,169,169,True,invariant
+X10S1on,snapshots,169,169,True,invariant
+X10S1off,snapshots,169,169,True,invariant
+X10S3on,snapshots,169,169,True,invariant
+X10S3off,snapshots,169,169,True,invariant
+X1,success,1,1,True,categorical
+X1,slip_reject,0,0,True,categorical
+X1,stock_reject,0,0,True,categorical
+X1,slippage_near_zero,<= 1e-12,9.992007221626409e-16,True,interval
+X1,xy_product,<= 1e-12,0,True,interval
+X2,success,0,0,True,categorical
+X2,slip_reject,1,1,True,categorical
+X2,stock_reject,0,0,True,categorical
+X2,reserve_unchanged,"x0, y0","1000000, 2000000",True,invariant
+X2,slippage_above_tolerance,> 0.03,0.8334168755221387,True,interval
+X2,quote_output_below_reserve,< 2000000.0,1665831.244778613,True,interval
+X3,success,1,1,True,categorical
+X3,slip_reject,1,1,True,categorical
+X3,small_slippage_below_tolerance,<= 0.03,0.029999999000000055,True,interval
+X3,medium_slippage_above_tolerance,> 0.03,0.03000000100000011,True,interval
+X3,reserve_matches_out_formula,<= 1e-9,0,True,interval
+X4,shares_at_floor,1,1,True,categorical
+X4,lp_removes_one,1,1,True,categorical
+X4,lp_shortfall_positive,> 0,1010000,True,invariant
+X4,post_removal_reserves_proportional,<= 1e-9,0,True,interval
+X4,post_removal_shares_one,1,1,True,categorical
+X4,reserves_positive,"x > 0, y > 0","10100, 19802.5683931",True,invariant
+X4,reserve_errors,<= 1e-6,4.729372449219227e-11,True,interval
+X5,external_price_flat,2,2,True,categorical
+X5,arb_trades_zero,0,0,True,categorical
+X5,loss_zero,0,0,True,interval
+X5,theory_il_zero,0,0,True,interval
+X5,snapshots_flat,all == 2.0,all flat,True,invariant
+X6a,external_price_floor,>= 1e-9,1e-09,True,invariant
+X6a,external_price_expected,1e-09,1e-09,True,categorical
+X6a,theory_il_analytic,0.9999552786404724,0.9999552786404723,True,interval
+X6a,theory_il_high,0.9999 <= TheoryIL < 1,0.9999552786404723,True,interval
+X6a,ideal_pool_finite,"finite, >= 0",89.44271909999159,True,invariant
+X6a,passive_share_finite,"finite, >= 0",20000.00001,True,invariant
+X6a,reserves_positive,"x > 0, y > 0","1000000, 2000000",True,invariant
+X6b,external_price_floor,>= 1e-9,1000000000000,True,invariant
+X6b,external_price_expected,1000000000000,1000000000000,True,categorical
+X6b,theory_il_analytic,0.9999971715728753,0.9999971715728753,True,interval
+X6b,theory_il_high,0.9999 <= TheoryIL < 1,0.9999971715728753,True,interval
+X6b,ideal_pool_finite,"finite, >= 0",2828427124746.19,True,invariant
+X6b,passive_share_finite,"finite, >= 0",1.000000000002e+16,True,invariant
+X6b,reserves_positive,"x > 0, y > 0","1000000, 2000000",True,invariant
+X7,shares_at_floor,1,1,True,categorical
+X7,lp_removes_one,1,1,True,categorical
+X7,lp_skipped_one,1,1,True,categorical
+X7,second_removal_no_reserve_change,unchanged,"10000, 20000",True,invariant
+X7,lp_shortfall_accumulated,2010000,2010000,True,interval
+X7,reserve_errors,<= 1e-6,0,True,interval
+X8mix,nominal_totals_conserved,Amount == HighMixAmount,"{1: (4805489, 4805489), 2: (5389232, 5389232)}",True,invariant
+X8mix,large_count_formula,round(0.20 * N),"{1: (201, 201), 2: (219, 219)}",True,categorical
+X8mix,promoted_sizes_in_range,"[10000, 14000]",10010..13981,True,invariant
+X8base,order_demand_conserved,10194721,10194721,True,invariant
+X8base,order_demand_atob_conserved,4805489,4805489,True,invariant
+X8base,arrivals_conserved,2099,2099,True,invariant
+X9a,arb_trades_expected,0,0,True,categorical
+X9a,t0_no_arb,0,0,True,invariant
+X9a,external_price_at_target,2.0202064508387156,2.0202064508387156,True,categorical
+X9a,profit_boundary,< 25,24.999999998998646,True,interval
+X9a,at_most_one_per_hour,0 <= delta <= 1,0,True,invariant
+X9b,arb_trades_expected,1,1,True,categorical
+X9b,t0_no_arb,0,0,True,invariant
+X9b,external_price_at_target,2.020206450839284,2.020206450839284,True,categorical
+X9b,profit_boundary,> 25,25.000000000999535,True,interval
+X9b,at_most_one_per_hour,0 <= delta <= 1,1,True,invariant
+X9b,gap_narrowed,< 0.0202064508393,0.006039299257502684,True,interval
+X10S1on,arb_trades_positive,> 0,144,True,categorical
+X10S3on,arb_trades_positive,> 0,158,True,categorical
+X10S1off,arb_trades_zero,0,0,True,categorical
+X10S3off,arb_trades_zero,0,0,True,categorical
+X10S1off,off_volume_equal,9311215,9311215,True,invariant
+X10S1off,off_reserves_equal,"3235524.77784, 5972042.53256","3235524.77784, 5972042.53256",True,invariant

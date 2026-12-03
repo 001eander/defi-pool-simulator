@@ -1,0 +1,788 @@
+{
+  "pack": "extreme",
+  "spec_version": "1.0.0",
+  "duration_hours": 168,
+  "initial_reserve_a": 1000000.0,
+  "initial_reserve_b": 2000000.0,
+  "initial_shares": 100.0,
+  "epsilon": {
+    "slippage": 1e-09,
+    "arbitrage_profit": 1e-09,
+    "price_floor": 1e-09
+  },
+  "notes": [
+    "边界场景独立归档，不进入主实验均值/置信区间。",
+    "seed 是日历标签，不是 Simio 随机数种子。",
+    "X1 的 1e-9 与 X3 的小数订单要求 Amount 列支持实数。",
+    "X6 的 TheoryIL 下界使用 0.9999：p=1e12、初始价 2.0 时解析值为 0.99999717。"
+  ],
+  "scenarios": [
+    {
+      "name": "X1",
+      "x_id": "X1",
+      "run_id": 1,
+      "calendar_run": 1,
+      "experiment": "Revised_X1",
+      "description": "趋近零交易：费率 0，A→B 输入 1e-9 A。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.0,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 0.5,
+          "kind": "trade",
+          "amount_a": 1e-09,
+          "direction": 1,
+          "trade_class": 1
+        }
+      ],
+      "expected": [
+        {
+          "check": "success",
+          "kind": "categorical",
+          "expected": "Success = 1"
+        },
+        {
+          "check": "slip_reject",
+          "kind": "categorical",
+          "expected": "SlipReject = 0"
+        },
+        {
+          "check": "stock_reject",
+          "kind": "categorical",
+          "expected": "StockReject = 0"
+        },
+        {
+          "check": "slippage_near_zero",
+          "kind": "interval",
+          "expected": "|SmallAvgSlip| <= 1e-12"
+        },
+        {
+          "check": "xy_product",
+          "kind": "interval",
+          "expected": "|x*y - x0*y0| / (x0*y0) <= 1e-12"
+        }
+      ],
+      "metadata": {
+        "amount_a": 1e-09
+      }
+    },
+    {
+      "name": "X2",
+      "x_id": "X2",
+      "run_id": 2,
+      "calendar_run": 2,
+      "experiment": "Revised_X2",
+      "description": "超大输入：A→B 输入 5,000,000 A，大于初始 x。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 0.5,
+          "kind": "trade",
+          "amount_a": 5000000.0,
+          "direction": 1,
+          "trade_class": 3
+        }
+      ],
+      "expected": [
+        {
+          "check": "success",
+          "kind": "categorical",
+          "expected": "Success = 0"
+        },
+        {
+          "check": "slip_reject",
+          "kind": "categorical",
+          "expected": "SlipReject = 1"
+        },
+        {
+          "check": "reserve_unchanged",
+          "kind": "invariant",
+          "expected": "储备保持不变"
+        },
+        {
+          "check": "slippage_above_tolerance",
+          "kind": "interval",
+          "expected": "LargeAvgSlip > 0.03"
+        },
+        {
+          "check": "quote_output_below_reserve",
+          "kind": "interval",
+          "expected": "报价输出 < 原 y"
+        }
+      ],
+      "metadata": {
+        "amount_a": 5000000.0
+      }
+    },
+    {
+      "name": "X3",
+      "x_id": "X3",
+      "run_id": 3,
+      "calendar_run": 3,
+      "experiment": "Revised_X3",
+      "description": "3% 容忍度边界：费率 0，两笔 A→B 订单的滑点分别为 0.03-1e-9（成交）与 0.03+1e-9（拒绝）。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.0,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 0.5,
+          "kind": "trade",
+          "amount_a": 30927.83398873419,
+          "direction": 1,
+          "trade_class": 1
+        },
+        {
+          "time": 1.5,
+          "kind": "trade",
+          "amount_a": 31884.36709533425,
+          "direction": 1,
+          "trade_class": 2
+        }
+      ],
+      "expected": [
+        {
+          "check": "success",
+          "kind": "categorical",
+          "expected": "Success = 1"
+        },
+        {
+          "check": "slip_reject",
+          "kind": "categorical",
+          "expected": "SlipReject = 1"
+        },
+        {
+          "check": "small_slippage_below_tolerance",
+          "kind": "interval",
+          "expected": "SmallAvgSlip <= 0.03"
+        },
+        {
+          "check": "medium_slippage_above_tolerance",
+          "kind": "interval",
+          "expected": "MediumAvgSlip > 0.03"
+        },
+        {
+          "check": "reserve_matches_out_formula",
+          "kind": "interval",
+          "expected": "成交后储备与 out 公式相对误差 <= 1e-9"
+        }
+      ],
+      "metadata": {
+        "amount_fill": 30927.83398873419,
+        "amount_reject": 31884.36709533425,
+        "reserve_after_fill": 1030927.8339887342,
+        "fee": 0.0
+      }
+    },
+    {
+      "name": "X4",
+      "x_id": "X4",
+      "run_id": 4,
+      "calendar_run": 4,
+      "experiment": "Revised_X4",
+      "description": "超额撤出：远大于 x 的移除请求后保留 1 份，随后一笔普通订单。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 1.5,
+          "kind": "remove",
+          "amount_a": 2000000.0,
+          "direction": 0,
+          "trade_class": 0
+        },
+        {
+          "time": 2.5,
+          "kind": "trade",
+          "amount_a": 100.0,
+          "direction": 1,
+          "trade_class": 1
+        }
+      ],
+      "expected": [
+        {
+          "check": "shares_at_floor",
+          "kind": "categorical",
+          "expected": "Shares == 1"
+        },
+        {
+          "check": "lp_removes_one",
+          "kind": "categorical",
+          "expected": "LPRemoves = 1"
+        },
+        {
+          "check": "lp_shortfall_positive",
+          "kind": "invariant",
+          "expected": "LPShortfall > 0"
+        },
+        {
+          "check": "post_removal_reserves_proportional",
+          "kind": "interval",
+          "expected": "移除后 x = x0/s0、y = y0/s0，容差 1e-9"
+        },
+        {
+          "check": "post_removal_shares_one",
+          "kind": "categorical",
+          "expected": "移除后 Shares == 1"
+        },
+        {
+          "check": "reserves_positive",
+          "kind": "invariant",
+          "expected": "x > 0 且 y > 0（不出现 x=y=0）"
+        },
+        {
+          "check": "reserve_errors",
+          "kind": "interval",
+          "expected": "|ReserveErrorA/B| <= 1e-6"
+        }
+      ],
+      "metadata": {
+        "requested_a": 2000000.0,
+        "snapshot_time": 2.0
+      }
+    },
+    {
+      "name": "X5",
+      "x_id": "X5",
+      "run_id": 5,
+      "calendar_run": 5,
+      "experiment": "Revised_X5",
+      "description": "零波动率：平坦价格路径，套利开启。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 0.5,
+          "kind": "trade",
+          "amount_a": 100.0,
+          "direction": 1,
+          "trade_class": 1
+        }
+      ],
+      "expected": [
+        {
+          "check": "external_price_flat",
+          "kind": "categorical",
+          "expected": "ExternalPrice = 2.0"
+        },
+        {
+          "check": "arb_trades_zero",
+          "kind": "categorical",
+          "expected": "ArbTrades = 0"
+        },
+        {
+          "check": "loss_zero",
+          "kind": "interval",
+          "expected": "LossB = TheoryIL = 0"
+        },
+        {
+          "check": "snapshots_flat",
+          "kind": "invariant",
+          "expected": "169 条快照 external_price 恒为 2.0"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X6a",
+      "x_id": "X6",
+      "run_id": 6,
+      "calendar_run": 6,
+      "experiment": "Revised_X6a",
+      "description": "价格趋近下限：原始输入 1e-12 被钳制到 1e-9。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "external_price_floor",
+          "kind": "invariant",
+          "expected": "ExternalPrice >= 1e-9"
+        },
+        {
+          "check": "external_price_expected",
+          "kind": "categorical",
+          "expected": "ExternalPrice = 1e-9"
+        },
+        {
+          "check": "theory_il_analytic",
+          "kind": "interval",
+          "expected": "TheoryIL 与解析值相对误差 <= 1e-12"
+        },
+        {
+          "check": "theory_il_high",
+          "kind": "interval",
+          "expected": "0.9999 <= TheoryIL < 1"
+        },
+        {
+          "check": "ideal_pool_finite",
+          "kind": "invariant",
+          "expected": "IdealPoolB 有限且非负"
+        },
+        {
+          "check": "passive_share_finite",
+          "kind": "invariant",
+          "expected": "PassiveShareB 有限且非负"
+        },
+        {
+          "check": "reserves_positive",
+          "kind": "invariant",
+          "expected": "x > 0 且 y > 0"
+        }
+      ],
+      "metadata": {
+        "price": 1e-09,
+        "raw_input": 1e-12
+      }
+    },
+    {
+      "name": "X6b",
+      "x_id": "X6",
+      "run_id": 7,
+      "calendar_run": 7,
+      "experiment": "Revised_X6b",
+      "description": "价格极大值：外部价格 1e12。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "external_price_floor",
+          "kind": "invariant",
+          "expected": "ExternalPrice >= 1e-9"
+        },
+        {
+          "check": "external_price_expected",
+          "kind": "categorical",
+          "expected": "ExternalPrice = 1e12"
+        },
+        {
+          "check": "theory_il_analytic",
+          "kind": "interval",
+          "expected": "TheoryIL 与解析值相对误差 <= 1e-12"
+        },
+        {
+          "check": "theory_il_high",
+          "kind": "interval",
+          "expected": "0.9999 <= TheoryIL < 1"
+        },
+        {
+          "check": "ideal_pool_finite",
+          "kind": "invariant",
+          "expected": "IdealPoolB 有限且非负"
+        },
+        {
+          "check": "passive_share_finite",
+          "kind": "invariant",
+          "expected": "PassiveShareB 有限且非负"
+        },
+        {
+          "check": "reserves_positive",
+          "kind": "invariant",
+          "expected": "x > 0 且 y > 0"
+        }
+      ],
+      "metadata": {
+        "price": 1000000000000.0
+      }
+    },
+    {
+      "name": "X7",
+      "x_id": "X7",
+      "run_id": 8,
+      "calendar_run": 8,
+      "experiment": "Revised_X7",
+      "description": "份额下限后的再次撤出：第一次撤到 1 份，第二次被跳过。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [
+        {
+          "time": 1.5,
+          "kind": "remove",
+          "amount_a": 2000000.0,
+          "direction": 0,
+          "trade_class": 0
+        },
+        {
+          "time": 2.5,
+          "kind": "remove",
+          "amount_a": 1000000.0,
+          "direction": 0,
+          "trade_class": 0
+        }
+      ],
+      "expected": [
+        {
+          "check": "shares_at_floor",
+          "kind": "categorical",
+          "expected": "Shares == 1"
+        },
+        {
+          "check": "lp_removes_one",
+          "kind": "categorical",
+          "expected": "LPRemoves = 1"
+        },
+        {
+          "check": "lp_skipped_one",
+          "kind": "categorical",
+          "expected": "LPSkipped = 1"
+        },
+        {
+          "check": "second_removal_no_reserve_change",
+          "kind": "invariant",
+          "expected": "第二次移除前后储备不变"
+        },
+        {
+          "check": "lp_shortfall_accumulated",
+          "kind": "interval",
+          "expected": "LPShortfall = 第一次缺口 + 第二次请求量"
+        },
+        {
+          "check": "reserve_errors",
+          "kind": "interval",
+          "expected": "|ReserveErrorA/B| <= 1e-6"
+        }
+      ],
+      "metadata": {
+        "requested_first": 2000000.0,
+        "requested_second": 1000000.0,
+        "amount_removed_first": 990000.0
+      }
+    },
+    {
+      "name": "X8base",
+      "x_id": "X8",
+      "run_id": 9,
+      "calendar_run": 9,
+      "experiment": "Revised_X8base",
+      "description": "高大单守恒基准版：同一基准日历，HighLargeMix = 0。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "order_demand_conserved",
+          "kind": "invariant",
+          "expected": "base 与 mix 的 OrderDemandA 相等"
+        },
+        {
+          "check": "order_demand_atob_conserved",
+          "kind": "invariant",
+          "expected": "base 与 mix 的 OrderDemandAtoB 相等"
+        },
+        {
+          "check": "arrivals_conserved",
+          "kind": "invariant",
+          "expected": "base 与 mix 的 Arrivals 相等"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X8mix",
+      "x_id": "X8",
+      "run_id": 10,
+      "calendar_run": 10,
+      "experiment": "Revised_X8mix",
+      "description": "高大单守恒变换版：同一基准日历，HighLargeMix = 1。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 1,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "nominal_totals_conserved",
+          "kind": "invariant",
+          "expected": "每方向 Amount 与 HighMixAmount 总和相等"
+        },
+        {
+          "check": "large_count_formula",
+          "kind": "categorical",
+          "expected": "每方向大单数 = round(0.20 * N)"
+        },
+        {
+          "check": "promoted_sizes_in_range",
+          "kind": "invariant",
+          "expected": "被提升大单规模落在 [10000, 14000]"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X9a",
+      "x_id": "X9",
+      "run_id": 11,
+      "calendar_run": 11,
+      "experiment": "Revised_X9a",
+      "description": "套利固定成本边界：profit = 25 - 1e-9，不套利。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_expected",
+          "kind": "categorical",
+          "expected": "ArbTrades = 0"
+        },
+        {
+          "check": "t0_no_arb",
+          "kind": "invariant",
+          "expected": "t=0 不套利"
+        },
+        {
+          "check": "profit_boundary",
+          "kind": "interval",
+          "expected": "profit < 25 且 |profit-25| <= 1e-6"
+        },
+        {
+          "check": "at_most_one_per_hour",
+          "kind": "invariant",
+          "expected": "每小时至多一笔套利"
+        }
+      ],
+      "metadata": {
+        "profit_target": 24.999999999,
+        "price": 2.0202064508387156
+      }
+    },
+    {
+      "name": "X9b",
+      "x_id": "X9",
+      "run_id": 12,
+      "calendar_run": 12,
+      "experiment": "Revised_X9b",
+      "description": "套利固定成本边界：profit = 25 + 1e-9，执行一笔套利。",
+      "source": "custom extreme calendar",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_expected",
+          "kind": "categorical",
+          "expected": "ArbTrades = 1"
+        },
+        {
+          "check": "t0_no_arb",
+          "kind": "invariant",
+          "expected": "t=0 不套利"
+        },
+        {
+          "check": "profit_boundary",
+          "kind": "interval",
+          "expected": "profit > 25 且 |profit-25| <= 1e-6"
+        },
+        {
+          "check": "gap_narrowed",
+          "kind": "interval",
+          "expected": "执行后 |q-p| 严格小于执行前"
+        },
+        {
+          "check": "at_most_one_per_hour",
+          "kind": "invariant",
+          "expected": "每小时至多一笔套利"
+        }
+      ],
+      "metadata": {
+        "profit_target": 25.000000001,
+        "price": 2.020206450839284
+      }
+    },
+    {
+      "name": "X10S1on",
+      "x_id": "X10",
+      "run_id": 13,
+      "calendar_run": 13,
+      "experiment": "Revised_X10S1on",
+      "description": "关闭套利对照：同一标准日历，S1（低波动）套利开启。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_positive",
+          "kind": "categorical",
+          "expected": "ArbTrades > 0"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X10S1off",
+      "x_id": "X10",
+      "run_id": 14,
+      "calendar_run": 14,
+      "experiment": "Revised_X10S1off",
+      "description": "关闭套利对照：同一标准日历，S1（低波动）套利关闭。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 0,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_zero",
+          "kind": "categorical",
+          "expected": "ArbTrades = 0"
+        },
+        {
+          "check": "off_volume_equal",
+          "kind": "invariant",
+          "expected": "S1 与 S3 关闭套利时 VolumeA 相等"
+        },
+        {
+          "check": "off_reserves_equal",
+          "kind": "invariant",
+          "expected": "S1 与 S3 关闭套利时 ReserveA/ReserveB 相等"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X10S3on",
+      "x_id": "X10",
+      "run_id": 15,
+      "calendar_run": 15,
+      "experiment": "Revised_X10S3on",
+      "description": "关闭套利对照：同一标准日历，S3（高波动）套利开启。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 1,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 1,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_positive",
+          "kind": "categorical",
+          "expected": "ArbTrades > 0"
+        }
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "X10S3off",
+      "x_id": "X10",
+      "run_id": 16,
+      "calendar_run": 16,
+      "experiment": "Revised_X10S3off",
+      "description": "关闭套利对照：同一标准日历，S3（高波动）套利关闭。",
+      "source": "seed:20261026",
+      "controls": {
+        "FeeRate": 0.003,
+        "HighVolatility": 1,
+        "HighLargeMix": 0,
+        "EnableArbitrage": 0,
+        "ArbFixedCostB": 25.0,
+        "CustomerTolerance": 0.03
+      },
+      "events": [],
+      "expected": [
+        {
+          "check": "arb_trades_zero",
+          "kind": "categorical",
+          "expected": "ArbTrades = 0"
+        }
+      ],
+      "metadata": {}
+    }
+  ]
+}

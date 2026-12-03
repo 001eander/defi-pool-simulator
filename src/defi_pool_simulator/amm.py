@@ -1,7 +1,7 @@
 """恒定乘积流动性池的领域模型：报价、滑点、LP 添加/移除与份额记账。
 
-本模块只包含纯公式，不含随机数与仿真调度。每小时套利（``arbitrage_quote``）
-由后续 ticket T2 在此模块补充。
+本模块只包含纯公式，不含随机数与仿真调度。每小时套利的最优输入量由
+``arbitrage_quote`` 给出；是否执行由调用方按固定成本判断。
 """
 
 from __future__ import annotations
@@ -53,6 +53,21 @@ class TradeQuote:
     spot_price_before: float
     execution_price: float
     slippage: float
+
+
+@dataclass(frozen=True)
+class ArbitrageQuote:
+    """单笔最优套利报价，不改变池内状态。
+
+    ``profit_b`` 已扣除池内手续费，但未扣除调用方判断的固定成本（25 B）。
+    ``amount_in`` 是注入池内的原始输入量：A→B 为枚 A，B→A 为枚 B。
+    """
+
+    direction: Direction
+    amount_in: float
+    amount_out: float
+    fee: float
+    profit_b: float
 
 
 @dataclass(frozen=True)
@@ -138,6 +153,50 @@ class LiquidityPool:
             execution_price=execution_price,
             slippage=slippage,
         )
+
+    def arbitrage_quote(self, external_price: float) -> ArbitrageQuote | None:
+        """按外部价格与交易前储备求单笔最优套利量。
+
+        使用交易前储备 ``x, y`` 与 ``g = max(1 - f, 1e-12)``：外部价高于
+        池内价时 B→A，低于池内价时 A→B。``profit_b`` 已扣除池内手续费，
+        尚未扣除固定成本；是否执行由调用方判断。
+        """
+        if external_price <= 0.0:
+            raise ValueError("外部价格必须为正")
+        x = self.reserve_a
+        y = self.reserve_b
+        if x <= 0.0 or y <= 0.0:
+            return None
+        p = external_price
+        g = max(1.0 - self.fee_rate, 1e-12)
+
+        if g * y > p * x:
+            raw_in = max(0.0, (math.sqrt(g * x * y / p) - x) / g)
+            if raw_in <= 0.0:
+                return None
+            effective_in = g * raw_in
+            amount_out = y * effective_in / (x + effective_in)
+            return ArbitrageQuote(
+                direction=Direction.A_TO_B,
+                amount_in=raw_in,
+                amount_out=amount_out,
+                fee=self.fee_rate * raw_in,
+                profit_b=amount_out - p * raw_in,
+            )
+        if g * p * x > y:
+            raw_in = max(0.0, (math.sqrt(g * x * y * p) - y) / g)
+            if raw_in <= 0.0:
+                return None
+            effective_in = g * raw_in
+            amount_out = x * effective_in / (y + effective_in)
+            return ArbitrageQuote(
+                direction=Direction.B_TO_A,
+                amount_in=raw_in,
+                amount_out=amount_out,
+                fee=self.fee_rate * raw_in,
+                profit_b=p * amount_out - raw_in,
+            )
+        return None
 
     def apply(self, delta_a: float, delta_b: float) -> None:
         """把成交或资金进出的储备增量写入池内。"""

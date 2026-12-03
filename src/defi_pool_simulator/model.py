@@ -4,7 +4,8 @@
 读取预生成事件，只用 ``hold(till=..., priority=...)`` 推进时间。同一时刻
 固定顺序为市场（0）> LP（1）> 普通交易（2），处理时长为 0，无等待队列。
 
-T1 不含每小时套利；``MarketTicker`` 保留套利插入点，由 T2 扩展。
+``MarketTicker`` 每小时更新外部价后，若方案开启套利且利润严格大于固定
+成本，执行至多一笔套利，再记录快照；t=0 只记录初始快照。
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from enum import StrEnum
 
 import salabim as sim
 
-from .amm import Direction, LiquidityPool
+from .amm import ArbitrageQuote, Direction, LiquidityPool
 from .calendar import EventKind, SeedInputs
 from .metrics import MetricsRecorder, RunResult
 from .parameters import DEFAULT_PARAMETERS, Scenario, SimulationParameters
@@ -69,6 +70,36 @@ def execute_trade(
     pool.apply(delta_a, delta_b)
     recorder.record_normal_fill(direction, amount_a, quote, delta_a, delta_b)
     return OrderOutcome.FILLED
+
+
+def execute_arbitrage(
+    pool: LiquidityPool,
+    recorder: MetricsRecorder,
+    external_price: float,
+    params: SimulationParameters = DEFAULT_PARAMETERS,
+) -> ArbitrageQuote | None:
+    """在利润严格大于固定成本时执行一笔最优套利。
+
+    套利使用与普通成交相同的储备增量方向，但不应用普通订单的滑点阈值；
+    25 B 固定成本只影响净收益，不扣减池内储备。
+    """
+    quote = pool.arbitrage_quote(external_price)
+    if quote is None or quote.profit_b <= params.arbitrage_fixed_cost_b:
+        return None
+
+    if quote.direction is Direction.A_TO_B:
+        delta_a, delta_b = quote.amount_in, -quote.amount_out
+    else:
+        delta_a, delta_b = -quote.amount_out, quote.amount_in
+    pool.apply(delta_a, delta_b)
+    recorder.record_arbitrage(
+        quote,
+        delta_a,
+        delta_b,
+        external_price,
+        params.arbitrage_fixed_cost_b,
+    )
+    return quote
 
 
 def execute_lp_add(
@@ -178,7 +209,14 @@ class MarketTicker(sim.Component):
         for hour in range(1, state.params.duration_hours + 1):
             self.hold(1.0, priority=MARKET_PRIORITY)
             state.external_price = self.prices[hour]
-            # T2 将在这里于价格更新后、快照前执行每小时套利。
+            if state.scenario.arbitrage_enabled:
+                # 每小时最多一笔；利润必须严格大于固定成本才会成交。
+                execute_arbitrage(
+                    state.pool,
+                    state.recorder,
+                    state.external_price,
+                    state.params,
+                )
             state.recorder.record_snapshot(
                 float(hour), state.pool, state.external_price, state.params
             )

@@ -1,0 +1,3083 @@
+{
+  "spec_version": "1.0.0",
+  "generated_at": "2026-12-03T23:32:05.897279+00:00",
+  "python_csv": "simio/results/revised/python/common/Python逐次运行结果.csv",
+  "simio_csv": "simio/results/revised/common/Simio逐次运行结果.csv",
+  "manifest": "simio/results/revised/common/manifest.json",
+  "calendar_dir": "simio/run_pack/common",
+  "formal_scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "control_scenarios": [
+    "ArbOffS1",
+    "ArbOffS3"
+  ],
+  "metrics_per_scenario": 60,
+  "family_size": 480,
+  "equivalent_count": 480,
+  "all_equivalent": true,
+  "bh_q": 0.05,
+  "bh_reject_count": 480,
+  "bh_reject": [
+    {
+      "scenario": "S1",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LPShortfall",
+      "tost_p": 9.517622187801776e-149,
+      "bh_adjusted_p": 1.0084897682438968e-148
+    },
+    {
+      "scenario": "S1",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 4.574037808210111e-306,
+      "bh_adjusted_p": 4.9117184517692463e-306
+    },
+    {
+      "scenario": "S1",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S1",
+      "metric": "ReserveErrorA",
+      "tost_p": 1.2182356278723265e-91,
+      "bh_adjusted_p": 1.2767534964600803e-91
+    },
+    {
+      "scenario": "S1",
+      "metric": "ReserveErrorB",
+      "tost_p": 7.730270104611522e-78,
+      "bh_adjusted_p": 7.9284821585759195e-78
+    },
+    {
+      "scenario": "S1",
+      "metric": "AccountingErrorB",
+      "tost_p": 4.3972354428960276e-75,
+      "bh_adjusted_p": 4.462310808858548e-75
+    },
+    {
+      "scenario": "S2",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LPShortfall",
+      "tost_p": 6.031663779411958e-150,
+      "bh_adjusted_p": 6.419509122212284e-150
+    },
+    {
+      "scenario": "S2",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 3.0958186523931364e-267,
+      "bh_adjusted_p": 3.3169485561355035e-267
+    },
+    {
+      "scenario": "S2",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S2",
+      "metric": "ReserveErrorA",
+      "tost_p": 5.53127407337968e-88,
+      "bh_adjusted_p": 5.734366209983254e-88
+    },
+    {
+      "scenario": "S2",
+      "metric": "ReserveErrorB",
+      "tost_p": 1.230014118709248e-77,
+      "bh_adjusted_p": 1.258863063924177e-77
+    },
+    {
+      "scenario": "S2",
+      "metric": "AccountingErrorB",
+      "tost_p": 2.2697442290805263e-69,
+      "bh_adjusted_p": 2.2840193500181396e-69
+    },
+    {
+      "scenario": "S3",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LPShortfall",
+      "tost_p": 5.139220117347029e-150,
+      "bh_adjusted_p": 5.481834791836832e-150
+    },
+    {
+      "scenario": "S3",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S3",
+      "metric": "ReserveErrorA",
+      "tost_p": 4.151056791044673e-89,
+      "bh_adjusted_p": 4.331537521090094e-89
+    },
+    {
+      "scenario": "S3",
+      "metric": "ReserveErrorB",
+      "tost_p": 2.8119176042174994e-83,
+      "bh_adjusted_p": 2.9026246237083865e-83
+    },
+    {
+      "scenario": "S3",
+      "metric": "AccountingErrorB",
+      "tost_p": 5.263686283094338e-69,
+      "bh_adjusted_p": 5.285710075073811e-69
+    },
+    {
+      "scenario": "S4",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LPShortfall",
+      "tost_p": 5.545147146178301e-148,
+      "bh_adjusted_p": 5.849825560803483e-148
+    },
+    {
+      "scenario": "S4",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S4",
+      "metric": "ReserveErrorA",
+      "tost_p": 1.1802272867480964e-83,
+      "bh_adjusted_p": 1.2209247793945825e-83
+    },
+    {
+      "scenario": "S4",
+      "metric": "ReserveErrorB",
+      "tost_p": 2.941366838989295e-76,
+      "bh_adjusted_p": 2.991220514226402e-76
+    },
+    {
+      "scenario": "S4",
+      "metric": "AccountingErrorB",
+      "tost_p": 2.931227761771223e-66,
+      "bh_adjusted_p": 2.931227761771223e-66
+    },
+    {
+      "scenario": "S5",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LPShortfall",
+      "tost_p": 1.348148567716697e-145,
+      "bh_adjusted_p": 1.41910375549126e-145
+    },
+    {
+      "scenario": "S5",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S5",
+      "metric": "ReserveErrorA",
+      "tost_p": 3.375057677941309e-93,
+      "bh_adjusted_p": 3.5449183488223815e-93
+    },
+    {
+      "scenario": "S5",
+      "metric": "ReserveErrorB",
+      "tost_p": 4.267467941674279e-77,
+      "bh_adjusted_p": 4.3582651319226684e-77
+    },
+    {
+      "scenario": "S5",
+      "metric": "AccountingErrorB",
+      "tost_p": 8.942147944584501e-71,
+      "bh_adjusted_p": 9.017292044959162e-71
+    },
+    {
+      "scenario": "S6",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LPShortfall",
+      "tost_p": 8.728210755018951e-149,
+      "bh_adjusted_p": 9.268896377011276e-149
+    },
+    {
+      "scenario": "S6",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S6",
+      "metric": "ReserveErrorA",
+      "tost_p": 1.4200527386743692e-90,
+      "bh_adjusted_p": 1.4850224718163338e-90
+    },
+    {
+      "scenario": "S6",
+      "metric": "ReserveErrorB",
+      "tost_p": 4.426611125455523e-82,
+      "bh_adjusted_p": 4.559599442529294e-82
+    },
+    {
+      "scenario": "S6",
+      "metric": "AccountingErrorB",
+      "tost_p": 2.2253815920994374e-72,
+      "bh_adjusted_p": 2.2535509793412024e-72
+    },
+    {
+      "scenario": "S7",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LPShortfall",
+      "tost_p": 4.366949322106771e-151,
+      "bh_adjusted_p": 4.668453618287863e-151
+    },
+    {
+      "scenario": "S7",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S7",
+      "metric": "ReserveErrorA",
+      "tost_p": 3.134860366842166e-88,
+      "bh_adjusted_p": 3.256997783732121e-88
+    },
+    {
+      "scenario": "S7",
+      "metric": "ReserveErrorB",
+      "tost_p": 4.982796883801642e-77,
+      "bh_adjusted_p": 5.078009563109954e-77
+    },
+    {
+      "scenario": "S7",
+      "metric": "AccountingErrorB",
+      "tost_p": 1.2648756779196646e-71,
+      "bh_adjusted_p": 1.2781901587398716e-71
+    },
+    {
+      "scenario": "S8",
+      "metric": "Arrivals",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "Success",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SlipReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "StockReject",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "VolumeA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "FeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LPAdds",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LPRemoves",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LPShortfall",
+      "tost_p": 1.9311635750206213e-148,
+      "bh_adjusted_p": 2.0417588458367802e-148
+    },
+    {
+      "scenario": "S8",
+      "metric": "LPSkipped",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ReserveA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ReserveB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "Shares",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ExternalPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PoolPrice",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "TheoryIL",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LossB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LPNetIncomeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PoolValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SmallCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SmallAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SmallFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "MediumCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "MediumAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "MediumFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LargeCount",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LargeAvgSlip",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LargeFailures",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "RejectPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "OrderDemandA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "OrderDemandAtoB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "AtoBOrders",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SwapNetA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SwapNetB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "FeeTokenA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "FeeTokenB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpInA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpInB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpOutA",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpOutB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpInValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "LpOutValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PriceRevaluationB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "SwapNonFeeValueB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ArbTrades",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ArbNetProfitB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ArbGapNarrowed",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ArbFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "CustomerFeeMarketB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "MarketFeeB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "HoldInitialB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "IdealPoolB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PassiveShareB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PassiveHoldB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PassiveHoldShortfallB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PassiveVsHoldPct",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "PassivePnlB",
+      "tost_p": 0.0,
+      "bh_adjusted_p": 0.0
+    },
+    {
+      "scenario": "S8",
+      "metric": "ReserveErrorA",
+      "tost_p": 5.3706433120411175e-89,
+      "bh_adjusted_p": 5.5919930363985605e-89
+    },
+    {
+      "scenario": "S8",
+      "metric": "ReserveErrorB",
+      "tost_p": 3.1930028012881955e-79,
+      "bh_adjusted_p": 3.281887247576732e-79
+    },
+    {
+      "scenario": "S8",
+      "metric": "AccountingErrorB",
+      "tost_p": 5.424658791682259e-69,
+      "bh_adjusted_p": 5.435983757844435e-69
+    }
+  ],
+  "bonferroni_threshold": 0.00625,
+  "bonferroni_passed_count": 64,
+  "bonferroni_failed": [],
+  "bonferroni": {
+    "alpha": 0.05,
+    "key_count": 8,
+    "threshold": 0.00625,
+    "passed_count": 64,
+    "failed_count": 0,
+    "failed": []
+  },
+  "invariants_passed": true,
+  "invariants": {
+    "python": [
+      {
+        "check": "snapshots_eq_169",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "queue_mean_eq_0",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "completed_eq_recorded",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "recorded_events_identity",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "filled_path_eq_success",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_failure_path_eq_stock_reject",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "slippage_failure_path_eq_slip_reject",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_error_a_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_error_b_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "accounting_error_b_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "arb_off_zero_trades",
+        "passed": true,
+        "checked_rows": 60,
+        "failure_rows": 0,
+        "detail": ""
+      }
+    ],
+    "simio": [
+      {
+        "check": "snapshots_eq_169",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "queue_mean_eq_0",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "completed_eq_recorded",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "recorded_events_identity",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "filled_path_eq_success",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_failure_path_eq_stock_reject",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "slippage_failure_path_eq_slip_reject",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_error_a_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "reserve_error_b_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "accounting_error_b_within_tolerance",
+        "passed": true,
+        "checked_rows": 300,
+        "failure_rows": 0,
+        "detail": ""
+      },
+      {
+        "check": "arb_off_zero_trades",
+        "passed": true,
+        "checked_rows": 60,
+        "failure_rows": 0,
+        "detail": ""
+      }
+    ]
+  },
+  "overall_passed": true
+}

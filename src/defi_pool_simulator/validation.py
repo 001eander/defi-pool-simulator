@@ -671,7 +671,16 @@ def _write_outputs(
         ("simio", report.simio_invariants),
     ):
         for check in invariant_report.checks:
-            invariant_rows.append({"source": source, **_invariant_summary(InvariantReport((check,)))[0]})
+            invariant_rows.append(
+                {
+                    "source": source,
+                    "check": check.name,
+                    "passed": check.passed,
+                    "checked_rows": check.checked_rows,
+                    "failure_rows": check.failure_rows,
+                    "detail": check.detail,
+                }
+            )
     pd.DataFrame(
         invariant_rows,
         columns=("source", "check", "passed", "checked_rows", "failure_rows", "detail"),
@@ -685,10 +694,10 @@ def _write_outputs(
     summary = {
         "spec_version": contract.SPEC_VERSION,
         "generated_at": datetime.now(UTC).isoformat(),
-        "python_csv": str(python_csv),
-        "simio_csv": str(simio_csv),
-        "manifest": str(manifest_path),
-        "calendar_dir": str(calendar_dir),
+        "python_csv": python_csv.as_posix(),
+        "simio_csv": simio_csv.as_posix(),
+        "manifest": manifest_path.as_posix(),
+        "calendar_dir": calendar_dir.as_posix(),
         "formal_scenarios": list(report.formal_scenarios),
         "control_scenarios": list(report.control_scenarios),
         "metrics_per_scenario": len(NON_INVARIANT_METRICS),

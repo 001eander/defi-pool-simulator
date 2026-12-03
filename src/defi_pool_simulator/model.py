@@ -68,7 +68,9 @@ def execute_trade(
     else:
         delta_a, delta_b = -quote.amount_out, quote.amount_in
     pool.apply(delta_a, delta_b)
-    recorder.record_normal_fill(direction, amount_a, quote, delta_a, delta_b)
+    recorder.record_normal_fill(
+        direction, amount_a, quote, delta_a, delta_b, external_price
+    )
     return OrderOutcome.FILLED
 
 
@@ -208,7 +210,10 @@ class MarketTicker(sim.Component):
         state.recorder.record_snapshot(0.0, state.pool, state.external_price, state.params)
         for hour in range(1, state.params.duration_hours + 1):
             self.hold(1.0, priority=MARKET_PRIORITY)
-            state.external_price = self.prices[hour]
+            new_price = self.prices[hour]
+            # 先按变动前的储备记录价格重估，再更新外部价。
+            state.recorder.record_price_move(state.pool.reserve_a, state.external_price, new_price)
+            state.external_price = new_price
             if state.scenario.arbitrage_enabled:
                 # 每小时最多一笔；利润必须严格大于固定成本才会成交。
                 execute_arbitrage(

@@ -1,109 +1,104 @@
 # Simio 建模路线
 
-本目录归档 DeFi 流动性池案例的第二种建模方式：在 Simio 中用原生功能对象搭建的完整流程模型。Python（salabim）实现位于仓库根目录的 `src/defi_pool_simulator/`，是本案例的规范实现与数值参考（reference）。
+本目录归档 DeFi 流动性池案例的第二种建模方式：在 Simio 中用原生功能对象搭建的完整流程模型。Python（salabim）实现位于仓库根目录 `src/defi_pool_simulator/`。两套实现共享一份实现中立的[建模规范](../docs/modeling-spec.md)，只在**统计等价**意义上对照。
 
-两条路线使用同一份参数与同一份随机事件日历，但各自独立计算金融状态：输入表只保存到达时刻与随机属性，Simio 不导入任何预先算好的成交结果。
+## 当前证据基线
+
+- **模型**：`model/DeFiPool_Revised_20261127.spfx`（Git LFS），对应 2026-11-27 修订版。
+- **Simio 版本**：**21.298.57236.0**。此前的文档记录的 20.290 / 20.290.53766.0 已过时。
+- **归档结果**：`results/revised/Simio逐次运行结果.csv`，**246 行 × 74 列**（7 个控制列 + 67 个响应指标）。
+  - 8 个正式方案（`Revised_S1` … `Revised_S8`）× 30 个共同日历 = 240 次；
+  - 关闭套利对照 `Revised_ArbOffS1`、`Revised_ArbOffS3` 各 3 次 = 6 次。
+- **逐格核对记录**：`validation/revised_alignment.json`，记录 246 × 67 = 16,482 个单元格与独立复算的逐格差异（0 mismatch），绑定结果 CSV 的 SHA256。它是 **provenance（历史核对）**，不是当前验收标准；当前验收标准是 `docs/modeling-spec.md` §8 的统计等价。
+- **哈希清单**：`SHA256SUMS` 覆盖本目录归档文件。
+
+正式日历标签为 20261026–20261055（30 个），Simio `CalendarRun` 取 1–10、12–31；RunID 11 是历史边界日历，正式实验排除。`seed` 是日历标签，不是 Simio 随机数种子。
+
+## 内嵌输入表与仓库 CSV 的不一致（重要）
+
+修订版模型**内嵌**四张输入表，运行时读取模型内表，不读取仓库 `inputs/*.csv`：
+
+| 内嵌表 | 行数（31 个日历，含历史 RunID 11） | 列 |
+| --- | ---: | --- |
+| `TradeInputs` | 60,506 | `Time, RunID, Class, Direction, Amount, Price, HighMixClass, HighMixAmount` |
+| `AddInputs` | 2,523 | 6 列 |
+| `RemoveInputs` | 1,698 | 6 列 |
+| `MarketInputs` | 5,239 | 7 列（含 `HighVolPrice`） |
+
+仓库 `inputs/TradeInputs.csv`、`AddInputs.csv`、`RemoveInputs.csv`、`MarketInputs.csv` **只覆盖旧 11-06 基准子集**（10 个种子 + 边界日历），不是修订版的运行输入，也不能用来重放 30 个正式日历或独立日历。需要重跑修订版时，以 `model/DeFiPool_Revised_20261127.spfx` 内嵌表为准，或从运行包导入对应的 30 份日历。
 
 ## 目录
 
-| 路径 | 内容 |
-| --- | --- |
-| `model/DeFiPool_Final_20261106.spfx` | 已验证模型，与 `validation/validation.json`、`validation/SHA256.20261106.json` 对应 |
-| `model/DeFiPool_20261113.spfx` | 11-13 编辑版，**没有配套验证结果** |
-| `model/DeFiPool_Lesson5_Experiments_20261120.spfx` | 第 5 次课实验副本：由 11-13 版扩展 S1–S8 全因子方案并内嵌 80 次运行结果 |
-| `inputs/TradeInputs.csv` | 交易到达日历，20237 行，RunID 1–11 |
-| `inputs/AddInputs.csv` | LP 添加流动性日历，853 行 |
-| `inputs/RemoveInputs.csv` | LP 移除流动性日历，604 行 |
-| `inputs/MarketInputs.csv` | 外部价格路径与小时快照时点，1859 行（169 个时点 × 11 组） |
-| `results/基准结果.csv` | 10 组种子的 Simio 输出，`seed` + 35 个指标列 |
-| `results/统计汇总.csv` | 35 个指标的 n / mean / stdev / 95% CI |
-| `results/lesson5/Simio逐次运行结果.csv` | 第 5 次课 8 方案 × 10 种子的逐次原生响应，40 列 |
-| `results/lesson5/lesson5_run.json` | 第 5 次课批运行元数据：来源/模型哈希、方案配置、路径与配对校验标志 |
-| `results/lesson5/方案汇总.csv` | 由逐次结果计算的每方案 n / 均值 / 标准差 / 极值 / 95% CI |
-| `validation/validation.json` | 10 组 Simio 与 Python reference 的逐指标对比、边界验证、对象命名映射 |
-| `validation/assignment_formulas.json` | 10 个 Simio process 的赋值公式快照，用于人工审阅模型逻辑 |
-| `validation/SHA256.20261106.json` | 11-06 打包时的历史清单（原名 `SHA256.json`），不覆盖本次归档的全部文件 |
-| `SHA256SUMS` | 除 `README.md` 与本文件外，已归档文件的 SHA-256 清单 |
-| `docs/` | 第 4 次课 Simio 填写稿与完整流程图截图；第 5 次课填写稿在仓库根 `docs/` |
+| 路径 | 状态 | 内容 |
+| --- | --- | --- |
+| `model/DeFiPool_Revised_20261127.spfx` | **当前** | 修订版模型：S1–S8 + ArbOffS1/S3、每小时套利、固定份额对照、池级损益、67 项响应 |
+| `results/revised/Simio逐次运行结果.csv` | **当前** | 246 次修订版归档结果，7 控制列 + 67 指标 |
+| `validation/revised_alignment.json` | **当前 provenance** | 修订版逐格核对记录与结果哈希；不作为验收标准 |
+| `inputs/TradeInputs.csv` 等 4 张 | 历史基准子集 | 旧 11-06 日历（20,237 / 853 / 604 / 1,859 行），与修订版内嵌表不同 |
+| `model/DeFiPool_Final_20261106.spfx` | 历史 | 旧已验证模型，对应 `validation/validation.json` |
+| `model/DeFiPool_20261113.spfx` | 历史 | 旧编辑版，无独立验证 |
+| `model/DeFiPool_Lesson5_Experiments_20261120.spfx` | 历史 | 第 5 次课 8 方案实验副本 |
+| `results/基准结果.csv`、`results/统计汇总.csv` | 历史 | 旧 10 组基准结果与汇总 |
+| `results/lesson5/` | 历史 | 第 5 次课 8 方案 × 10 日历逐次结果与元数据 |
+| `validation/validation.json` | 历史 | 11-06 版逐指标对比；**不在当前验收路径** |
+| `validation/assignment_formulas.json` | 历史 | 11-06 版公式快照 |
+| `validation/SHA256.20261106.json` | 历史 | 11-06 打包清单 |
+| `docs/` | 历史课程材料 | 第 4 次课填写稿与完整流程图截图 |
+| `SHA256SUMS` | 清单 | 本目录归档文件的 SHA-256 |
+
+历史模型、历史结果与历史验证 JSON 只用于追溯，不得与修订版结果混合比较，也不得作为当前结论的证据。旧 `validation/validation.json` 的逐格比较口径已经退役（见 [ADR-0002](../docs/adr/0002-modeling-spec-single-source.md)）。
 
 `.spfx` 由 Git LFS 管理。克隆后如只有指针文件，先执行 `git lfs install && git lfs pull`。
 
-## 输入日历契约
+## 修订版模型结构
 
-四张表共用列：`Time, RunID, Class, Direction, Amount, Price`。
+修订版在 11-13 版基础上补齐五项机制：
 
-| 列 | 含义 |
-| --- | --- |
-| `Time` | 事件发生时刻，单位小时，范围 `[0, 168)`；市场表含 `t=0` 与 `t=168` |
-| `RunID` | 1–10 对应种子 20261026–20261035；11 为受控边界日历 |
-| `Class` | 交易类型：1 = 小额，2 = 中额，3 = 大额；LP 表固定为 0 |
-| `Direction` | 1 = A→B，2 = B→A；LP 表固定为 0 |
-| `Amount` | 交易规模（枚 A）或 LP 操作规模（枚 A） |
-| `Price` | 仅 `MarketInputs.csv` 有值，外部参照价格路径 |
+- **普通订单链**：到达 → 储备检查 → 恒定乘积报价 → 3% 滑点判定 → 成交/拒绝 → 记录；
+- **市场链**：每小时更新外部价 → 价格重估 → 至多一笔套利（25 B 固定成本，收益严格大于 25 才执行）→ 小时快照；
+- **LP 链**：添加按事前比例注入并增发份额；移除按份额比例撤出，始终保留至少 1 份；
+- **对照与损益**：固定 1 份份额对期末与持币基准比较；池级损益由价格重估、剔除手续费的成交净变动与留池手续费构成；
+- **核账**：`ReserveErrorA/B`、`AccountingErrorB` 残差。
 
-边界日历（RunID=11）包含 3 笔交易、1 次 LP 添加、2 次 LP 移除，用于覆盖超过现有储备的 B 交易、超额撤出与空池路径。
+所有处理时长为 0，不形成等待队列。
 
-日历由原 Python 项目按单一共享随机序列运行并捕获，保留其实际抽样顺序。仓库当前**不包含**重新导出日历的脚本；修改参数后需要自行捕获并在 Windows 上重跑 Simio。
+## 实验配置
 
-## 模型结构
+实验控制：`CalendarRun, FeeRate, HighVolatility, HighLargeMix, EnableArbitrage, ArbFixedCostB, CustomerTolerance`。
 
-11-06 版包含 17 个功能对象与 18 条连接：
+- 费率：0.3% / 0.5%；
+- 外部小时波动率：2% / 5%；
+- 大单占比：基准约 10% / 高清约 20%；
+- 套利：开 / 关（对照）；
+- 固定成本 25 B；统一容忍度 3%。
 
-- 交易链：`TradeArrivals → SampleOrder → ReservesOK → QuoteAMM → SlippageOK → SettleSwap → RecordFill → MetricsRecorder → EventCompleted`，失败分支进入 `ReserveFailure` / `SlipFailure`。
-- LP 添加链：`LpAddArrivals → AddLiquidity`。
-- LP 移除链：`LpRemoveArrivals → RemoveLiquidity`。
-- 市场链：`MarketTicker → MarketSnapshot → MetricsRecorder`。
+`Revised_S1` … `Revised_S8` 为 2×2×2 全因子；`Revised_ArbOffS1` / `Revised_ArbOffS3` 为关闭套利对照。正式验收要求两个 ArbOff 实验也扩展到 30 个日历。
 
-ReserveA、ReserveB、Shares、手续费与各项累计指标由 Simio 模型状态维护。所有处理时长为 0，不形成等待队列。
+高清大单变换在每个方向内保持订单笔数与名义 A 总量不变，大单数取 `round(0.20 * N)`；高波动路径使用同历元低波动冲击的 2.5 倍。
 
-## 第 5 次课全因子实验
+## 结果契约
 
-第 5 次课在 11-13 版基础上制作实验副本 `model/DeFiPool_Lesson5_Experiments_20261120.spfx`。从包内对象清单看，对象与连接沿用 11-13 版，输入表扩展为可承载情景变体。
+- 宽表主键：`scenario, seed`（Simio 侧可加 replication，正式实验每场景 1 replication）；
+- 控制列：`scenario, seed, input_id, fee, sigma, mix_level, arbitrage_enabled`；
+- 指标列：与 `docs/modeling-spec.md` §6.2 的 67 项完全同名、同序；
+- manifest 必须绑定：规范版本、模型文件与 SHA256、Simio 版本、`calendar_mode`（common/independent）、日历集合哈希、方案网格、重复次数、输入表行数、导出时间、操作者、`seed_semantics`、结果 SHA256 与行数。
 
-- 因素与水平：X1 手续费率 0.3% / 0.5%；X2 外部小时波动率 2% / 5%；X3 大额交易占比 10% / 20%。2×2×2 共 8 个方案（S1–S8），S1 为基准。
-- 运行设置：每方案使用同一组 10 个种子（20261026–20261035），共 80 次原生运行；168 h、预热 0 h、每小时快照，处理与传输时长为 0。
-- 输入配对：各方案共用交易时刻、方向与 LP 操作；高波动沿用同一批标准化冲击，高大额按 1/6 概率将小额订单晋升为大额并重抽规模。实验输入已内嵌在 11-20 版模型的表中，`inputs/` 下的 CSV 仍对应基准日历。
-- 来源绑定：`lesson5_run.json` 的 `source_sha256` 等于 11-13 版模型哈希，`model_sha256` 等于 11-20 版实验副本哈希；`design_errors = 0`、`baseline_reproduced = true`、`paired_volatility_trade_checks = 40`。
-- 基准复现：S1 的 10 组结果与 `results/基准结果.csv` 的全部 35 项指标逐项一致；S3 与 S1、S7 与 S5 的成交量与手续费相同，符合“外部价格只参与估值”的设定。
-- 指标口径：`Y1_VolumeA`、`Y2_FeeB`、`Y3_LossB`、`Y4_LPNetIncomeB`、`Y7_Success`、`Y8_ReserveA` 为原始量；`Y5_RejectPct`、`Y6_LargeAvgSlip` 在 CSV 中为 0–1 比例，填写稿按百分数展示。
-
-## 结果口径
-
-`results/基准结果.csv` 共 36 列：首列 `seed`，其余 35 项为 Simio 指标。与 Python 侧的对应关系示例：
-
-| Simio 列 | Python 指标 |
-| --- | --- |
-| `Arrivals` / `Success` / `SlipReject` / `StockReject` | `total_orders` / `filled_orders` / `failed_slippage` / `failed_reserves` |
-| `VolumeA` / `FeeB` | `total_volume_a` / `total_fee_b` |
-| `LPAdds` / `LPRemoves` / `LPSkipped` / `LPShortfall` | `lp_add_count` / `lp_remove_count` / `lp_skipped_count` / `lp_remove_shortfall_a` |
-| `ReserveA` / `ReserveB` / `Shares` | `final_reserve_a` / `final_reserve_b` / `final_lp_shares` |
-| `ExternalPrice` / `PoolPrice` | `final_external_price` / `final_pool_price` |
-| `TheoryIL` / `LossB` / `LPNetIncomeB` / `PoolValueB` | `final_impermanent_loss_pct` / `final_impermanent_loss_b` / `final_lp_net_income_b` / `final_pool_value_b` |
-| `SmallAvgSlip` / `MediumAvgSlip` / `LargeAvgSlip` | `avg_slippage_small` / `avg_slippage_medium` / `avg_slippage_large` |
-
-`RecordedEvents`、`CompletedEvents`、`FilledPath`、`ReserveFailurePath`、`SlippageFailurePath`、`Snapshots`、`QueueMean` 是 Simio 侧的路径与守恒校验指标，Python 标量结果中不完全对应。
-
-## 证据链
-
-- `validation/validation.json` 的 `model_file` 指向 11-06 版模型。
-- 10 组种子（20261026–20261035）的 28 个公共指标与 Python reference 逐项一致，容差为相对 `1e-8` / 绝对 `1e-6`。
-- 1 组空池边界验证通过：成交 1、滑点失败 1、储备失败 1，撤出后储备与份额归零。
-- `validation/SHA256.20261106.json` 是 11-06 打包清单，其中 `使用说明.md`、`自动化源码/` 未随包提供，不能按该清单逐项校验；本次归档的实际哈希见 `SHA256SUMS`。
-- `results/lesson5/lesson5_run.json` 以 `source_sha256` / `model_sha256` 绑定 11-13 源模型与 11-20 实验副本，记录 80 次运行；S1 与 11-06 基准结果的 35 项指标 × 10 种子逐项一致。
+当前验收由 pytest 读取结果文件与 manifest 完成；测试套件不启动 Simio。
 
 ## 如何在 Windows 上重跑
 
-1. 安装 Simio 20.290.53766.0。
-2. 将 `model/` 中的模型与 `inputs/` 中 4 张 CSV 放在同一目录（模型以文件名读取表）。
-3. 打开模型，确认实验 `Baseline10Seeds`（RunID 1–10）与 `BoundaryValidation`（RunID 11）。
-4. 运行结束后导出结果 CSV，与 `results/基准结果.csv` 的结构对齐。
-5. 用 `SHA256SUMS` 核对替换前的输入文件，避免把不同日历的结果混在一起比较。
+1. 安装 Simio **21.298.57236.0**，打开 `model/DeFiPool_Revised_20261127.spfx`。
+2. 确认 `Experiments` 中的 `Revised_S1` … `Revised_S8`、`Revised_ArbOffS1`、`Revised_ArbOffS3`。
+3. 每个实验设置 30 个日历场景（共同集：`CalendarRun` 1–10、12–31；独立集：按运行包导入）。
+4. 运行后从结果中导出 67 项 response，生成宽表 CSV；写入 manifest 并计算哈希。
+5. 将 CSV 放入 `results/revised/common/` 或 `results/revised/independent/`，用 `SHA256SUMS` / manifest 核对来源。
+6. 不要用仓库 `inputs/*.csv` 替换模型内嵌表；那只是旧基准子集。
 
-## 已知限制
+运行前建议备份内存/磁盘模型文件。归档 CSV/JSON 在 `.gitattributes` 中标记为 `-text`，保持原始字节；不要手工转换行尾。
 
-- `DeFiPool_20261113.spfx` 是后续编辑版，尚未产生配套的验证结果，不能替代 11-06 版作为证据。
-- `DeFiPool_Lesson5_Experiments_20261120.spfx` 由 11-13 版派生，同样没有独立的完整验证；本次只核实了 S1 对 11-06 基准的复现与批运行结构（`design_errors = 0`），未重跑 Python 对照。
-- 第 5 次课实验所需的扩展输入表内嵌在 `.spfx` 中，仓库未单独归档对应 CSV，因此仅凭 `inputs/` 无法重放 S2–S8。
-- 基准日历不存在跨流同刻业务事件，因此只能声明“本次轨迹未发生冲突”，不能声明已覆盖任意同刻优先级。
-- Simio 自动建模与批量运行源码（`BatchBridge.cs`、`simio_runtime.py` 等）不在本次归档范围。
-- 本仓库开发机为 macOS，无法运行 Simio；Mac 上只能审阅文件结构、读取结果与校验哈希。
+## 历史说明
+
+- 11-06 版 `validation.json` 的 28 项公共指标逐格一致属于旧路线，已被统计等价验收取代。
+- 第 5 次课 80 次全因子结果（`results/lesson5/`）只保留为历史；其模型与输入口径和修订版不同。
+- 旧基准日历不存在跨流同刻业务事件，因此历史材料只能声明「本次轨迹未发生冲突」，不能声明已覆盖任意同刻优先级。
+- 本仓库开发机为 Windows；Simio 运行仍建议人工或 agent 按运行包执行，CI 不运行 Simio。

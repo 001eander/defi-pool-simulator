@@ -43,12 +43,68 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("results"),
         help="结果输出目录",
     )
+
+    validate = subparsers.add_parser(
+        "validate", help="共同输入统计等价：校验 manifest/schema 并生成对齐报告"
+    )
+    validate.add_argument("--python", type=Path, required=True, help="Python 逐次结果 CSV")
+    validate.add_argument("--simio", type=Path, required=True, help="Simio 逐次结果 CSV")
+    validate.add_argument("--manifest", type=Path, required=True, help="Simio manifest JSON")
+    validate.add_argument(
+        "--calendar-dir", type=Path, required=True, help="共同日历目录（四个 CSV）"
+    )
+    validate.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("simio/results/revised/alignment/common"),
+        help="对齐报告输出目录",
+    )
+    validate.add_argument(
+        "--scenarios",
+        default=None,
+        help="逗号分隔的正式方案子集；默认 S1–S8",
+    )
     return parser
+
+
+def _parse_validate_scenarios(text: str | None) -> list[str] | None:
+    if text is None:
+        return None
+    names = [name.strip() for name in text.split(",") if name.strip()]
+    return names or None
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "validate":
+        from .validation import compare_common
+
+        report = compare_common(
+            args.python,
+            args.simio,
+            args.manifest,
+            args.calendar_dir,
+            args.output_dir,
+            scenarios=_parse_validate_scenarios(args.scenarios),
+        )
+        print(f"正式方案：{', '.join(report.formal_scenarios)}")
+        print(f"控制方案（仅不变量）：{', '.join(report.control_scenarios) or '无'}")
+        print(f"等价通过：{report.equivalent_count}/{report.family_size}")
+        print(f"BH-FDR 拒绝：{len(report.bh_reject_rows)}")
+        print(f"Bonferroni 失败：{len(report.bonferroni_failed)}")
+        print(
+            "不变量："
+            f"Python {'通过' if report.python_invariants.passed else '失败'}，"
+            f"Simio {'通过' if report.simio_invariants.passed else '失败'}"
+        )
+        print(f"总体：{'通过' if report.passed else '失败'}")
+        print(f"报告目录：{args.output_dir}")
+        if not report.passed:
+            raise SystemExit(1)
+        return
+
     if args.command != "run":  # pragma: no cover - argparse 已限制
         parser.error(f"未知命令 {args.command}")
 

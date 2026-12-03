@@ -78,13 +78,30 @@ def test_write_outputs_emits_the_documented_artifacts(tmp_path) -> None:
     assert len(snapshots) == 169
     assert {"scenario", "seed", "time_h"} <= set(snapshots.columns)
     assert set(summary.columns) == {"scenario", "metric", "n", "mean", "std", "ci95", "min", "max"}
+    assert manifest["spec_version"] == "1.0.0"
     assert manifest["calendar_mode"] == "common"
+    assert manifest["calendar_set"] == "common"
+    assert manifest["seed_semantics"] == "calendar label"
     assert manifest["seeds"] == [20261026]
     assert manifest["run_ids"] == {"20261026": 1}
     assert manifest["rows"] == 1
     assert manifest["duration_hours"] == 168
     expected_hash = hashlib.sha256(runs_path.read_bytes()).hexdigest()
     assert manifest["results_sha256"] == expected_hash
+
+
+def test_independent_manifest_uses_the_spec_calendar_mode(tmp_path) -> None:
+    experiment = run_experiment(
+        (S1,), (20271026,), CalendarSet.PYTHON_INDEPENDENT, SimulationParameters()
+    )
+    write_outputs(experiment, tmp_path)
+
+    manifest = json.loads((tmp_path / "experiment.json").read_text(encoding="utf-8"))
+    assert manifest["calendar_mode"] == "independent"
+    assert manifest["calendar_set"] == "python_independent"
+    assert manifest["seeds"] == [20271026]
+    assert manifest["run_ids"] == {"20271026": 1}
+    assert manifest["seed_semantics"] == "calendar label"
 
 
 def test_seed_spec_accepts_run_ids_seed_labels_and_all() -> None:

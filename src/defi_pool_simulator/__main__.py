@@ -64,6 +64,32 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="逗号分隔的正式方案子集；默认 S1–S8",
     )
+
+    extreme = subparsers.add_parser(
+        "extreme", help="运行 X1–X10 极端值场景并写出运行表与检查表"
+    )
+    extreme.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("simio/results/revised/extreme/python"),
+        help="极端值 Python 结果输出目录",
+    )
+
+    sensitivity = subparsers.add_parser(
+        "sensitivity", help="参数灵敏度与套利关闭对照效应"
+    )
+    sensitivity.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("simio/results/revised/extreme/sensitivity"),
+        help="灵敏度表输出目录",
+    )
+    sensitivity.add_argument(
+        "--python", type=Path, default=None, help="Python 共同日历逐次结果 CSV"
+    )
+    sensitivity.add_argument(
+        "--simio", type=Path, default=None, help="Simio 共同日历逐次结果 CSV"
+    )
     return parser
 
 
@@ -103,6 +129,30 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(f"报告目录：{args.output_dir}")
         if not report.passed:
             raise SystemExit(1)
+        return
+
+    if args.command == "extreme":
+        from .extreme import run_extreme_python
+
+        result = run_extreme_python(args.output_dir)
+        failed = result.checks_frame.loc[~result.checks_frame["passed"]]
+        print(f"极端值子场景：{len(result.runs_frame)}")
+        print(f"检查项：{len(result.checks_frame)}，失败：{len(failed)}")
+        print(f"结果目录：{args.output_dir}")
+        if not failed.empty:
+            print(failed.to_string(index=False))
+            raise SystemExit(1)
+        return
+
+    if args.command == "sensitivity":
+        from .sensitivity import run_sensitivity
+
+        result = run_sensitivity(
+            args.output_dir, python_csv=args.python, simio_csv=args.simio
+        )
+        print(f"OFAT 效应行数：{len(result.sensitivity)}")
+        print(f"套利关闭对照行数：{len(result.arb_control_effects)}")
+        print(f"结果目录：{args.output_dir}")
         return
 
     if args.command != "run":  # pragma: no cover - argparse 已限制

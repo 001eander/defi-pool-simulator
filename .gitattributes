@@ -5,3 +5,6 @@
 # 仓库启用 core.autocrlf=input，若按文本处理会把 CRLF 改成 LF，导致 SHA256 校验失败
 simio/**/*.csv -text
 simio/**/*.json -text
+# 运行包的哈希清单与说明也保持 LF，避免 Windows 检出后 sha256sum -c 失败
+simio/run_pack/*/SHA256SUMS -text
+simio/run_pack/*/README.md -text

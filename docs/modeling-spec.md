@@ -469,13 +469,13 @@ Python 与 Simio 共用 7 个控制列：
 | --- | --- | --- | --- | --- |
 | X1 | 趋近零交易 | 费率 0，A→B 输入 `1e-9` A | `Success = 1`，`SlipReject = StockReject = 0` | 滑点 ≈ 0（绝对 1e-12）；`x*y` 相对误差 ≤ 1e-12 |
 | X2 | 超大输入 | A→B 输入 5,000,000 A（大于 `x`） | `SlipReject = 1`，`Success = 0`，储备不变 | 滑点 > 0.03；输出量上界 < 原 `y` |
-| X3 | 3% 容忍度边界 | 构造滑点恰为 0.03 的订单，以及恰高一线（0.0301）的订单 | 等于阈值成交，超过阈值拒绝；`Success` 与 `SlipReject` 各 1 | 成交后储备变化与 `out` 公式在相对 1e-9 内一致 |
-| X4 | 空池 / 储备耗尽 | 移除全部流动性后再来一笔普通订单 | 期末 `x = y = 0`，`Shares >= 1`；订单 `StockReject = 1`，储备不变 | `ReserveErrorA/B` ≤ 1e-6 |
+| X3 | 3% 容忍度边界 | 用 ε = 1e-9 构造滑点为 `0.03 - ε` 与 `0.03 + ε` 的订单，避免浮点相等歧义 | `0.03 - ε` 成交、`0.03 + ε` 拒绝；`Success = 1`、`SlipReject = 1` | 规范语义保持 `滑点 <= 0.03` 成交、`> 0.03` 拒绝；成交后储备变化与 `out` 公式相对误差 ≤ 1e-9 |
+| X4 | 超额撤出与 1 份保留 | 从初始状态发起远大于 `x` 的移除请求（`requested_a >> x`） | `Shares == 1`（份额恰为下限）、`LPShortfall > 0`、`LPRemoves == 1` | 储备按比例保留：从初始状态直接撤出时 `x = x0/s0`、`y = y0/s0`（一般情形保留撤出前储备的 `1/s`），容差 1e-9；`x, y > 0`；`ReserveErrorA/B <= 1e-6`。修订版**不允许**把储备归零；零储备边界只属于历史 11-06 模型，不作为当前验收 |
 | X5 | 零波动率 | `sigma = 0`，套利开启 | `ExternalPrice = 2.0`，`ArbTrades = 0`，`LossB = TheoryIL = 0` | 169 条快照的 `external_price` 恒为 2.0 |
-| X6 | 价格极值 | 外部价格分别趋近 `1e-12` 与 `1e12`（实现按 1e-9 下限钳制） | `TheoryIL` 满足 `0.999998 <= TheoryIL < 1` | `IdealPoolB`、`PassiveShareB` 有限且非负 |
-| X7 | 超额撤出 | 移除请求量远大于可用储备 | `Shares >= 1`，`LPShortfall > 0`，`LPRemoves = 1` | `x, y >= 0`；`LpOutA <= 请求 A`；`ReserveErrorA/B` ≤ 1e-6 |
+| X6 | 价格极值 | 外部价格路径按 `p = max(1e-9, ...)` 钳制；分别构造趋近下限（输入 `1e-12` 被钳到 `1e-9`）与极大值 `1e12` | `TheoryIL` 满足 `0.999998 <= TheoryIL < 1` | `ExternalPrice >= 1e-9`；`IdealPoolB`、`PassiveShareB` 有限且非负 |
+| X7 | 份额下限后的再次撤出 | 先撤到 1 份，再发一次移除请求 | 第二次请求使 `LPSkipped` 增加 1、`LPRemoves` 不变、`Shares == 1` | 第二次请求储备不变；`LPShortfall` 增加请求量；`ReserveErrorA/B <= 1e-6` |
 | X8 | 高大单守恒 | 对同一日历应用高清变换 | 每方向笔数不变、名义 A 总量不变、大单数 = `round(0.20*N)`、规模在档位区间 | `OrderDemandA` 与 `OrderDemandAtoB` 与基准日历相等 |
-| X9 | 套利固定成本边界 | 构造收益恰 ≤ 25 B 与恰 > 25 B 的两种外部价 | 前者 `ArbTrades = 0`，后者 `ArbTrades = 1`；t=0 不套利；每小时最多一笔 | 执行后 `|q - p|` 严格小于执行前 |
+| X9 | 套利固定成本边界 | 用 ε = 1e-9 构造 `profit = 25 - ε` 与 `profit = 25 + ε` 的两种外部价 | 前者 `ArbTrades = 0`，后者 `ArbTrades = 1`；t=0 不套利；每小时最多一笔 | 执行后 `|q - p|` 严格小于执行前；规范语义保持 `profit > 25` 才执行 |
 | X10 | 关闭套利对照 | 同一日历跑 `S1/ArbOffS1` 与 `S3/ArbOffS3` | 关闭时 `ArbTrades = 0`；开启时 `ArbTrades > 0` | 关闭套利时 S1 与 S3 的 `VolumeA`、`ReserveA`、`ReserveB` 逐项相等 |
 
 两套实现可以共享场景定义与期望，但极端值检查在各自实现内部完成；Simio 侧可由人工/agent 运行后导出结果文件，pytest 只读取结果文件。

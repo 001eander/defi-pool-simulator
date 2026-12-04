@@ -34,12 +34,15 @@
 from __future__ import annotations
 
 import argparse
+import math
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Sequence
 from pathlib import Path
+
+from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC = REPO_ROOT / "src"
@@ -168,14 +171,41 @@ def _line(
     )
 
 
+_COMET_CACHE: dict[str, Image.Image] = {}
+
+
+def _comet_image(color: str) -> Image.Image:
+    """生成一枚朝右的彗星贴图：右端是球头，左端是渐隐拖尾。"""
+    if color in _COMET_CACHE:
+        return _COMET_CACHE[color]
+    red, green, blue = (int(color[index : index + 2], 16) for index in (1, 3, 5))
+    width, height = 56, 16
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    head_x, centre_y = width - 1, height // 2
+    tail_x = 8
+    # 按列画一个从球头到尾部逐渐变细、变淡的锥形，避免出现一串圆点。
+    for x in range(tail_x, head_x + 1):
+        fraction = (x - tail_x) / (head_x - tail_x)
+        half_height = 0.8 + 4.2 * fraction
+        alpha = int(200 * fraction**1.8)
+        for y in range(height):
+            distance = abs(y - centre_y)
+            edge = max(0.0, min(1.0, half_height - distance + 0.5))
+            if edge <= 0.0:
+                continue
+            image.putpixel((x, y), (red, green, blue, int(alpha * edge)))
+    _COMET_CACHE[color] = image
+    return image
+
+
 class _Token(sim.Component):
-    """沿折线路径移动的小圆点，用于表示实体流。"""
+    """沿折线路径移动的小圆点，用于表示实体流；身后带渐隐拖尾。"""
 
     def setup(self, path: Sequence[tuple[float, float]], color: str) -> None:
         self.path = tuple(path)
         self.t0 = self.env.now()
-        # 约 3 个仿真小时；在 30 秒视频里约 0.5 秒，肉眼可见但又不会堆积。
-        self.duration = 3.0
+        # 约 4 个仿真小时；在 30 秒视频里约 0.7 秒，肉眼可见但又不会堆积。
+        self.duration = 4.0
         self.dot = sim.AnimateCircle(
             radius=5,
             x=lambda t: self._position(t)[0],
@@ -186,9 +216,26 @@ class _Token(sim.Component):
             linewidth=1.5,
             layer=0,
         )
+        # 拖尾是一张随运动方向旋转的彗星贴图，锚点在球头右侧。
+        self.trail = sim.AnimateImage(
+            image=_comet_image(color),
+            width=56,
+            height=16,
+            x=lambda t: self._position(t)[0],
+            y=lambda t: self._position(t)[1],
+            angle=lambda t: self._angle(t),
+            anchor="e",
+            screen_coordinates=True,
+            layer=1,
+        )
+
+    def _fraction(self, t: float) -> float:
+        return (t - self.t0) / self.duration
 
     def _position(self, t: float) -> tuple[float, float]:
-        fraction = (t - self.t0) / self.duration
+        return self._position_at(self._fraction(t))
+
+    def _position_at(self, fraction: float) -> tuple[float, float]:
         if fraction <= 0.0:
             return self.path[0]
         if fraction >= 1.0:
@@ -199,9 +246,19 @@ class _Token(sim.Component):
         (x0, y0), (x1, y1) = self.path[index], self.path[index + 1]
         return x0 + (x1 - x0) * local, y0 + (y1 - y0) * local
 
+    def _angle(self, t: float) -> float:
+        """当前路径段的运动方向（度），用于旋转拖尾贴图。"""
+        fraction = min(max(self._fraction(t), 0.0), 1.0)
+        x0, y0 = self._position_at(max(0.0, fraction - 0.002))
+        x1, y1 = self._position_at(fraction)
+        if x1 == x0 and y1 == y0:
+            return 0.0
+        return math.degrees(math.atan2(y1 - y0, x1 - x0))
+
     def process(self) -> None:
         self.hold(self.duration)
         self.dot.remove()
+        self.trail.remove()
 
 
 class _FacilityView(sim.Component):
@@ -533,12 +590,10 @@ def _build_live_layout(
 # ---------- 视频编码 ----------
 
 
-def _run_ffmpeg(frames: Path, pattern: str, output: Path, fps: int, scale_width: int = 0) -> None:
+def _run_ffmpeg(source: Path, output: Path, fps: int, scale_width: int = 0) -> None:
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
-        raise SystemExit(
-            "未找到 ffmpeg；请安装 ffmpeg，或改用 --video <name>.gif 由 salabim 直接输出"
-        )
+        raise SystemExit("未找到 ffmpeg；请安装 ffmpeg 后再导出视频")
     suffix = output.suffix.lower()
     if suffix == ".mp4":
         command = [
@@ -549,7 +604,7 @@ def _run_ffmpeg(frames: Path, pattern: str, output: Path, fps: int, scale_width:
             "-framerate",
             str(fps),
             "-i",
-            str(frames / pattern),
+            str(source),
             "-c:v",
             "libx264",
             "-pix_fmt",
@@ -561,19 +616,22 @@ def _run_ffmpeg(frames: Path, pattern: str, output: Path, fps: int, scale_width:
             str(output),
         ]
     elif suffix == ".gif":
-        filters = f"fps={fps}"
+        filters = ""
         if scale_width:
-            filters += f",scale={scale_width}:-1:flags=lanczos"
-        filters += ",split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"
+            filters = f"scale={scale_width}:-1:flags=lanczos,"
+        # 拖尾是半透明渐变，默认 256 色 + 抖动会让 GIF 膨胀到 25 MB；
+        # 限制调色板并关闭抖动，同时从 MP4 转码，体积可控制在约 6 MB。
+        filters += (
+            "split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=diff[p];"
+            "[s1][p]paletteuse=dither=none"
+        )
         command = [
             ffmpeg,
             "-y",
             "-loglevel",
             "error",
-            "-framerate",
-            str(fps),
             "-i",
-            str(frames / pattern),
+            str(source),
             "-vf",
             filters,
             "-loop",
@@ -586,11 +644,13 @@ def _run_ffmpeg(frames: Path, pattern: str, output: Path, fps: int, scale_width:
     print(f"已写入 {output.relative_to(REPO_ROOT) if output.is_relative_to(REPO_ROOT) else output}")
 
 
-def _encode(frames: Path, output: Path, fps: int) -> None:
+def _encode(frames: Path, output: Path, fps: int, *, want_gif: bool = False) -> None:
     """把 salabim 的逐帧 PNG 重排为连续编号后交给 ffmpeg。
 
     salabim 的 ``snapshots`` 每帧会把 ``frame_number`` 加两次，文件名是
-    0、2、4……；ffmpeg 的 ``%06d`` 需要连续序号，因此先复制为 ``seq_`` 序列。
+    0、2、4……；ffmpeg 的 ``%06d`` 需要连续序号，因此先重命名为 ``seq_`` 序列。
+    GIF 从 MP4 转码而不是直接从 PNG 序列生成：半透明拖尾会让 PNG→GIF 膨胀到
+    约 20 MB，MP4→GIF 可控制在约 6 MB。
     """
     output.parent.mkdir(parents=True, exist_ok=True)
     source_files = sorted(frames.glob("frame*.png"))
@@ -599,10 +659,20 @@ def _encode(frames: Path, output: Path, fps: int) -> None:
             source.rename(frames / f"seq_{index:06d}.png")
     elif not list(frames.glob("seq_*.png")):
         raise SystemExit("没有生成任何动画帧；请检查 salabim 动画环境")
-    if output.suffix.lower() == ".gif":
-        _run_ffmpeg(frames, "seq_%06d.png", output, fps, scale_width=960)
+
+    suffix = output.suffix.lower()
+    if suffix == ".mp4":
+        _run_ffmpeg(frames / "seq_%06d.png", output, fps)
+        video, gif_target = output, output.with_suffix(".gif") if want_gif else None
+    elif suffix == ".gif":
+        video = frames / "_silent.mp4"
+        _run_ffmpeg(frames / "seq_%06d.png", video, fps)
+        gif_target = output
     else:
-        _run_ffmpeg(frames, "seq_%06d.png", output, fps)
+        raise SystemExit(f"不支持的输出格式 {output.suffix}；请使用 .mp4 或 .gif")
+
+    if gif_target is not None:
+        _run_ffmpeg(video, gif_target, fps, scale_width=960)
 
 
 # ---------- 主流程 ----------
@@ -682,9 +752,7 @@ def main(argv: list[str] | None = None) -> None:
             f"已渲染 {len(frame_files)} 帧（{scenario.name}，种子 {args.seed}，"
             f"{CANVAS_W:.0f}x{CANVAS_H:.0f} @ {args.fps} fps）"
         )
-        _encode(frames, args.output, args.fps)
-        if args.gif:
-            _encode(frames, args.output.with_suffix(".gif"), args.fps)
+        _encode(frames, args.output, args.fps, want_gif=args.gif)
 
     result = recorder.build_result(scenario, calendar.seed, calendar.run_id, state.pool, params)
     print(

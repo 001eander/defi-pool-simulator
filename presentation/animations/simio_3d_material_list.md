@@ -50,6 +50,9 @@
 
 - 左屏：`presentation/animations/pool_trajectory.gif`（Python salabim 的 169 条
   小时快照）——展示储备、池内价 / 外部价、固定 1 份份额价值，是**数据真值**。
+- 中屏：`presentation/animations/salabim_facility_view.gif`（salabim 设施视图）——
+  与 Simio Facility 同名布局：四类事件源、流动性池、四个出口、8 项实时指标，
+  以及按增量生成的实体流；由 `salabim_facility_view.py` 复现。
 - 右屏：Simio 3D 录屏——展示实体流、池对象布局与 3D 装饰，是**过程直观**。
 - 讲解口径：两套实现共享同一建模规范与同一批共同日历；事件顺序都是
   “市场更新（含套利）> LP 添加 / 移除 > 普通交易”，处理时长为 0。

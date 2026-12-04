@@ -264,17 +264,17 @@ class MarketTicker(sim.Component):
             )
 
 
-def run_once(
+def build_simulation(
     scenario: Scenario,
     calendar: SeedInputs,
     params: SimulationParameters = DEFAULT_PARAMETERS,
     *,
     animate: bool = False,
-) -> RunResult:
-    """用四个 salabim 组件跑完一个预生成日历，返回指标与 169 条快照。
+) -> tuple[sim.Environment, _SimulationState, MetricsRecorder]:
+    """构造尚未运行的 salabim 环境、共享状态与指标记录器。
 
-    ``animate`` 只打开 salabim 的可视化窗口，不改变事件顺序、随机流或任何
-    数值结果；默认关闭，测试与批量运行不受影响。
+    供演示动画复用同一套组件和日历；返回的 ``env`` 由调用方负责 ``run()``。
+    构造本身不推进时间，因此不影响任何数值结果。
     """
     pool = LiquidityPool(
         reserve_a=params.initial_reserve_a,
@@ -295,5 +295,25 @@ def run_once(
     LpAddArrivals(env=env, calendar=calendar, state=state)
     LpRemoveArrivals(env=env, calendar=calendar, state=state)
     MarketTicker(env=env, calendar=calendar, state=state)
+    return env, state, recorder
+
+
+def run_once(
+    scenario: Scenario,
+    calendar: SeedInputs,
+    params: SimulationParameters = DEFAULT_PARAMETERS,
+    *,
+    animate: bool = False,
+) -> RunResult:
+    """用四个 salabim 组件跑完一个预生成日历，返回指标与 169 条快照。
+
+    ``animate`` 只打开 salabim 的可视化窗口，不改变事件顺序、随机流或任何
+    数值结果；默认关闭，测试与批量运行不受影响。
+    """
+    env, state, recorder = build_simulation(
+        scenario, calendar, params, animate=animate
+    )
     env.run()
-    return recorder.build_result(scenario, calendar.seed, calendar.run_id, pool, params)
+    return recorder.build_result(
+        scenario, calendar.seed, calendar.run_id, state.pool, params
+    )

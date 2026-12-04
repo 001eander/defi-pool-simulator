@@ -808,6 +808,9 @@ def _simio_material_list(manifest: dict[str, Any]) -> str:
 
 - 左屏：`presentation/animations/pool_trajectory.gif`（Python salabim 的 169 条
   小时快照）——展示储备、池内价 / 外部价、固定 1 份份额价值，是**数据真值**。
+- 中屏：`presentation/animations/salabim_facility_view.gif`（salabim 设施视图）——
+  与 Simio Facility 同名布局：四类事件源、流动性池、四个出口、8 项实时指标，
+  以及按增量生成的实体流；由 `salabim_facility_view.py` 复现。
 - 右屏：Simio 3D 录屏——展示实体流、池对象布局与 3D 装饰，是**过程直观**。
 - 讲解口径：两套实现共享同一建模规范与同一批共同日历；事件顺序都是
   “市场更新（含套利）> LP 添加 / 移除 > 普通交易”，处理时长为 0。
@@ -898,7 +901,7 @@ def _presentation_readme(
 | `tables/` | `key_metrics.csv`、`factorial_effects.csv`、`anova_key.csv`、`independent_welch_summary.csv`、`extreme_checks.csv`、`teacher_feedback_closure.csv` |
 | `figures/` | 10 张 PNG，中文标签、统一配色、直接标注 |
 | `scripts/` | 每图一个独立脚本，带 PEP 723 inline dependency metadata |
-| `animations/` | `pool_trajectory.gif`、`salabim_walkthrough.py`、`simio_3d_material_list.md` |
+| `animations/` | `pool_trajectory.gif`、`salabim_facility_view.mp4` / `.gif`、`salabim_walkthrough.py`、`salabim_facility_view.py`、`simio_3d_material_list.md` |
 | `teacher_feedback_closure.md` | 教师五条反馈逐条闭环 |
 
 ## 2. 建议 slide 顺序（14 页）
@@ -917,7 +920,7 @@ def _presentation_readme(
 | 10 | LP 净收益会计 | `fig10_accounting.png` | 净收益 = 价格重估 + 成交净变动 + 留池手续费，残差远低于 1e-6 阈值。 |
 | 11 | 统计等价 | `fig08_equivalence.png` | 主门槛 {equivalent}/{family}；独立 Welch {int(overall['equivalent'])}/{int(overall['inconclusive'])}/{int(overall['differs'])}，不能写成全部通过。 |
 | 12 | 极端值与稳健性 | `fig09_extreme_matrix.png` | X1–X10 在 Python 与 Simio 两侧全部通过。 |
-| 13 | 过程演示 | `animations/pool_trajectory.gif` + Simio 录屏 | 左屏数据真值，右屏 3D 过程直观。 |
+| 13 | 过程演示 | `animations/pool_trajectory.gif`、`animations/salabim_facility_view.gif`、Simio 3D 录屏 | 左侧数据真值，中间 salabim 设施视图（过程 + 实时指标），右侧 Simio 3D 直观。 |
 | 14 | 结论、限制与建议 | `README.md` §4 | 波动是主风险；费率是收益杠杆；大单守恒支持方案可比。 |
 
 ## 3. 关键结论与 caveat
@@ -987,7 +990,10 @@ uv run python -m defi_pool_simulator sensitivity --output-dir simio/results/revi
 # 5) 构建 presentation（--skip-animation 可跳过 GIF，快速测试）
 uv run python -m defi_pool_simulator presentation --out-dir presentation --skip-animation
 
-# 6) 单张图独立运行（改标签 / 颜色 / 子集）
+# 6) 重新生成 salabim 设施视图（MP4 + GIF，需 ffmpeg）
+uv run --script presentation/animations/salabim_facility_view.py --gif
+
+# 7) 单张图独立运行（改标签 / 颜色 / 子集）
 uv run --script presentation/scripts/plot_02_price_paths.py \\
   --data-dir presentation/data --out /tmp/fig02.png --scenarios S1,S3
 uv run --script presentation/scripts/plot_03_passive_vs_hold.py \\
@@ -1011,7 +1017,11 @@ uv run --script presentation/scripts/plot_03_passive_vs_hold.py \\
   的正确解读是“没有证据表明存在系统性差异”，不是“已证明全部等价”。
 - **ANOVA 假设**：平衡设计固定效应模型，假设观测独立同分布；配对稳健性由同日历
   配对区间单独承担。
-- **动画代表性**：GIF 取 S3 单个代表性日历（seed 20261026），不代表 30 日历均值。
+- **动画代表性**：`pool_trajectory.gif` 与 `salabim_facility_view.gif` 均取 S3 单个
+  代表性日历（seed 20261026），不代表 30 日历均值；设施视图只读取实时状态，
+  不改变事件顺序或数值结果。
+- **设施视图依赖 ffmpeg**：`salabim_facility_view.py` 先写逐帧 PNG，再由 ffmpeg
+  编码为 MP4 / GIF；无 ffmpeg 时可用 `--interactive` 直接打开实时窗口。
 - **字体**：Windows 使用 Microsoft YaHei / SimHei；若环境缺字，matplotlib 回退到
   DejaVu Sans，中文会显示方块。
 

@@ -50,7 +50,7 @@ uv run ruff check .        # 静态检查
 - `presentation/tables/`：`key_metrics.csv`、`factorial_effects.csv`、`anova_key.csv`、`independent_welch_summary.csv`、`extreme_checks.csv`、`teacher_feedback_closure.csv`；
 - `presentation/data/`：画图所需最小数据，脚本不重新跑仿真；
 - `presentation/scripts/`：每图一个带 PEP 723 metadata 的独立脚本，可 `uv run --script` 改标签 / 颜色 / 子集；
-- `presentation/animations/`：`pool_trajectory.gif`、`salabim_walkthrough.py`、`simio_3d_material_list.md`；
+- `presentation/animations/`：`pool_trajectory.gif`、`salabim_facility_view.mp4` / `.gif`（Simio 风格设施视图与 8 项实时指标）、`salabim_walkthrough.py`、`salabim_facility_view.py`、`simio_3d_material_list.md`；
 - `presentation/README.md`：建议 slide 顺序、每图讲法、复现命令与已知限制；
 - `presentation/teacher_feedback_closure.md`：教师五条反馈逐条闭环表。
 

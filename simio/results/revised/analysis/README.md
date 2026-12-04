@@ -1,6 +1,6 @@
 # 全因子、ANOVA 与独立复核分析
 
-- 生成时间：2026-12-04T00:04:02.213801+00:00
+- 生成时间：2026-12-04T00:58:32.611969+00:00
 - 主分析来源：Python 共同日历（`simio/results/revised/python/common/Python逐次运行结果.csv`）
 - 跨实现参照：Simio 共同日历（`simio/results/revised/common/Simio逐次运行结果.csv`）
 - Python 独立：`simio/results/revised/python/independent/Python逐次运行结果.csv`
@@ -84,7 +84,7 @@
 - BH-FDR 拒绝（q=0.05）：80
 - 点估计落在 δ 内：197 / 480；其中 115 个因 95% 区间过宽未判等价。
 - 可解释判定：equivalent 82，inconclusive 398，differs 0。
-- n=30 非配对检验对 1% δ 的功效限制；共同日历配对主门槛仍 480/480 等价，跨实现效应 480/480 等价。
+- n=30 非配对检验对 1% δ 的功效限制；共同日历配对主门槛见 `alignment/common/summary.json`；跨实现效应 480/480 等价。
 
 按指标汇总的未等价情况（passed / total）：
 

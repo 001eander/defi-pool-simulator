@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["matplotlib>=3.11.2", "pandas>=3.1.0", "numpy>=2.5.4"]
 # ///
-"""图 8：等价检验——共同日历主门槛 480/480 与独立 Welch 复核。"""
+"""图 8：等价检验——共同日历配对主门槛与独立 Welch 复核。"""
 
 from __future__ import annotations
 
@@ -51,7 +51,9 @@ def main() -> None:
     main_axis.set_yticklabels(["共同日历\n配对 TOST"])
     main_axis.set_xlim(0, family)
     main_axis.set_xlabel("方案 × 指标组合数")
-    main_axis.set_title("主门槛：全部等价", loc="left", fontsize=12)
+    main_axis.set_title(
+        f"主门槛：{equivalent}/{family} 等价", loc="left", fontsize=12
+    )
     main_axis.grid(True, axis="x", color=pc.GRID, linewidth=0.8)
     main_axis.set_axisbelow(True)
     main_axis.text(
@@ -87,14 +89,14 @@ def main() -> None:
     welch_axis.set_yticks(y_positions)
     welch_axis.set_yticklabels([label for label, _, _ in verdicts])
     welch_axis.set_xlim(0, family * 1.12)
-    welch_axis.set_xlabel("方案 × 指标组合数（共 480）")
+    welch_axis.set_xlabel(f"方案 × 指标组合数（共 {family}）")
     welch_axis.set_title("复核：独立日历非配对 Welch（n=30）", loc="left", fontsize=12)
     welch_axis.grid(True, axis="x", color=pc.GRID, linewidth=0.8)
     welch_axis.set_axisbelow(True)
     welch_axis.text(
         0.0,
         -0.30,
-        f"0 项判为不同 → 无系统性差异证据；点估计落在 δ 内 "
+        f"{int(overall['differs'])} 项判为不同 → 无系统性差异证据；点估计落在 δ 内 "
         f"{int(overall['point_within_delta'])} / {family}；\n"
         "其余因 95% 区间过宽未判等价 → 这是 n=30 非配对检验对 1% δ 的功效限制。",
         transform=welch_axis.transAxes,
@@ -106,7 +108,7 @@ def main() -> None:
     )
 
     fig.suptitle(
-        args.title or "统计等价：主门槛全部通过，独立复核不宣称全部通过",
+        args.title or "统计等价：共同配对主门槛与独立复核",
         fontsize=14,
         fontweight="bold",
         x=0.01,
@@ -116,7 +118,7 @@ def main() -> None:
     pc.footer(
         fig,
         "独立 Welch 只作复核，不替代共同日历配对主门槛；"
-        "未等价不等于实现不一致，须结合 480/480 主门槛与跨实现效应 480/480 解读。",
+        f"未等价不等于实现不一致，须结合 {equivalent}/{family} 主门槛与跨实现效应解读。",
     )
     pc.save(fig, args.out)
 

@@ -472,7 +472,7 @@ Python 与 Simio 共用 7 个控制列：
 | X3 | 3% 容忍度边界 | 用 ε = 1e-9 构造滑点为 `0.03 - ε` 与 `0.03 + ε` 的订单，避免浮点相等歧义 | `0.03 - ε` 成交、`0.03 + ε` 拒绝；`Success = 1`、`SlipReject = 1` | 规范语义保持 `滑点 <= 0.03` 成交、`> 0.03` 拒绝；成交后储备变化与 `out` 公式相对误差 ≤ 1e-9 |
 | X4 | 超额撤出与 1 份保留 | 从初始状态发起远大于 `x` 的移除请求（`requested_a >> x`） | `Shares == 1`（份额恰为下限）、`LPShortfall > 0`、`LPRemoves == 1` | 储备按比例保留：从初始状态直接撤出时 `x = x0/s0`、`y = y0/s0`（一般情形保留撤出前储备的 `1/s`），容差 1e-9；`x, y > 0`；`ReserveErrorA/B <= 1e-6`。修订版**不允许**把储备归零；零储备边界只属于历史 11-06 模型，不作为当前验收 |
 | X5 | 零波动率 | `sigma = 0`，套利开启 | `ExternalPrice = 2.0`，`ArbTrades = 0`，`LossB = TheoryIL = 0` | 169 条快照的 `external_price` 恒为 2.0 |
-| X6 | 价格极值 | 外部价格路径按 `p = max(1e-9, ...)` 钳制；分别构造趋近下限（输入 `1e-12` 被钳到 `1e-9`）与极大值 `1e12` | `TheoryIL` 满足 `0.999998 <= TheoryIL < 1` | `ExternalPrice >= 1e-9`；`IdealPoolB`、`PassiveShareB` 有限且非负 |
+| X6 | 价格极值 | 外部价格路径按 `p = max(1e-9, ...)` 钳制；分别构造趋近下限（输入 `1e-12` 被钳到 `1e-9`）与极大值 `1e12` | `TheoryIL` 满足 `0.9999 <= TheoryIL < 1`（保守下界） | `ExternalPrice >= 1e-9`；`IdealPoolB`、`PassiveShareB` 有限且非负。解析值：初始价 2.0、`p = 1e12` 时约 `0.99999717`；`p = 1e-9` 时约 `0.9999553`。`0.9999` 是两套实现共同满足的保守下界，`0.999998` 在 `p = 1e-9` 时不可达 |
 | X7 | 份额下限后的再次撤出 | 先撤到 1 份，再发一次移除请求 | 第二次请求使 `LPSkipped` 增加 1、`LPRemoves` 不变、`Shares == 1` | 第二次请求储备不变；`LPShortfall` 增加请求量；`ReserveErrorA/B <= 1e-6` |
 | X8 | 高大单守恒 | 对同一日历应用高清变换 | 每方向笔数不变、名义 A 总量不变、大单数 = `round(0.20*N)`、规模在档位区间 | `OrderDemandA` 与 `OrderDemandAtoB` 与基准日历相等 |
 | X9 | 套利固定成本边界 | 用 ε = 1e-9 构造 `profit = 25 - ε` 与 `profit = 25 + ε` 的两种外部价 | 前者 `ArbTrades = 0`，后者 `ArbTrades = 1`；t=0 不套利；每小时最多一笔 | 执行后 `|q - p|` 严格小于执行前；规范语义保持 `profit > 25` 才执行 |

@@ -225,6 +225,44 @@ def test_components_record_every_calendar_event() -> None:
     assert result["SlippageFailurePath"] == result["SlipReject"]
 
 
+def test_same_timestamp_lp_events_follow_calendar_row_order() -> None:
+    """同刻 ADD 与 REMOVE 均属 LP 优先级，必须按 calendar.events 行序处理。"""
+    add = event(1.0, EventKind.ADD, amount_a=1_000_000.0)
+    remove = event(1.0, EventKind.REMOVE, amount_a=10_000_000.0)
+    path = (2.0, 2.0)
+
+    def calendar(events: list[InputEvent]) -> SeedInputs:
+        return SeedInputs(
+            seed=1,
+            run_id=1,
+            events=tuple(events),
+            low_prices=path,
+            high_prices=path,
+        )
+
+    added_first = run_once(
+        S1,
+        calendar([add, remove]),
+        SimulationParameters(duration_hours=1),
+    )
+    removed_first = run_once(
+        S1,
+        calendar([remove, add]),
+        SimulationParameters(duration_hours=1),
+    )
+
+    # ADD 先：储备先翻倍再撤到 1 份，最终储备按撤出后比例保留。
+    assert added_first["Shares"] == pytest.approx(1.0)
+    assert added_first["LPRemoves"] == 1
+    assert added_first["ReserveA"] == pytest.approx(10_000.0)
+    assert added_first["ReserveB"] == pytest.approx(20_000.0)
+
+    # REMOVE 先：先撤到 1 份，再注入 1,000,000 A，份额与储备都不同。
+    assert removed_first["Shares"] > 1.0
+    assert removed_first["ReserveA"] == pytest.approx(1_010_000.0)
+    assert removed_first.metrics != added_first.metrics
+
+
 def test_same_calendar_reproduces_the_run() -> None:
     calendar = synthetic_calendar(
         [

@@ -61,8 +61,9 @@ X 场景，`ReplicationsRequired=1`、`Active=true`。运行后 16 个 X 场景�
 | X10S3off | 16 | 0.003 | 1 | 0 | 0 | 90000016 |
 
 所有场景 `ArbFixedCostB=25`、`CustomerTolerance=0.03`。`seed` 是日历标签，
-不是 Simio 随机数种子；Simio 的 seed 标定为 `90000000 + CalendarRun`，
-Python 侧为 `20300000 + CalendarRun - 1`，两侧按**场景名**对照，不按 seed 数值。
+不是 Simio 随机数种子；两侧统一标定为 `90000000 + CalendarRun`
+（`CalendarRun` 1–16 → `90000001`–`90000016`）。Python 侧使用相同 seed 标签，
+对照仍按**场景名**进行。
 
 ## 3. 结果与指纹
 

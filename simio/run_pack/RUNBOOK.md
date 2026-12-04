@@ -101,7 +101,9 @@ python simio/run_pack/export_simio_results.py \
 ```
 
 `--seed-from-calendar-run` 在 common/independent 下仍为
-`seed_base + (CalendarRun - 1)`；在 extreme 下为 `seed_base + CalendarRun`。
+`seed_base + (CalendarRun - 1)`；在 extreme 下为 `seed_base + CalendarRun`，
+即 `90000000 + CalendarRun`（1–16 → 90000001–90000016）。Python 极端值证据使用
+同一 seed 标签，两侧按场景名对照。
 边界场景独立归档，不进入主实验均值/区间。
 
 ## 7. 失败停止规则

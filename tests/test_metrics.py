@@ -1,12 +1,11 @@
 """T3：67 项指标契约、固定份额对照、无常损失与会计恒等式。"""
 
 import math
-from pathlib import Path
 
-import pandas as pd
 import pytest
 
 from defi_pool_simulator.calendar import EventKind, InputEvent, SeedInputs
+from defi_pool_simulator.contract import EXPECTED_METRIC_COLUMNS
 from defi_pool_simulator.metrics import METRIC_COLUMNS
 from defi_pool_simulator.model import run_once
 from defi_pool_simulator.parameters import (
@@ -15,28 +14,8 @@ from defi_pool_simulator.parameters import (
     SimulationParameters,
 )
 
-ARCHIVE = (
-    Path(__file__).resolve().parents[1]
-    / "simio"
-    / "results"
-    / "revised"
-    / "Simio逐次运行结果.csv"
-)
-
 S1 = FORMAL_SCENARIOS[0]
 ARB_OFF_S1 = SCENARIOS_BY_NAME["ArbOffS1"]
-
-
-def _require_archive() -> pd.DataFrame:
-    if not ARCHIVE.exists():
-        pytest.skip(f"缺少 Simio 归档结果：{ARCHIVE}")
-    return pd.read_csv(ARCHIVE)
-
-
-def _cells_close(
-    actual: float, expected: float, *, rel: float = 1e-9, abs_: float = 1e-6
-) -> bool:
-    return abs(actual - expected) <= max(abs_, rel * abs(expected))
 
 
 def event(
@@ -77,22 +56,10 @@ def synthetic_calendar(
 # ---------- 67 列契约 ----------
 
 
-def test_metric_columns_are_the_simio_archive_metric_header_in_order() -> None:
-    archive = _require_archive()
-
+def test_metric_columns_are_the_frozen_67_column_contract_in_order() -> None:
     assert len(METRIC_COLUMNS) == 67
     assert len(set(METRIC_COLUMNS)) == 67
-    header = archive.columns.tolist()
-    assert header[:7] == [
-        "scenario",
-        "seed",
-        "input_id",
-        "fee",
-        "sigma",
-        "mix_level",
-        "arbitrage_enabled",
-    ]
-    assert list(METRIC_COLUMNS) == header[7:]
+    assert tuple(METRIC_COLUMNS) == EXPECTED_METRIC_COLUMNS
 
 
 # ---------- 标准无常损失 ----------
@@ -241,76 +208,5 @@ def test_accounting_identities_hold_on_a_full_calendar() -> None:
     )
 
 
-# ---------- 端到端对齐 ----------
-
-
-def test_s1_seed_20261026_matches_the_simio_archive_row() -> None:
-    archive = _require_archive()
-    expected = archive[(archive["scenario"] == "S1") & (archive["seed"] == 20261026)]
-    assert len(expected) == 1
-    expected = expected.iloc[0]
-
-    from defi_pool_simulator.calendar import build_calendar
-
-    result = run_once(S1, build_calendar(20261026), SimulationParameters())
-
-    mismatches = [
-        (metric, result[metric], float(expected[metric]))
-        for metric in METRIC_COLUMNS
-        if not _cells_close(result[metric], float(expected[metric]))
-    ]
-    assert mismatches == []
-    assert {
-        "Arrivals": result["Arrivals"],
-        "Success": result["Success"],
-        "VolumeA": result["VolumeA"],
-        "MarketFeeB": result["MarketFeeB"],
-        "LPNetIncomeB": result["LPNetIncomeB"],
-        "PassiveVsHoldPct": result["PassiveVsHoldPct"],
-        "ArbTrades": result["ArbTrades"],
-        "ReserveA": result["ReserveA"],
-    } == pytest.approx(
-        {
-            "Arrivals": 2_099.0,
-            "Success": 2_051.0,
-            "VolumeA": 8_252_892.0,
-            "MarketFeeB": 95_944.76549206174,
-            "LPNetIncomeB": 1_098_899.7988156602,
-            "PassiveVsHoldPct": 0.037783117942713496,
-            "ArbTrades": 144.0,
-            "ReserveA": 3_207_641.333590061,
-        }
-    )
-
-
-@pytest.mark.alignment
-def test_all_246_archive_rows_match_cell_by_cell() -> None:
-    archive = _require_archive()
-    assert len(METRIC_COLUMNS) == 67
-
-    from defi_pool_simulator.calendar import build_calendar
-    from defi_pool_simulator.parameters import SCENARIOS_BY_NAME
-
-    params = SimulationParameters()
-    calendars: dict[int, object] = {}
-    mismatches: list[str] = []
-    compared_rows = 0
-    for scenario_name, group in archive.groupby("scenario", sort=False):
-        scenario = SCENARIOS_BY_NAME[str(scenario_name)]
-        for _, expected in group.iterrows():
-            seed = int(expected["seed"])
-            if seed not in calendars:
-                calendars[seed] = build_calendar(seed)
-            result = run_once(scenario, calendars[seed], params)
-            compared_rows += 1
-            for metric in METRIC_COLUMNS:
-                actual = result[metric]
-                reference = float(expected[metric])
-                if not _cells_close(actual, reference):
-                    mismatches.append(
-                        f"{scenario_name}/{seed}/{metric}: "
-                        f"{actual!r} != {reference!r}"
-                    )
-
-    assert compared_rows == 246
-    assert len(mismatches) == 0, "\n".join(mismatches[:20])
+# 端到端统计对齐由 ``tests/test_validation.py`` 的 alignment marker 测试覆盖；
+# 逐格比对已按 ADR-0002 §4、spec §8 与 US41 退役。

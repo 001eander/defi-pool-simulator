@@ -158,7 +158,6 @@ class SimulationParameters:
     high_mix_target: float = 0.20
     high_mix_amount_a: tuple[int, int] = (10_000, 14_000)
 
-    seed_base: int = CALENDAR_SEED_BASES[CalendarSet.COMMON]
     replications: int = SEEDS_PER_SET
     trade_classes: tuple[TradeClass, ...] = field(default_factory=default_trade_classes)
 

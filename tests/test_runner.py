@@ -9,6 +9,7 @@ import pytest
 
 from defi_pool_simulator.__main__ import main
 from defi_pool_simulator.calendar import EventKind, build_calendar
+from defi_pool_simulator.contract import EXPECTED_RESULT_COLUMNS
 from defi_pool_simulator.metrics import METRIC_COLUMNS, SNAPSHOT_COLUMNS
 from defi_pool_simulator.parameters import (
     ALL_SCENARIOS,
@@ -26,9 +27,6 @@ from defi_pool_simulator.runner import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ARCHIVED_SIMIO_RESULTS = (
-    REPO_ROOT / "simio" / "results" / "revised" / "Simio逐次运行结果.csv"
-)
 EVIDENCE_DIRS = {
     "common": REPO_ROOT / "simio" / "results" / "revised" / "python" / "common",
     "independent": REPO_ROOT
@@ -221,10 +219,7 @@ def test_cli_all_scenarios_and_two_seeds_emit_the_grid_contract(tmp_path) -> Non
     summary = pd.read_csv(output / "方案汇总.csv", encoding="utf-8-sig")
     manifest = json.loads((output / "experiment.json").read_text(encoding="utf-8"))
 
-    archived_columns = list(
-        pd.read_csv(ARCHIVED_SIMIO_RESULTS, nrows=0, encoding="utf-8-sig").columns
-    )
-    assert list(runs.columns) == archived_columns
+    assert list(runs.columns) == list(EXPECTED_RESULT_COLUMNS)
     assert len(runs) == 10 * 2
     assert runs["scenario"].unique().tolist() == [
         scenario.name for scenario in ALL_SCENARIOS
@@ -386,9 +381,7 @@ def test_committed_python_evidence_matches_the_300_run_contract(
     summary = pd.read_csv(directory / "方案汇总.csv", encoding="utf-8-sig")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    archived_columns = list(
-        pd.read_csv(ARCHIVED_SIMIO_RESULTS, nrows=0, encoding="utf-8-sig").columns
-    )
+    assert list(runs.columns) == list(EXPECTED_RESULT_COLUMNS)
     expected_seeds = list(seeds_for(calendar_set))
     expected_run_ids = (
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, *range(12, 32)]
@@ -396,7 +389,6 @@ def test_committed_python_evidence_matches_the_300_run_contract(
         else list(range(1, 31))
     )
 
-    assert list(runs.columns) == archived_columns
     assert len(runs) == 300
     assert not runs.duplicated(["scenario", "seed", "input_id"]).any()
     assert runs["scenario"].nunique() == 10

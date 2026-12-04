@@ -22,6 +22,17 @@
 
 正式日历标签为 20261026–20261055（30 个），Simio `CalendarRun` 取 1–10、12–31；RunID 11 是历史边界日历，正式实验排除。独立日历标签为 20281026–20281055，RunID 1–30。`seed` 是日历标签，不是 Simio 随机数种子。
 
+## Presentation 交付包
+
+演示材料见 [`../presentation/README.md`](../presentation/README.md)：
+
+- 图表：[`../presentation/figures/`](../presentation/figures/)（10 张 PNG，中文标签）与
+  [`../presentation/scripts/`](../presentation/scripts/)（每图独立 PEP 723 脚本）。
+- 动画：[`../presentation/animations/`](../presentation/animations/)（salabim GIF、过程演示脚本、
+  Simio 3D 素材清单）。
+- 教师五条反馈闭环：[`../presentation/teacher_feedback_closure.md`](../presentation/teacher_feedback_closure.md)
+  与 [`../presentation/tables/teacher_feedback_closure.csv`](../presentation/tables/teacher_feedback_closure.csv)。
+
 ## 运行包与 live 模型状态
 
 - `run_pack/common/`、`run_pack/independent/`、`run_pack/extreme/`：四张输入表 CSV、

@@ -59,8 +59,12 @@ def test_extreme_runs_have_74_columns_and_one_row_per_subscenario(extreme_run) -
     assert list(runs.columns) == list(EXPECTED_RESULT_COLUMNS)
     assert set(runs["scenario"]) == {scenario.name for scenario in scenarios}
 
-    # 边界场景使用独立种子块，不会与主实验 20261026–20261055 混淆。
-    assert runs["seed"].min() >= EXTREME_SEED_BASE
+    # 边界场景使用统一标签块：90000000 + CalendarRun（1..16 → 90000001..90000016）。
+    expected_seeds = {
+        scenario.name: EXTREME_SEED_BASE + scenario.run_id for scenario in scenarios
+    }
+    assert dict(zip(runs["scenario"], runs["seed"], strict=True)) == expected_seeds
+    assert set(runs["seed"]) == set(range(90_000_001, 90_000_017))
 
 
 def test_every_extreme_check_passes(extreme_run) -> None:

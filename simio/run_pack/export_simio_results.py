@@ -41,6 +41,7 @@ from defi_pool_simulator.contract import (  # noqa: E402
     sha256_file,
 )
 from defi_pool_simulator.parameters import (  # noqa: E402
+    ALL_SCENARIOS,
     CALENDAR_SEED_BASES,
     DEFAULT_PARAMETERS,
     SCENARIOS_BY_NAME,
@@ -53,17 +54,9 @@ DEFAULT_MODEL_FILE = _REPO_ROOT / "simio" / "model" / "DeFiPool_Revised_20261127
 RUN_PACK_DIR = Path(__file__).resolve().parent
 SIMIO_VERSION = "21.298.57236.0"
 
-DEFAULT_EXPERIMENTS: tuple[str, ...] = (
-    "Revised_S1",
-    "Revised_S2",
-    "Revised_S3",
-    "Revised_S4",
-    "Revised_S5",
-    "Revised_S6",
-    "Revised_S7",
-    "Revised_S8",
-    "Revised_ArbOffS1",
-    "Revised_ArbOffS3",
+#: 实验名由 ``parameters.ALL_SCENARIOS`` 推导，不在本脚本硬编码 S1–S8 网格。
+DEFAULT_EXPERIMENTS: tuple[str, ...] = tuple(
+    f"Revised_{scenario.name}" for scenario in ALL_SCENARIOS
 )
 
 KNOWN_CONTROLS: tuple[str, ...] = (

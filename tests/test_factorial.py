@@ -19,7 +19,11 @@ from defi_pool_simulator.__main__ import main
 from defi_pool_simulator.contract import (
     EXPECTED_METRIC_COLUMNS,
     RESULT_CONTROL_COLUMNS,
+    ManifestError,
     SchemaError,
+    StaleManifestError,
+    calendar_set_sha256,
+    sha256_file,
 )
 from defi_pool_simulator.factorial import (
     ANOVA_SOURCES,
@@ -79,12 +83,14 @@ def _frame(
     scenarios: tuple[str, ...],
     n: int = 30,
     value_fn=None,
+    *,
+    seed_start: int = 20261026,
 ) -> pd.DataFrame:
     """按方案×种子构造宽表；``value_fn(scenario, seed) -> dict``。"""
     rows: list[dict] = []
     for scenario in scenarios:
         for index in range(n):
-            seed = 20261026 + index
+            seed = seed_start + index
             values = value_fn(scenario, seed) if value_fn else None
             rows.append(_row(scenario, seed, index + 1, values))
     return pd.DataFrame(rows, columns=[*RESULT_CONTROL_COLUMNS, *EXPECTED_METRIC_COLUMNS])
@@ -114,7 +120,7 @@ def _write_csv(path: Path, frame: pd.DataFrame) -> Path:
 
 def test_metric_units_cover_all_expected_metrics() -> None:
     for metric in EXPECTED_METRIC_COLUMNS:
-        assert metric_unit(metric) in {"枚 A", "枚 B", "比例", "百分点", "计数"}
+        assert metric_unit(metric) in {"枚 A", "枚 B", "数量", "比例", "百分点", "计数"}
 
 
 def test_metric_unit_representative_labels() -> None:
@@ -123,6 +129,19 @@ def test_metric_unit_representative_labels() -> None:
     assert metric_unit("SmallAvgSlip") == "比例"
     assert metric_unit("PassiveVsHoldPct") == "百分点"
     assert metric_unit("ArbTrades") == "计数"
+
+
+def test_amount_scale_metrics_share_one_classification_source() -> None:
+    """Shares/ExternalPrice/PoolPrice 与 validation 的金额尺度一致，不再单独归类。"""
+    from defi_pool_simulator.validation import AMOUNT_METRICS, metric_scale
+
+    for metric in ("Shares", "ExternalPrice", "PoolPrice", "OrderDemandAtoB"):
+        assert metric_scale(metric) == "amount"
+        assert metric in AMOUNT_METRICS
+    assert metric_unit("Shares") == "数量"
+    assert metric_unit("ExternalPrice") == "数量"
+    assert metric_unit("OrderDemandAtoB") == "枚 A"
+    assert metric_unit("LPShortfall") == "枚 A"
 
 
 # ---------------------------------------------------------------------------
@@ -510,12 +529,20 @@ def test_cross_implementation_effects_detects_large_difference() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _write_common_fixture(directory: Path, source: str) -> Path:
+CALENDAR_TABLES = ("TradeInputs", "AddInputs", "RemoveInputs", "MarketInputs")
+COMMON_SEEDS = tuple(range(20261026, 20261056))
+PYTHON_INDEPENDENT_SEEDS = tuple(range(20271026, 20271056))
+SIMIO_INDEPENDENT_SEEDS = tuple(range(20281026, 20281056))
+
+
+def _write_common_fixture(
+    directory: Path, source: str, *, seed_start: int = 20261026
+) -> Path:
     cells = _cell_values()
     scenarios = (*SIGNS, "ArbOffS1", "ArbOffS3")
 
     def values(scenario: str, seed: int) -> dict[str, float]:
-        t = float(seed - 20261026)
+        t = float(seed - seed_start)
         if scenario == "ArbOffS1":
             return {"VolumeA": cells["S1"] - 5.0 + t, "ArbTrades": 0.0}
         if scenario == "ArbOffS3":
@@ -523,28 +550,145 @@ def _write_common_fixture(directory: Path, source: str) -> Path:
         factor = 1.0 if source == "simio" else 1.001
         return {"VolumeA": factor * cells[scenario] + t, "ArbTrades": 100.0 + t}
 
-    frame = _frame(scenarios, n=30, value_fn=values)
+    frame = _frame(scenarios, n=30, value_fn=values, seed_start=seed_start)
     return _write_csv(directory / f"{source}.csv", frame)
 
 
-def _write_independent_fixture(directory: Path, source: str, shift: float) -> Path:
+def _write_independent_fixture(
+    directory: Path, source: str, shift: float, *, seed_start: int
+) -> Path:
     cells = _cell_values()
 
     def values(scenario: str, _seed: int) -> dict[str, float]:
         base = cells.get(scenario, 0.0)
         return {"VolumeA": base + shift}
 
-    frame = _frame((*SIGNS, "ArbOffS1", "ArbOffS3"), n=30, value_fn=values)
+    frame = _frame(
+        (*SIGNS, "ArbOffS1", "ArbOffS3"),
+        n=30,
+        value_fn=values,
+        seed_start=seed_start,
+    )
     return _write_csv(directory / f"{source}.csv", frame)
 
 
+def _write_calendar(directory: Path, *, amount: str = "2.0") -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    for name in CALENDAR_TABLES:
+        (directory / f"{name}.csv").write_text(
+            f"Time,RunID,Class,Direction,Amount,Price\n0,1,0,0,0,{amount}\n",
+            encoding="utf-8",
+        )
+    return directory
+
+
+def _write_model(path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"fixture model bytes")
+    return path
+
+
+def _write_python_experiment(
+    evidence_dir: Path,
+    csv_path: Path,
+    mode: str,
+    seeds: tuple[int, ...],
+    **overrides: object,
+) -> None:
+    payload: dict[str, object] = {
+        "spec_version": "1.0.0",
+        "calendar_mode": mode,
+        "seeds": list(seeds),
+        "results_sha256": sha256_file(csv_path),
+        "rows": len(pd.read_csv(csv_path, encoding="utf-8-sig")),
+    }
+    payload.update(overrides)
+    (evidence_dir / "experiment.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def _write_simio_manifest(
+    evidence_dir: Path,
+    csv_path: Path,
+    calendar_dir: Path,
+    model_file: Path,
+    mode: str,
+    seed_base: int,
+    **overrides: object,
+) -> None:
+    frame = pd.read_csv(csv_path, encoding="utf-8-sig")
+    payload: dict[str, object] = {
+        "spec_version": "1.0.0",
+        "model_file": str(model_file),
+        "model_sha256": sha256_file(model_file),
+        "simio_version": "21.298.57236.0",
+        "calendar_mode": mode,
+        "calendar_seed_base": seed_base,
+        "calendar_set_sha256": calendar_set_sha256(calendar_dir),
+        "scenario_grid": sorted(frame["scenario"].unique().tolist()),
+        "replication_counts": frame.groupby("scenario").size().astype(int).to_dict(),
+        "input_table_row_counts": {name: 1 for name in CALENDAR_TABLES},
+        "exported_at": "2026-12-04T00:00:00+00:00",
+        "operator": "pytest",
+        "seed_semantics": "seed 是日历标签（calendar label），不是 Simio 随机数种子",
+        "results_sha256": sha256_file(csv_path),
+        "results_rows": int(len(frame)),
+    }
+    payload.update(overrides)
+    (evidence_dir / "manifest.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def _build_common_evidence(
+    tmp_path: Path,
+) -> tuple[Path, Path, Path, Path]:
+    python_dir = tmp_path / "common" / "python"
+    simio_dir = tmp_path / "common" / "simio"
+    python_csv = _write_common_fixture(python_dir, "python")
+    simio_csv = _write_common_fixture(simio_dir, "simio")
+    calendar_dir = _write_calendar(tmp_path / "calendars" / "common")
+    model_file = _write_model(tmp_path / "model.spfx")
+    _write_python_experiment(python_dir, python_csv, "common", COMMON_SEEDS)
+    _write_simio_manifest(
+        simio_dir, simio_csv, calendar_dir, model_file, "common", COMMON_SEEDS[0]
+    )
+    return python_csv, simio_csv, calendar_dir, model_file
+
+
+def _build_independent_evidence(
+    tmp_path: Path,
+) -> tuple[Path, Path, Path, Path]:
+    python_dir = tmp_path / "independent" / "python"
+    simio_dir = tmp_path / "independent" / "simio"
+    python_csv = _write_independent_fixture(
+        python_dir, "python", 0.0, seed_start=PYTHON_INDEPENDENT_SEEDS[0]
+    )
+    simio_csv = _write_independent_fixture(
+        simio_dir, "simio", 0.01, seed_start=SIMIO_INDEPENDENT_SEEDS[0]
+    )
+    calendar_dir = _write_calendar(tmp_path / "calendars" / "independent")
+    model_file = _write_model(tmp_path / "model.spfx")
+    _write_python_experiment(
+        python_dir, python_csv, "independent", PYTHON_INDEPENDENT_SEEDS
+    )
+    _write_simio_manifest(
+        simio_dir,
+        simio_csv,
+        calendar_dir,
+        model_file,
+        "independent",
+        SIMIO_INDEPENDENT_SEEDS[0],
+    )
+    return python_csv, simio_csv, calendar_dir, model_file
+
+
 def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
-    common_dir = tmp_path / "common"
-    python_common = _write_common_fixture(common_dir, "python")
-    simio_common = _write_common_fixture(common_dir, "simio")
-    independent_dir = tmp_path / "independent"
-    python_independent = _write_independent_fixture(independent_dir, "python", 0.0)
-    simio_independent = _write_independent_fixture(independent_dir, "simio", 0.01)
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
+    python_independent, simio_independent, independent_calendar, _ = (
+        _build_independent_evidence(tmp_path)
+    )
     output_dir = tmp_path / "analysis"
 
     result = analyze_all(
@@ -553,6 +697,8 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
         python_independent,
         simio_independent,
         output_dir,
+        common_calendar_dir=common_calendar,
+        independent_calendar_dir=independent_calendar,
     )
 
     expected_files = {
@@ -599,10 +745,19 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
 
 
 def test_analyze_all_skips_independent_when_simio_evidence_missing(tmp_path: Path) -> None:
-    common_dir = tmp_path / "common"
-    python_common = _write_common_fixture(common_dir, "python")
-    simio_common = _write_common_fixture(common_dir, "simio")
-    python_independent = _write_independent_fixture(tmp_path / "independent", "python", 0.0)
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
+    python_independent = _write_independent_fixture(
+        tmp_path / "independent" / "python",
+        "python",
+        0.0,
+        seed_start=PYTHON_INDEPENDENT_SEEDS[0],
+    )
+    _write_python_experiment(
+        tmp_path / "independent" / "python",
+        python_independent,
+        "independent",
+        PYTHON_INDEPENDENT_SEEDS,
+    )
 
     result = analyze_all(
         python_common,
@@ -610,6 +765,7 @@ def test_analyze_all_skips_independent_when_simio_evidence_missing(tmp_path: Pat
         python_independent,
         None,
         tmp_path / "analysis",
+        common_calendar_dir=common_calendar,
     )
 
     assert len(result.independent_welch) == 0
@@ -625,9 +781,7 @@ def test_analyze_all_skips_independent_when_simio_evidence_missing(tmp_path: Pat
 
 
 def test_analyze_all_rejects_schema_violation(tmp_path: Path) -> None:
-    common_dir = tmp_path / "common"
-    python_common = _write_common_fixture(common_dir, "python")
-    simio_common = _write_common_fixture(common_dir, "simio")
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
     broken = pd.read_csv(python_common, encoding="utf-8-sig").drop(columns=["VolumeA"])
     _write_csv(python_common, broken)
 
@@ -638,13 +792,126 @@ def test_analyze_all_rejects_schema_violation(tmp_path: Path) -> None:
             None,
             None,
             tmp_path / "analysis",
+            common_calendar_dir=common_calendar,
+        )
+
+
+def test_analyze_all_requires_a_simio_manifest(tmp_path: Path) -> None:
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
+    (simio_common.parent / "manifest.json").unlink()
+
+    with pytest.raises(ManifestError, match="manifest"):
+        analyze_all(
+            python_common,
+            simio_common,
+            None,
+            None,
+            tmp_path / "analysis",
+            common_calendar_dir=common_calendar,
+        )
+
+
+def test_analyze_all_rejects_stale_model_or_calendar_hash(tmp_path: Path) -> None:
+    python_common, simio_common, common_calendar, model_file = _build_common_evidence(
+        tmp_path
+    )
+    simio_dir = simio_common.parent
+
+    _write_simio_manifest(
+        simio_dir,
+        simio_common,
+        common_calendar,
+        model_file,
+        "common",
+        COMMON_SEEDS[0],
+        model_sha256="0" * 64,
+    )
+    with pytest.raises(StaleManifestError, match="模型"):
+        analyze_all(
+            python_common,
+            simio_common,
+            None,
+            None,
+            tmp_path / "analysis",
+            common_calendar_dir=common_calendar,
+        )
+
+    _write_simio_manifest(
+        simio_dir, simio_common, common_calendar, model_file, "common", COMMON_SEEDS[0]
+    )
+    other_calendar = _write_calendar(
+        tmp_path / "calendars" / "other_common", amount="3.0"
+    )
+    with pytest.raises(StaleManifestError, match="日历"):
+        analyze_all(
+            python_common,
+            simio_common,
+            None,
+            None,
+            tmp_path / "analysis",
+            common_calendar_dir=other_calendar,
+        )
+
+
+def test_analyze_all_rejects_common_seed_pair_mismatch(tmp_path: Path) -> None:
+    python_common, simio_common, common_calendar, model_file = _build_common_evidence(
+        tmp_path
+    )
+    frame = pd.read_csv(simio_common, encoding="utf-8-sig")
+    mask = (frame["scenario"] == "S1") & (frame["seed"] == COMMON_SEEDS[-1])
+    frame.loc[mask, "seed"] = 20269999
+    _write_csv(simio_common, frame)
+    _write_simio_manifest(
+        simio_common.parent,
+        simio_common,
+        common_calendar,
+        model_file,
+        "common",
+        COMMON_SEEDS[0],
+    )
+
+    with pytest.raises(ValueError, match="配对|日历"):
+        analyze_all(
+            python_common,
+            simio_common,
+            None,
+            None,
+            tmp_path / "analysis",
+            common_calendar_dir=common_calendar,
+        )
+
+
+def test_analyze_all_rejects_independent_seed_mismatch(tmp_path: Path) -> None:
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
+    python_independent, simio_independent, independent_calendar, _ = (
+        _build_independent_evidence(tmp_path)
+    )
+    frame = pd.read_csv(python_independent, encoding="utf-8-sig")
+    frame["seed"] = [
+        SIMIO_INDEPENDENT_SEEDS[index % 30] for index in range(len(frame))
+    ]
+    _write_csv(python_independent, frame)
+    _write_python_experiment(
+        python_independent.parent,
+        python_independent,
+        "independent",
+        PYTHON_INDEPENDENT_SEEDS,
+    )
+
+    with pytest.raises(ValueError, match="独立|20271026"):
+        analyze_all(
+            python_common,
+            simio_common,
+            python_independent,
+            simio_independent,
+            tmp_path / "analysis",
+            common_calendar_dir=common_calendar,
+            independent_calendar_dir=independent_calendar,
         )
 
 
 def test_analyze_cli_writes_outputs(tmp_path: Path) -> None:
-    common_dir = tmp_path / "common"
-    python_common = _write_common_fixture(common_dir, "python")
-    simio_common = _write_common_fixture(common_dir, "simio")
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
     output_dir = tmp_path / "analysis"
 
     main(
@@ -654,6 +921,8 @@ def test_analyze_cli_writes_outputs(tmp_path: Path) -> None:
             str(python_common),
             "--common-simio",
             str(simio_common),
+            "--common-calendar-dir",
+            str(common_calendar),
             "--output-dir",
             str(output_dir),
         ]
@@ -664,9 +933,7 @@ def test_analyze_cli_writes_outputs(tmp_path: Path) -> None:
 
 
 def test_analyze_cli_exits_nonzero_on_schema_failure(tmp_path: Path) -> None:
-    common_dir = tmp_path / "common"
-    python_common = _write_common_fixture(common_dir, "python")
-    simio_common = _write_common_fixture(common_dir, "simio")
+    python_common, simio_common, common_calendar, _ = _build_common_evidence(tmp_path)
     broken = pd.read_csv(python_common, encoding="utf-8-sig").drop(columns=["VolumeA"])
     _write_csv(python_common, broken)
 
@@ -678,6 +945,8 @@ def test_analyze_cli_exits_nonzero_on_schema_failure(tmp_path: Path) -> None:
                 str(python_common),
                 "--common-simio",
                 str(simio_common),
+                "--common-calendar-dir",
+                str(common_calendar),
                 "--output-dir",
                 str(tmp_path / "analysis"),
             ]

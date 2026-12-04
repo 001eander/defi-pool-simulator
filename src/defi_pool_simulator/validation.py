@@ -180,16 +180,53 @@ class TostResult:
     equivalent: bool
 
 
+def metric_scale(metric: str) -> str:
+    """返回 spec §8.3 的 δ 分类：amount/count/ratio/percentage_point/residual/path_invariant。
+
+    这是单位与 δ 的唯一分类来源；``delta_for``、``metric_unit`` 以及分析输出
+    的单位标签都从这里派生，避免各模块维护第二套分类。
+    """
+    try:
+        return _METRIC_SCALE[metric]
+    except KeyError as error:
+        raise ValueError(f"未知指标 {metric!r}，无法确定 δ 分档") from error
+
+
+def metric_unit(metric: str) -> str:
+    """返回指标展示单位：枚 A / 枚 B / 数量 / 比例 / 百分点 / 计数。
+
+    分类来自 ``metric_scale``。``ExternalPrice``、``PoolPrice`` 与 ``Shares``
+    按 §8.3 属于金额/数量尺度，展示为“数量”；``OrderDemandAtoB`` 以 A 计。
+    """
+    scale = metric_scale(metric)
+    if scale == "amount":
+        if metric in ("OrderDemandAtoB", "LPShortfall"):
+            return "枚 A"
+        if metric.endswith("A"):
+            return "枚 A"
+        if metric.endswith("B"):
+            return "枚 B"
+        return "数量"
+    if scale == "count":
+        return "计数"
+    if scale == "ratio":
+        return "比例"
+    if scale == "percentage_point":
+        return "百分点"
+    if scale == "residual":
+        return "枚 A" if metric.endswith("A") else "枚 B"
+    if scale == "path_invariant":
+        return "计数"
+    raise ValueError(f"未知指标 {metric!r}，无法确定单位")
+
+
 def delta_for(metric: str, reference_mean: float) -> float:
     """按 spec §8.3 返回指标的预注册等价边界 δ。
 
     金额/计数类取参考均值的 1%，参考均值接近 0 时退到绝对下限 1e-6；
     比例类、百分点类与残差类使用绝对边界。
     """
-    try:
-        scale = _METRIC_SCALE[metric]
-    except KeyError as error:
-        raise ValueError(f"未知指标 {metric!r}，无法确定 δ 分档") from error
+    scale = metric_scale(metric)
 
     if scale in ("amount", "count"):
         return max(abs(float(reference_mean)) * SCALE_TIERS[scale], 1e-6)
@@ -531,29 +568,85 @@ def _duplicate_pair_keys(frame: pd.DataFrame) -> list[tuple[str, int]]:
     return [(str(row.scenario), int(row.seed)) for row in sample.itertuples()]
 
 
+def validate_seed_pairs(
+    frame: pd.DataFrame,
+    *,
+    label: str,
+    scenarios: Sequence[str],
+    replications: int | None = None,
+    expected_seeds: Sequence[int] | None = None,
+    require_same_seeds: bool = True,
+) -> dict[str, set[int]]:
+    """校验 ``(scenario, seed)`` 唯一、每方案日历数与日历集合一致。
+
+    这是 validation / factorial / sensitivity 共用的配对检查：
+    - 重复的 ``(scenario, seed)`` 键直接失败；
+    - ``replications`` 给定时，每个方案的行数必须等于它；
+    - ``expected_seeds`` 给定时，每个方案的 seed 集合必须完全等于它；
+    - ``require_same_seeds`` 为真时，所有列出方案的 seed 集合必须相同。
+    返回 ``scenario -> seeds``，供调用方做跨实现配对比较。
+    """
+    missing_columns = [
+        column for column in ("scenario", "seed") if column not in frame.columns
+    ]
+    if missing_columns:
+        raise AlignmentError(f"{label} 结果缺少列: {', '.join(missing_columns)}")
+    duplicates = _duplicate_pair_keys(frame)
+    if duplicates:
+        raise AlignmentError(f"{label} 结果存在重复配对键 (scenario, seed): {duplicates}")
+
+    labels = frame["scenario"].astype(str)
+    seed_sets: dict[str, set[int]] = {}
+    for scenario in scenarios:
+        rows = frame.loc[labels == scenario]
+        seeds = set(rows["seed"].astype(int))
+        if replications is not None and len(rows) != int(replications):
+            raise AlignmentError(
+                f"{label} 方案 {scenario} 的配对数为 {len(rows)}，"
+                f"要求 {int(replications)}"
+            )
+        if expected_seeds is not None and seeds != set(int(seed) for seed in expected_seeds):
+            missing = sorted(set(int(seed) for seed in expected_seeds) - seeds)
+            extra = sorted(seeds - set(int(seed) for seed in expected_seeds))
+            raise AlignmentError(
+                f"{label} 方案 {scenario} 的日历集合不符：缺失 {missing}，多余 {extra}"
+            )
+        seed_sets[scenario] = seeds
+
+    if require_same_seeds and seed_sets:
+        reference_scenario, reference = next(iter(seed_sets.items()))
+        for scenario, seeds in seed_sets.items():
+            if seeds != reference:
+                missing = sorted(reference - seeds)
+                extra = sorted(seeds - reference)
+                raise AlignmentError(
+                    f"{label} 方案 {scenario} 与 {reference_scenario} 的日历不配对："
+                    f"缺失 {missing}，多余 {extra}"
+                )
+    return seed_sets
+
+
 def _validate_pairing(
     python_frame: pd.DataFrame,
     simio_frame: pd.DataFrame,
     formal_scenarios: Sequence[str],
 ) -> None:
-    for label, frame in (("Python", python_frame), ("Simio", simio_frame)):
-        duplicates = _duplicate_pair_keys(frame)
-        if duplicates:
-            raise AlignmentError(f"{label} 结果存在重复配对键 (scenario, seed): {duplicates}")
-
+    python_seeds = validate_seed_pairs(
+        python_frame,
+        label="Python",
+        scenarios=formal_scenarios,
+        replications=PAIRED_REPLICATIONS,
+    )
+    simio_seeds = validate_seed_pairs(
+        simio_frame,
+        label="Simio",
+        scenarios=formal_scenarios,
+        replications=PAIRED_REPLICATIONS,
+    )
     for scenario in formal_scenarios:
-        python_rows = python_frame.loc[python_frame["scenario"] == scenario]
-        simio_rows = simio_frame.loc[simio_frame["scenario"] == scenario]
-        if len(python_rows) != PAIRED_REPLICATIONS or len(simio_rows) != PAIRED_REPLICATIONS:
-            raise AlignmentError(
-                f"正式方案 {scenario} 的配对数为 Python={len(python_rows)}、"
-                f"Simio={len(simio_rows)}，要求各 {PAIRED_REPLICATIONS}"
-            )
-        python_seeds = set(python_rows["seed"].astype(int))
-        simio_seeds = set(simio_rows["seed"].astype(int))
-        if python_seeds != simio_seeds:
-            missing = sorted(simio_seeds - python_seeds)
-            extra = sorted(python_seeds - simio_seeds)
+        if python_seeds[scenario] != simio_seeds[scenario]:
+            missing = sorted(simio_seeds[scenario] - python_seeds[scenario])
+            extra = sorted(python_seeds[scenario] - simio_seeds[scenario])
             raise AlignmentError(
                 f"正式方案 {scenario} 的配对日历不完整："
                 f"Python 缺失 {missing}，Simio 缺失 {extra}"

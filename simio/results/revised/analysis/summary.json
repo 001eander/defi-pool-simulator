@@ -1,0 +1,1116 @@
+{
+  "spec_version": "1.0.0",
+  "generated_at": "2026-12-04T00:04:02.213801+00:00",
+  "factorial_source": "python_common",
+  "inputs": {
+    "common_python": "simio/results/revised/python/common/Python逐次运行结果.csv",
+    "common_simio": "simio/results/revised/common/Simio逐次运行结果.csv",
+    "independent_python": "simio/results/revised/python/independent/Python逐次运行结果.csv",
+    "independent_simio": "simio/results/revised/independent/Simio逐次运行结果.csv"
+  },
+  "cell_means": {
+    "rows": 480,
+    "metrics": 60,
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8"
+    ]
+  },
+  "factorial_effects": {
+    "rows": 480,
+    "metrics": 60,
+    "effects": [
+      "fee",
+      "sigma",
+      "mix",
+      "fee:sigma",
+      "fee:mix",
+      "sigma:mix",
+      "fee:sigma:mix",
+      "grand_mean"
+    ]
+  },
+  "anova": {
+    "metrics": 60,
+    "rows": 480,
+    "residual_df": 232,
+    "significant_interactions": [
+      {
+        "metric": "FeeTokenA",
+        "source": "fee:sigma",
+        "ss": 328902202.9416123,
+        "F": 19.948980956055074,
+        "p": 1.2426692640653006e-05,
+        "partial_eta_sq": 0.07917865307633284
+      },
+      {
+        "metric": "ArbTrades",
+        "source": "fee:sigma",
+        "ss": 203.50416666666595,
+        "F": 6.126117514759608,
+        "p": 0.014035740883557357,
+        "partial_eta_sq": 0.02572635701911151
+      },
+      {
+        "metric": "ArbGapNarrowed",
+        "source": "fee:sigma",
+        "ss": 203.50416666666595,
+        "F": 6.126117514759608,
+        "p": 0.014035740883557357,
+        "partial_eta_sq": 0.02572635701911151
+      },
+      {
+        "metric": "ArbFeeMarketB",
+        "source": "fee:sigma",
+        "ss": 3665898928.2867937,
+        "F": 11.660851900208634,
+        "p": 0.0007533139592677564,
+        "partial_eta_sq": 0.047856895390747216
+      }
+    ],
+    "significant_main_effects": [
+      {
+        "metric": "Success",
+        "source": "mix",
+        "ss": 10283.50416666666,
+        "F": 4.6262265951125485,
+        "p": 0.03252022648706378,
+        "partial_eta_sq": 0.019550777027892235
+      },
+      {
+        "metric": "SlipReject",
+        "source": "fee",
+        "ss": 847.5041666666696,
+        "F": 9.973216535040367,
+        "p": 0.0017992308988039622,
+        "partial_eta_sq": 0.041216200197083115
+      },
+      {
+        "metric": "SlipReject",
+        "source": "mix",
+        "ss": 10283.504166666653,
+        "F": 121.0136986069756,
+        "p": 6.316890702798493e-23,
+        "partial_eta_sq": 0.3428017073686
+      },
+      {
+        "metric": "VolumeA",
+        "source": "fee",
+        "ss": 1015979825455.3507,
+        "F": 4.53279250146623,
+        "p": 0.034305127647716926,
+        "partial_eta_sq": 0.019163484494176982
+      },
+      {
+        "metric": "VolumeA",
+        "source": "mix",
+        "ss": 23174693377704.066,
+        "F": 103.3938605219406,
+        "p": 2.5258173952960046e-20,
+        "partial_eta_sq": 0.30827594864449476
+      },
+      {
+        "metric": "FeeB",
+        "source": "fee",
+        "ss": 78799947919.22784,
+        "F": 201.32555284954572,
+        "p": 2.565783325446857e-33,
+        "partial_eta_sq": 0.4646057716320451
+      },
+      {
+        "metric": "FeeB",
+        "source": "mix",
+        "ss": 1654654044.9693573,
+        "F": 4.227466504415136,
+        "p": 0.040893893104701665,
+        "partial_eta_sq": 0.017895745007857178
+      },
+      {
+        "metric": "ReserveA",
+        "source": "sigma",
+        "ss": 6319136120703.941,
+        "F": 8.869103140791466,
+        "p": 0.0032082263070238263,
+        "partial_eta_sq": 0.036821256961327035
+      },
+      {
+        "metric": "TheoryIL",
+        "source": "sigma",
+        "ss": 0.14112034686864272,
+        "F": 55.53864401345121,
+        "p": 1.8037920301305317e-12,
+        "partial_eta_sq": 0.19315192990495247
+      },
+      {
+        "metric": "LossB",
+        "source": "sigma",
+        "ss": 2429123742600.515,
+        "F": 28.256874823726708,
+        "p": 2.492983485863413e-07,
+        "partial_eta_sq": 0.10857301980155272
+      },
+      {
+        "metric": "SmallCount",
+        "source": "mix",
+        "ss": 2496144.0666666627,
+        "F": 2052.512387734894,
+        "p": 3.298607539440703e-117,
+        "partial_eta_sq": 0.898446600138584
+      },
+      {
+        "metric": "SmallAvgSlip",
+        "source": "fee",
+        "ss": 0.00024171984446458568,
+        "F": 210712.39190181784,
+        "p": 0.0,
+        "partial_eta_sq": 0.9989001840821253
+      },
+      {
+        "metric": "SmallAvgSlip",
+        "source": "mix",
+        "ss": 3.1187263152623326e-07,
+        "F": 271.866086556393,
+        "p": 6.014364011317356e-41,
+        "partial_eta_sq": 0.5395602002397626
+      },
+      {
+        "metric": "MediumAvgSlip",
+        "source": "fee",
+        "ss": 0.00023979455072382664,
+        "F": 2208.8240829123106,
+        "p": 1.5226343926246734e-120,
+        "partial_eta_sq": 0.9049501348236514
+      },
+      {
+        "metric": "MediumAvgSlip",
+        "source": "mix",
+        "ss": 2.9508157441543468e-05,
+        "F": 271.80904904847375,
+        "p": 6.094154778994187e-41,
+        "partial_eta_sq": 0.5395080726752127
+      },
+      {
+        "metric": "LargeCount",
+        "source": "mix",
+        "ss": 2496144.0666666627,
+        "F": 17649.554731088825,
+        "p": 6.904522440104608e-221,
+        "partial_eta_sq": 0.9870257366605463
+      },
+      {
+        "metric": "LargeAvgSlip",
+        "source": "fee",
+        "ss": 0.00023139559817302033,
+        "F": 75.515446840346,
+        "p": 6.639844010739594e-16,
+        "partial_eta_sq": 0.245566353223068
+      },
+      {
+        "metric": "LargeAvgSlip",
+        "source": "mix",
+        "ss": 0.0020528632379110292,
+        "F": 669.9474231011791,
+        "p": 2.3891446253269494e-70,
+        "partial_eta_sq": 0.7427787983446851
+      },
+      {
+        "metric": "LargeFailures",
+        "source": "fee",
+        "ss": 847.5041666666696,
+        "F": 9.973216535040367,
+        "p": 0.0017992308988039622,
+        "partial_eta_sq": 0.041216200197083115
+      },
+      {
+        "metric": "LargeFailures",
+        "source": "mix",
+        "ss": 10283.504166666653,
+        "F": 121.0136986069756,
+        "p": 6.316890702798493e-23,
+        "partial_eta_sq": 0.3428017073686
+      },
+      {
+        "metric": "RejectPct",
+        "source": "fee",
+        "ss": 2.080290439922848,
+        "F": 10.486198102099321,
+        "p": 0.001378661098050775,
+        "partial_eta_sq": 0.043244515292718166
+      },
+      {
+        "metric": "RejectPct",
+        "source": "mix",
+        "ss": 25.11219556285619,
+        "F": 126.58398673434068,
+        "p": 1.0128823109138155e-23,
+        "partial_eta_sq": 0.353010707162786
+      },
+      {
+        "metric": "SwapNetA",
+        "source": "sigma",
+        "ss": 6319136120703.953,
+        "F": 10.135035719278804,
+        "p": 0.0016540257703865266,
+        "partial_eta_sq": 0.04185695675626611
+      },
+      {
+        "metric": "FeeTokenA",
+        "source": "fee",
+        "ss": 13737996074.824265,
+        "F": 833.2538353951992,
+        "p": 9.629342351816209e-79,
+        "partial_eta_sq": 0.7822115327902761
+      },
+      {
+        "metric": "FeeTokenA",
+        "source": "sigma",
+        "ss": 5371877129.017629,
+        "F": 325.82169893238586,
+        "p": 4.338238627597149e-46,
+        "partial_eta_sq": 0.5840964945536817
+      },
+      {
+        "metric": "FeeTokenB",
+        "source": "fee",
+        "ss": 52860025364.628136,
+        "F": 122.17733514553605,
+        "p": 4.299168127230743e-23,
+        "partial_eta_sq": 0.3449609080584781
+      },
+      {
+        "metric": "FeeTokenB",
+        "source": "sigma",
+        "ss": 15089352580.912006,
+        "F": 34.876579696855295,
+        "p": 1.2405977378108078e-08,
+        "partial_eta_sq": 0.1306843025958724
+      },
+      {
+        "metric": "SwapNonFeeValueB",
+        "source": "sigma",
+        "ss": 12020381006017.95,
+        "F": 572.4747094376213,
+        "p": 1.4093716799081785e-64,
+        "partial_eta_sq": 0.7116130597042849
+      },
+      {
+        "metric": "ArbTrades",
+        "source": "fee",
+        "ss": 2754.0375000000104,
+        "F": 82.90521831275306,
+        "p": 4.0852784114085154e-17,
+        "partial_eta_sq": 0.26327038579085865
+      },
+      {
+        "metric": "ArbTrades",
+        "source": "sigma",
+        "ss": 13515.004166666662,
+        "F": 406.84426807378725,
+        "p": 6.115689082954862e-53,
+        "partial_eta_sq": 0.6368442019531375
+      },
+      {
+        "metric": "ArbNetProfitB",
+        "source": "sigma",
+        "ss": 10459792808668.385,
+        "F": 400.73347568498633,
+        "p": 1.8699704326548584e-52,
+        "partial_eta_sq": 0.6333369279239718
+      },
+      {
+        "metric": "ArbGapNarrowed",
+        "source": "fee",
+        "ss": 2754.0375000000104,
+        "F": 82.90521831275306,
+        "p": 4.0852784114085154e-17,
+        "partial_eta_sq": 0.26327038579085865
+      },
+      {
+        "metric": "ArbGapNarrowed",
+        "source": "sigma",
+        "ss": 13515.004166666662,
+        "F": 406.84426807378725,
+        "p": 6.115689082954862e-53,
+        "partial_eta_sq": 0.6368442019531375
+      },
+      {
+        "metric": "ArbFeeMarketB",
+        "source": "fee",
+        "ss": 31056072508.699036,
+        "F": 98.78621020665221,
+        "p": 1.2764578474931376e-19,
+        "partial_eta_sq": 0.2986406541703702
+      },
+      {
+        "metric": "ArbFeeMarketB",
+        "source": "sigma",
+        "ss": 58890544685.45087,
+        "F": 187.32483719091167,
+        "p": 1.1807953040573287e-31,
+        "partial_eta_sq": 0.4467296486557169
+      },
+      {
+        "metric": "CustomerFeeMarketB",
+        "source": "fee",
+        "ss": 78833932447.15665,
+        "F": 201.1142401548118,
+        "p": 2.715895024643443e-33,
+        "partial_eta_sq": 0.46434455741498076
+      },
+      {
+        "metric": "CustomerFeeMarketB",
+        "source": "mix",
+        "ss": 1646375612.459551,
+        "F": 4.200089606479574,
+        "p": 0.04154670400751853,
+        "partial_eta_sq": 0.01778191368799699
+      },
+      {
+        "metric": "MarketFeeB",
+        "source": "fee",
+        "ss": 208850043804.3682,
+        "F": 154.7712088013916,
+        "p": 1.468240023579552e-27,
+        "partial_eta_sq": 0.40016217670655824
+      },
+      {
+        "metric": "MarketFeeB",
+        "source": "sigma",
+        "ss": 57441381301.61676,
+        "F": 42.567728774816445,
+        "p": 4.2382712840794084e-10,
+        "partial_eta_sq": 0.15503544048954085
+      },
+      {
+        "metric": "PassiveHoldShortfallB",
+        "source": "sigma",
+        "ss": 217943595.57563794,
+        "F": 26.49973715240945,
+        "p": 5.618346081105027e-07,
+        "partial_eta_sq": 0.10251359418901616
+      },
+      {
+        "metric": "PassiveVsHoldPct",
+        "source": "sigma",
+        "ss": 1289.793255046933,
+        "F": 48.85674421469687,
+        "p": 2.9004289004949895e-11,
+        "partial_eta_sq": 0.1739561011835594
+      },
+      {
+        "metric": "ReserveErrorB",
+        "source": "mix",
+        "ss": 1.190728649939446e-15,
+        "F": 7.253624324395105,
+        "p": 0.0075923113668188436,
+        "partial_eta_sq": 0.030317719720559744
+      }
+    ]
+  },
+  "effect_directions": {
+    "Arrivals": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "Success": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "SlipReject": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "StockReject": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "zero"
+    },
+    "VolumeA": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "FeeB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "LPAdds": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LPRemoves": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LPShortfall": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "negative"
+    },
+    "LPSkipped": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "zero"
+    },
+    "ReserveA": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "ReserveB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "Shares": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "negative",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "ExternalPrice": {
+      "fee": "zero",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "PoolPrice": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "TheoryIL": {
+      "fee": "zero",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LossB": {
+      "fee": "zero",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LPNetIncomeB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "PoolValueB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "SmallCount": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "negative",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "SmallAvgSlip": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "SmallFailures": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "zero"
+    },
+    "MediumCount": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "MediumAvgSlip": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "MediumFailures": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "zero"
+    },
+    "LargeCount": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "positive",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LargeAvgSlip": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "LargeFailures": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "RejectPct": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "OrderDemandA": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "OrderDemandAtoB": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "AtoBOrders": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "SwapNetA": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "SwapNetB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "FeeTokenA": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "FeeTokenB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "LpInA": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LpInB": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "LpOutA": {
+      "fee": "zero",
+      "sigma": "zero",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "LpOutB": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "LpInValueB": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "LpOutValueB": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "PriceRevaluationB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "SwapNonFeeValueB": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "negative"
+    },
+    "ArbTrades": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "ArbNetProfitB": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "ArbGapNarrowed": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "ArbFeeMarketB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "CustomerFeeMarketB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "negative",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "MarketFeeB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "HoldInitialB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "IdealPoolB": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "PassiveShareB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "PassiveHoldB": {
+      "fee": "zero",
+      "sigma": "positive",
+      "mix": "zero",
+      "fee:sigma": "zero",
+      "fee:mix": "zero",
+      "sigma:mix": "zero",
+      "fee:sigma:mix": "zero",
+      "grand_mean": "positive"
+    },
+    "PassiveHoldShortfallB": {
+      "fee": "negative",
+      "sigma": "positive",
+      "mix": "negative",
+      "fee:sigma": "negative",
+      "fee:mix": "negative",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "positive",
+      "grand_mean": "positive"
+    },
+    "PassiveVsHoldPct": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "negative",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "negative"
+    },
+    "PassivePnlB": {
+      "fee": "positive",
+      "sigma": "negative",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "ReserveErrorA": {
+      "fee": "negative",
+      "sigma": "negative",
+      "mix": "negative",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "negative"
+    },
+    "ReserveErrorB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "positive",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "positive"
+    },
+    "AccountingErrorB": {
+      "fee": "positive",
+      "sigma": "positive",
+      "mix": "positive",
+      "fee:sigma": "positive",
+      "fee:mix": "negative",
+      "sigma:mix": "positive",
+      "fee:sigma:mix": "negative",
+      "grand_mean": "negative"
+    }
+  },
+  "independent_welch": {
+    "status": "complete",
+    "reason": "",
+    "family_size": 480,
+    "equivalent_count": 82,
+    "equivalent_ratio": 0.17083333333333334,
+    "equivalent_metrics": [
+      "AccountingErrorB",
+      "LPShortfall",
+      "LPSkipped",
+      "MediumAvgSlip",
+      "MediumFailures",
+      "ReserveErrorA",
+      "ReserveErrorB",
+      "SmallAvgSlip",
+      "SmallFailures",
+      "StockReject"
+    ],
+    "non_equivalent_metrics": [
+      "ArbFeeMarketB",
+      "ArbGapNarrowed",
+      "ArbNetProfitB",
+      "ArbTrades",
+      "Arrivals",
+      "AtoBOrders",
+      "CustomerFeeMarketB",
+      "ExternalPrice",
+      "FeeB",
+      "FeeTokenA",
+      "FeeTokenB",
+      "HoldInitialB",
+      "IdealPoolB",
+      "LPAdds",
+      "LPNetIncomeB",
+      "LPRemoves",
+      "LargeAvgSlip",
+      "LargeCount",
+      "LargeFailures",
+      "LossB",
+      "LpInA",
+      "LpInB",
+      "LpInValueB",
+      "LpOutA",
+      "LpOutB",
+      "LpOutValueB",
+      "MarketFeeB",
+      "MediumCount",
+      "OrderDemandA",
+      "OrderDemandAtoB",
+      "PassiveHoldB",
+      "PassiveHoldShortfallB",
+      "PassivePnlB",
+      "PassiveShareB",
+      "PassiveVsHoldPct",
+      "PoolPrice",
+      "PoolValueB",
+      "PriceRevaluationB",
+      "RejectPct",
+      "ReserveA",
+      "ReserveB",
+      "Shares",
+      "SlipReject",
+      "SmallCount",
+      "Success",
+      "SwapNetA",
+      "SwapNetB",
+      "SwapNonFeeValueB",
+      "TheoryIL",
+      "VolumeA"
+    ],
+    "point_within_delta_count": 197,
+    "non_equivalent_point_within_delta": 115,
+    "verdict_counts": {
+      "equivalent": 82,
+      "inconclusive": 398,
+      "differs": 0
+    },
+    "bh_q": 0.05,
+    "bh_reject_count": 80
+  },
+  "cross_implementation": {
+    "rows": 480,
+    "equivalent_count": 480,
+    "equivalent_ratio": 1.0
+  },
+  "arb_control_effects": {
+    "rows": 10,
+    "pairs": [
+      "S1 - ArbOffS1",
+      "S3 - ArbOffS3"
+    ]
+  },
+  "limitations": [
+    "ANOVA 为平衡设计固定效应模型，假设观测独立同分布；配对稳健性由配对区间单独承担。",
+    "跨实现效应在内存中有逐日历对比时用同日历配对区间；只有汇总表时退化为 Welch 合成标准误。",
+    "独立 Welch 的 δ 参考均值取 Simio 共同日历均值（§8.3）；独立复核不替代共同日历配对主门槛。",
+    "独立 Welch 是异日历非配对复核：对跨日历方差大的指标（如 LPNetIncomeB、PriceRevaluationB、SwapNetB），n=30 下 1% δ 的检验功效有限；未等价不等于实现不一致，需结合共同日历配对主门槛解读。"
+  ]
+}

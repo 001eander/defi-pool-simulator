@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -90,6 +91,35 @@ def build_parser() -> argparse.ArgumentParser:
     sensitivity.add_argument(
         "--simio", type=Path, default=None, help="Simio 共同日历逐次结果 CSV"
     )
+
+    analyze = subparsers.add_parser(
+        "analyze",
+        help="全因子效应、ANOVA、独立 Welch 与跨实现效应分析",
+    )
+    analyze.add_argument(
+        "--common-python", type=Path, required=True, help="Python 共同日历逐次结果 CSV"
+    )
+    analyze.add_argument(
+        "--common-simio", type=Path, required=True, help="Simio 共同日历逐次结果 CSV"
+    )
+    analyze.add_argument(
+        "--independent-python",
+        type=Path,
+        default=None,
+        help="Python 独立日历逐次结果 CSV（可选；缺失则跳过 Welch）",
+    )
+    analyze.add_argument(
+        "--independent-simio",
+        type=Path,
+        default=None,
+        help="Simio 独立日历逐次结果 CSV（可选；缺失则跳过 Welch）",
+    )
+    analyze.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("simio/results/revised/analysis"),
+        help="分析产物输出目录",
+    )
     return parser
 
 
@@ -103,6 +133,41 @@ def _parse_validate_scenarios(text: str | None) -> list[str] | None:
 def main(argv: Sequence[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "analyze":
+        from . import contract
+        from .factorial import analyze_all
+
+        try:
+            result = analyze_all(
+                args.common_python,
+                args.common_simio,
+                args.independent_python,
+                args.independent_simio,
+                args.output_dir,
+            )
+        except (contract.ContractError, ValueError, FileNotFoundError) as error:
+            print(f"分析失败：{error}", file=sys.stderr)
+            raise SystemExit(1) from error
+
+        independent = result.summary["independent_welch"]
+        assert isinstance(independent, dict)
+        cross = result.summary["cross_implementation"]
+        assert isinstance(cross, dict)
+        print(f"单元格均值行数：{len(result.cell_means)}")
+        print(f"全因子效应行数：{len(result.factorial_effects)}")
+        print(f"ANOVA 指标数：{result.anova['metric'].nunique()}")
+        print(
+            "独立 Welch："
+            f"{independent['status']}，"
+            f"等价 {independent['equivalent_count']}/{independent['family_size']}"
+        )
+        print(
+            "跨实现效应："
+            f"等价 {cross['equivalent_count']}/{cross['rows']}"
+        )
+        print(f"分析目录：{args.output_dir}")
+        return
 
     if args.command == "validate":
         from .validation import compare_common

@@ -1,0 +1,529 @@
+﻿scenario,metric,python,simio,abs_diff,rel_diff,kind,tolerance,passed
+X1,Arrivals,1.0,1.0,0.0,0.0,categorical,exact,True
+X1,Success,1.0,1.0,0.0,0.0,categorical,exact,True
+X1,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,VolumeA,1e-09,1e-09,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,ReserveA,1000000.000000001,1000000.000000001,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,ReserveB,1999999.999999998,1999999.999999998,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,PoolPrice,1.9999999999999958,1.9999999999999958,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,LPNetIncomeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,PoolValueB,4000000.0,4000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X1,RecordedEvents,170.0,170.0,0.0,0.0,categorical,exact,True
+X1,OrderDemandA,1e-09,1e-09,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,OrderDemandAtoB,1e-09,1e-09,0.0,0.0,categorical,exact,True
+X1,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X1,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,SmallAvgSlip,9.992007221626409e-16,9.992007221626409e-16,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,PassiveShareB,40000.0,40000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X1,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X1,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X1,AccountingErrorB,-2.0679515313825692e-24,-2.0679515313825692e-24,0.0,0.0,residual,abs <= 1e-6,True
+X2,Arrivals,1.0,1.0,0.0,0.0,categorical,exact,True
+X2,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,SlipReject,1.0,1.0,0.0,0.0,categorical,exact,True
+X2,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,ReserveA,1000000.0,1000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,ReserveB,2000000.0,2000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,PoolPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,LPNetIncomeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,PoolValueB,4000000.0,4000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X2,RecordedEvents,170.0,170.0,0.0,0.0,categorical,exact,True
+X2,OrderDemandA,5000000.0,5000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,OrderDemandAtoB,5000000.0,5000000.0,0.0,0.0,categorical,exact,True
+X2,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X2,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,LargeAvgSlip,0.8334168755221387,0.8334168755221387,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,PassiveShareB,40000.0,40000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X2,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X2,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X2,AccountingErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X3,Arrivals,2.0,2.0,0.0,0.0,categorical,exact,True
+X3,Success,1.0,1.0,0.0,0.0,categorical,exact,True
+X3,SlipReject,1.0,1.0,0.0,0.0,categorical,exact,True
+X3,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X3,VolumeA,30927.83398873419,30927.83398873419,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X3,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X3,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X3,ReserveA,1030927.8339887342,1030927.8339887342,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,ReserveB,1940000.002,1940000.002,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,PoolPrice,1.8818000038800002,1.8818000038800002,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,LPNetIncomeB,1855.6699774684384,1855.6699774684384,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,PoolValueB,4001855.6699774684,4001855.6699774684,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X3,RecordedEvents,171.0,171.0,0.0,0.0,categorical,exact,True
+X3,OrderDemandA,62812.20108406844,62812.20108406844,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,OrderDemandAtoB,62812.20108406844,62812.20108406844,0.0,0.0,categorical,exact,True
+X3,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X3,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,SmallAvgSlip,0.029999999000000055,0.029999999000000055,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,MediumAvgSlip,0.03000000100000011,0.03000000100000011,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,PassiveShareB,40018.55669977469,40018.55669977469,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X3,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X3,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X3,AccountingErrorB,5.093170329928398e-11,5.093170329928398e-11,0.0,0.0,residual,abs <= 1e-6,True
+X4,Arrivals,1.0,1.0,0.0,0.0,categorical,exact,True
+X4,Success,1.0,1.0,0.0,0.0,categorical,exact,True
+X4,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X4,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X4,VolumeA,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,FeeB,0.6,0.6,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X4,LPRemoves,1.0,1.0,0.0,0.0,categorical,exact,True
+X4,LPShortfall,1010000.0,1010000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X4,ReserveA,10100.0,10100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,ReserveB,19802.56839312059,19802.56839312059,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,Shares,1.0,1.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,PoolPrice,1.9606503359525336,1.9606503359525336,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,LPNetIncomeB,2.5683931205421686,2.5683931205421686,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,PoolValueB,40002.568393120586,40002.568393120586,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X4,RecordedEvents,171.0,171.0,0.0,0.0,categorical,exact,True
+X4,OrderDemandA,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,OrderDemandAtoB,100.0,100.0,0.0,0.0,categorical,exact,True
+X4,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X4,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,MarketFeeB,0.6,0.6,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,SmallAvgSlip,0.01284196560293882,0.01284196560293882,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,PassiveShareB,40002.568393120586,40002.568393120586,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X4,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X4,ReserveErrorB,4.729372449219227e-11,4.729372449219227e-11,0.0,0.0,residual,abs <= 1e-6,True
+X4,AccountingErrorB,-4.559419508609608e-11,-4.5594084063793616e-11,1.1102230246251565e-16,2.4350095939378e-06,residual,abs <= 1e-6,True
+X5,Arrivals,1.0,1.0,0.0,0.0,categorical,exact,True
+X5,Success,1.0,1.0,0.0,0.0,categorical,exact,True
+X5,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,VolumeA,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,FeeB,0.6,0.6,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,ReserveA,1000100.0,1000100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,ReserveB,1999800.6198781983,1999800.6198781983,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,PoolPrice,1.9996006598122171,1.9996006598122171,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,LPNetIncomeB,0.6198781980201602,0.6198781980201602,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,PoolValueB,4000000.619878198,4000000.619878198,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X5,RecordedEvents,170.0,170.0,0.0,0.0,categorical,exact,True
+X5,OrderDemandA,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,OrderDemandAtoB,100.0,100.0,0.0,0.0,categorical,exact,True
+X5,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X5,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,MarketFeeB,0.6,0.6,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,SmallAvgSlip,0.0030993909907180983,0.0030993909907180983,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,PassiveShareB,40000.00619878198,40000.00619878198,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X5,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X5,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X5,AccountingErrorB,-1.234695679031006e-10,-1.234695679031006e-10,0.0,0.0,residual,abs <= 1e-6,True
+X6a,Arrivals,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,ReserveA,1000000.0,1000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,ReserveB,2000000.0,2000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,ExternalPrice,1e-09,1e-09,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,PoolPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,TheoryIL,0.9999552786404723,0.9999552786404723,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,LossB,1999910.5582809,1999910.5582809,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,LPNetIncomeB,-1999999.999,-1999999.999,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,PoolValueB,2000000.001,2000000.001,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X6a,RecordedEvents,169.0,169.0,0.0,0.0,categorical,exact,True
+X6a,OrderDemandA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,OrderDemandAtoB,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X6a,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,PassiveShareB,20000.00001,20000.00001,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6a,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X6a,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X6a,AccountingErrorB,-2.3283064365386963e-10,-2.3283064365386963e-10,0.0,0.0,residual,abs <= 1e-6,True
+X6b,Arrivals,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,ReserveA,1000000.0,1000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,ReserveB,2000000.0,2000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,ExternalPrice,1000000000000.0,1000000000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,PoolPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,TheoryIL,0.9999971715728753,0.9999971715728753,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,LossB,9.999971715748753e+17,9.999971715748753e+17,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,LPNetIncomeB,9.99999999998e+17,9.99999999998e+17,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,PoolValueB,1.000000000002e+18,1.000000000002e+18,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X6b,RecordedEvents,169.0,169.0,0.0,0.0,categorical,exact,True
+X6b,OrderDemandA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,OrderDemandAtoB,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X6b,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,PassiveShareB,1.000000000002e+16,1.000000000002e+16,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X6b,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X6b,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X6b,AccountingErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X7,Arrivals,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,LPRemoves,1.0,1.0,0.0,0.0,categorical,exact,True
+X7,LPShortfall,2010000.0,2010000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,LPSkipped,1.0,1.0,0.0,0.0,categorical,exact,True
+X7,ReserveA,10000.0,10000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,ReserveB,20000.0,20000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,Shares,1.0,1.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,ExternalPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,PoolPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,TheoryIL,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,LossB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,LPNetIncomeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,PoolValueB,40000.0,40000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X7,RecordedEvents,171.0,171.0,0.0,0.0,categorical,exact,True
+X7,OrderDemandA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,OrderDemandAtoB,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X7,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,PassiveShareB,40000.0,40000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X7,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X7,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X7,AccountingErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X8base,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X8base,Success,2051.0,2051.0,0.0,0.0,categorical,exact,True
+X8base,SlipReject,48.0,48.0,0.0,0.0,categorical,exact,True
+X8base,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X8base,VolumeA,8252892.0,8252892.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,FeeB,61683.37803853414,61683.37803853414,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X8base,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X8base,LPShortfall,3.637978807091713e-12,1.8189894035458565e-11,1.4551915228366852e-11,0.8,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X8base,ReserveA,3207641.333590061,3207641.333590061,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,ReserveB,8580231.841842799,8580231.841842799,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,Shares,367.0144213303781,367.0144213303781,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,ExternalPrice,2.666949405765616,2.666949405765616,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,PoolPrice,2.6749349286628687,2.6749349286628687,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,TheoryIL,0.010264178016840103,0.010264178016840103,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,LossB,47902.39949636441,47902.39949636441,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,LPNetIncomeB,1098899.7988156602,1098899.7988156602,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,PoolValueB,17134848.99037004,17134848.99037004,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X8base,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X8base,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X8base,ArbTrades,144.0,144.0,0.0,0.0,categorical,exact,True
+X8base,ArbNetProfitB,291553.9204663337,291553.92046633386,1.7462298274040222e-10,5.989388942570099e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,MarketFeeB,95944.76549206174,95944.76549206174,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,SmallAvgSlip,0.003350565727118199,0.003350565727118205,5.637851296924623e-18,1.6826565291031299e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,MediumAvgSlip,0.006370502552767618,0.006370502552767628,9.540979117872439e-18,1.4976807620503057e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,LargeAvgSlip,0.022172537608848724,0.022172537608848714,1.0408340855860843e-17,4.69424882233914e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,PassiveShareB,46687.127247639226,46687.127247639226,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8base,ReserveErrorA,4.656612873077393e-10,4.656612873077393e-10,0.0,0.0,residual,abs <= 1e-6,True
+X8base,ReserveErrorB,1.4901161193847656e-08,1.4901161193847656e-08,0.0,0.0,residual,abs <= 1e-6,True
+X8base,AccountingErrorB,2.1653249859809875e-08,2.200249582529068e-08,3.4924596548080444e-10,0.015873015873015872,residual,abs <= 1e-6,True
+X8mix,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X8mix,Success,2083.0,2083.0,0.0,0.0,categorical,exact,True
+X8mix,SlipReject,16.0,16.0,0.0,0.0,categorical,exact,True
+X8mix,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X8mix,VolumeA,9679484.0,9679484.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,FeeB,72397.11114732239,72397.11114732239,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X8mix,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X8mix,LPShortfall,-1.8189894035458565e-12,9.094947017729282e-12,1.0913936421275139e-11,1.2,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X8mix,ReserveA,3201952.058215103,3201952.0582151026,4.656612873077393e-10,1.4543043707135253e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,ReserveB,8564973.825192036,8564973.825192034,1.862645149230957e-09,2.1747236912182794e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,Shares,365.57272717300845,365.57272717300907,6.252776074688882e-13,1.710405511658895e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,ExternalPrice,2.666949405765616,2.666949405765616,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,PoolPrice,2.674922568942677,2.674922568942677,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,TheoryIL,0.010264178016840103,0.010264178016840103,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,LossB,47902.39949636441,47902.39949636441,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,LPNetIncomeB,1108510.1491518375,1108510.149151817,2.0489096641540527e-08,1.848345426265831e-14,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,PoolValueB,17104417.9641388,17104417.96413879,7.450580596923828e-09,4.3559392740195837e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X8mix,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X8mix,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X8mix,ArbTrades,148.0,148.0,0.0,0.0,categorical,exact,True
+X8mix,ArbNetProfitB,284767.26582885924,284767.26582885924,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,MarketFeeB,106368.39963155947,106368.39963155944,2.9103830456733704e-11,2.7361350323539707e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,SmallAvgSlip,0.0032496587163796313,0.003249658716379637,5.637851296924623e-18,1.7349056590181295e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,MediumAvgSlip,0.005412571717787327,0.005412571717787334,6.938893903907228e-18,1.2819957435582686e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,LargeAvgSlip,0.014078886444254915,0.014078886444254897,1.734723475976807e-17,1.2321453709037374e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,PassiveShareB,46788.003296657516,46788.003296657414,1.0186340659856796e-10,2.1771266012936476e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X8mix,ReserveErrorA,0.0,-4.656612873077393e-10,4.656612873077393e-10,1.0,residual,abs <= 1e-6,True
+X8mix,ReserveErrorB,-9.313225746154785e-09,-1.1175870895385742e-08,1.862645149230957e-09,0.16666666666666666,residual,abs <= 1e-6,True
+X8mix,AccountingErrorB,-5.820766091346741e-09,-2.6338966563344002e-08,2.051820047199726e-08,0.7790055248618785,residual,abs <= 1e-6,True
+X9a,Arrivals,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,ReserveA,1000000.0,1000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,ReserveB,2000000.0,2000000.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,ExternalPrice,2.0202064508387156,2.0202064508387156,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,PoolPrice,2.0,2.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,TheoryIL,1.2631534488457879e-05,1.2631534488457879e-05,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,LossB,50.781376434490085,50.781376434490085,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,LPNetIncomeB,20206.45083871577,20206.45083871577,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,PoolValueB,4020206.450838716,4020206.450838716,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X9a,RecordedEvents,169.0,169.0,0.0,0.0,categorical,exact,True
+X9a,OrderDemandA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,OrderDemandAtoB,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X9a,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,MarketFeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,PassiveShareB,40202.06450838716,40202.06450838716,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9a,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X9a,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X9a,AccountingErrorB,1.3096723705530167e-10,1.3096723705530167e-10,0.0,0.0,residual,abs <= 1e-6,True
+X9b,Arrivals,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,Success,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,SlipReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,VolumeA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,FeeB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,LPAdds,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,LPRemoves,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,LPShortfall,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,ReserveA,996482.1920376276,996482.1920376276,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,ReserveB,2007081.6983383978,2007081.6983383978,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,Shares,100.0,100.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,ExternalPrice,2.020206450839284,2.020206450839284,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,PoolPrice,2.0141671515817814,2.0141671515817814,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,TheoryIL,1.2631534489035245e-05,1.2631534489035245e-05,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,LossB,50.78137643681839,50.78137643681839,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,LPNetIncomeB,20181.450839282945,20181.450839282945,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,PoolValueB,4020181.450839283,4020181.450839283,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X9b,RecordedEvents,169.0,169.0,0.0,0.0,categorical,exact,True
+X9b,OrderDemandA,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,OrderDemandAtoB,0.0,0.0,0.0,0.0,categorical,exact,True
+X9b,ArbTrades,1.0,1.0,0.0,0.0,categorical,exact,True
+X9b,ArbNetProfitB,9.995346772484481e-10,9.995346772484481e-10,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,MarketFeeB,21.245095015193105,21.245095015193105,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,SmallAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,MediumAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,LargeAvgSlip,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,PassiveShareB,40201.81450839283,40201.81450839283,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X9b,ReserveErrorA,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X9b,ReserveErrorB,0.0,0.0,0.0,0.0,residual,abs <= 1e-6,True
+X9b,AccountingErrorB,-1.2732925824820995e-10,-1.2824230566366168e-10,9.130474154517287e-13,0.007119705238662493,residual,abs <= 1e-6,True
+X10S1on,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X10S1on,Success,2051.0,2051.0,0.0,0.0,categorical,exact,True
+X10S1on,SlipReject,48.0,48.0,0.0,0.0,categorical,exact,True
+X10S1on,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S1on,VolumeA,8252892.0,8252892.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,FeeB,61683.37803853414,61683.37803853414,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X10S1on,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X10S1on,LPShortfall,3.637978807091713e-12,1.8189894035458565e-11,1.4551915228366852e-11,0.8,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S1on,ReserveA,3207641.333590061,3207641.333590061,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,ReserveB,8580231.841842799,8580231.841842799,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,Shares,367.0144213303781,367.0144213303781,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,ExternalPrice,2.666949405765616,2.666949405765616,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,PoolPrice,2.6749349286628687,2.6749349286628687,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,TheoryIL,0.010264178016840103,0.010264178016840103,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,LossB,47902.39949636441,47902.39949636441,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,LPNetIncomeB,1098899.7988156602,1098899.7988156602,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,PoolValueB,17134848.99037004,17134848.99037004,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X10S1on,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X10S1on,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X10S1on,ArbTrades,144.0,144.0,0.0,0.0,categorical,exact,True
+X10S1on,ArbNetProfitB,291553.9204663337,291553.92046633386,1.7462298274040222e-10,5.989388942570099e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,MarketFeeB,95944.76549206174,95944.76549206174,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,SmallAvgSlip,0.003350565727118199,0.003350565727118205,5.637851296924623e-18,1.6826565291031299e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,MediumAvgSlip,0.006370502552767618,0.006370502552767628,9.540979117872439e-18,1.4976807620503057e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,LargeAvgSlip,0.022172537608848724,0.022172537608848714,1.0408340855860843e-17,4.69424882233914e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,PassiveShareB,46687.127247639226,46687.127247639226,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1on,ReserveErrorA,4.656612873077393e-10,4.656612873077393e-10,0.0,0.0,residual,abs <= 1e-6,True
+X10S1on,ReserveErrorB,1.4901161193847656e-08,1.4901161193847656e-08,0.0,0.0,residual,abs <= 1e-6,True
+X10S1on,AccountingErrorB,2.1653249859809875e-08,2.200249582529068e-08,3.4924596548080444e-10,0.015873015873015872,residual,abs <= 1e-6,True
+X10S1off,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X10S1off,Success,2079.0,2079.0,0.0,0.0,categorical,exact,True
+X10S1off,SlipReject,20.0,20.0,0.0,0.0,categorical,exact,True
+X10S1off,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S1off,VolumeA,9311215.0,9311215.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,FeeB,41618.75545912401,41618.75545912401,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X10S1off,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X10S1off,LPShortfall,-1.4551915228366852e-11,3.637978807091713e-12,1.8189894035458565e-11,1.25,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S1off,ReserveA,3235524.7778412686,3235524.7778412686,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,ReserveB,5972042.532558369,5972042.532558369,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,Shares,308.68545337833336,308.68545337833336,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,ExternalPrice,2.666949405765616,2.666949405765616,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,PoolPrice,1.845772461227417,1.845772461227417,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,TheoryIL,0.010264178016840103,0.010264178016840103,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,LossB,47902.39949636441,47902.39949636441,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,LPNetIncomeB,922580.4590051221,922580.4590051258,3.725290298461914e-09,4.037902886518017e-15,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,PoolValueB,14601023.416162066,14601023.416162066,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X10S1off,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X10S1off,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X10S1off,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S1off,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,MarketFeeB,54869.904773507114,54869.904773507114,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,SmallAvgSlip,0.003292543294858855,0.0032925432948588563,1.3010426069826053e-18,3.951482153671659e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,MediumAvgSlip,0.005827096426610576,0.0058270964266105806,4.336808689942018e-18,7.442486570390579e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,LargeAvgSlip,0.01891497124909903,0.01891497124909902,1.0408340855860843e-17,5.502699802600345e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,PassiveShareB,47300.65267528707,47300.65267528707,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S1off,ReserveErrorA,-3.259629011154175e-09,-3.259629011154175e-09,0.0,0.0,residual,abs <= 1e-6,True
+X10S1off,ReserveErrorB,9.313225746154785e-10,-9.313225746154785e-10,1.862645149230957e-09,2.0,residual,abs <= 1e-6,True
+X10S1off,AccountingErrorB,-1.0360963642597198e-08,-6.30825525149703e-09,4.052708391100168e-09,0.39115168539325845,residual,abs <= 1e-6,True
+X10S3on,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X10S3on,Success,2041.0,2041.0,0.0,0.0,categorical,exact,True
+X10S3on,SlipReject,58.0,58.0,0.0,0.0,categorical,exact,True
+X10S3on,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S3on,VolumeA,7918771.0,7918771.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,FeeB,75968.73017838229,75968.73017838229,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X10S3on,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X10S3on,LPShortfall,5.4569682106375694e-12,1.2732925824820995e-11,7.275957614183426e-12,0.5714285714285714,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S3on,ReserveA,3068864.497590782,3068864.497590782,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,ReserveB,10796613.344668254,10796613.344668254,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,Shares,401.66066436385967,401.66066436385967,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,ExternalPrice,3.52464716586486,3.52464716586486,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,PoolPrice,3.5181134107237892,3.5181134107237892,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,TheoryIL,0.03883428519141446,0.03883428519141446,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,LossB,214545.72362113558,214545.72362113558,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,LPNetIncomeB,2146978.8218078073,2146978.821807809,1.862645149230957e-09,8.675656836067734e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,PoolValueB,21613277.89852489,21613277.89852489,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X10S3on,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X10S3on,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X10S3on,ArbTrades,158.0,158.0,0.0,0.0,categorical,exact,True
+X10S3on,ArbNetProfitB,947564.8428337079,947564.8428337083,3.4924596548080444e-10,3.6857210155283794e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,MarketFeeB,147826.0889166376,147826.0889166376,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,SmallAvgSlip,0.00338054596899558,0.0033805459689955817,1.734723475976807e-18,5.131489090480326e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,MediumAvgSlip,0.006648577014918207,0.00664857701491821,2.6020852139652106e-18,3.9137475705351683e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,LargeAvgSlip,0.02389902734629596,0.023899027346295967,6.938893903907228e-18,2.903421048632201e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,PassiveShareB,53809.794724996216,53809.794724996216,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3on,ReserveErrorA,-9.313225746154785e-10,-1.862645149230957e-09,9.313225746154785e-10,0.5,residual,abs <= 1e-6,True
+X10S3on,ReserveErrorB,-5.587935447692871e-09,-1.862645149230957e-09,3.725290298461914e-09,0.6666666666666666,residual,abs <= 1e-6,True
+X10S3on,AccountingErrorB,-2.7939677238464355e-09,3.4924596548080444e-10,3.14321368932724e-09,1.125,residual,abs <= 1e-6,True
+X10S3off,Arrivals,2099.0,2099.0,0.0,0.0,categorical,exact,True
+X10S3off,Success,2079.0,2079.0,0.0,0.0,categorical,exact,True
+X10S3off,SlipReject,20.0,20.0,0.0,0.0,categorical,exact,True
+X10S3off,StockReject,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S3off,VolumeA,9311215.0,9311215.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,FeeB,41618.75545912401,41618.75545912401,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,LPAdds,86.0,86.0,0.0,0.0,categorical,exact,True
+X10S3off,LPRemoves,63.0,63.0,0.0,0.0,categorical,exact,True
+X10S3off,LPShortfall,-1.4551915228366852e-11,3.637978807091713e-12,1.8189894035458565e-11,1.25,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,LPSkipped,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S3off,ReserveA,3235524.7778412686,3235524.7778412686,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,ReserveB,5972042.532558369,5972042.532558369,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,Shares,308.68545337833336,308.68545337833336,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,ExternalPrice,3.52464716586486,3.52464716586486,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,PoolPrice,1.845772461227417,1.845772461227417,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,TheoryIL,0.03883428519141446,0.03883428519141446,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,LossB,214545.72362113558,214545.72362113558,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,LPNetIncomeB,1977727.769167738,1977727.7691677362,1.862645149230957e-09,9.418106871274757e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,PoolValueB,17376125.77086213,17376125.77086213,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,Snapshots,169.0,169.0,0.0,0.0,categorical,exact,True
+X10S3off,RecordedEvents,2417.0,2417.0,0.0,0.0,categorical,exact,True
+X10S3off,OrderDemandA,10194721.0,10194721.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,OrderDemandAtoB,4805489.0,4805489.0,0.0,0.0,categorical,exact,True
+X10S3off,ArbTrades,0.0,0.0,0.0,0.0,categorical,exact,True
+X10S3off,ArbNetProfitB,0.0,0.0,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,MarketFeeB,64236.11683144057,64236.11683144057,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,SmallAvgSlip,0.003292543294858855,0.0032925432948588563,1.3010426069826053e-18,3.951482153671659e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,MediumAvgSlip,0.005827096426610576,0.0058270964266105806,4.336808689942018e-18,7.442486570390579e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,LargeAvgSlip,0.01891497124909903,0.01891497124909902,1.0408340855860843e-17,5.502699802600345e-16,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,PassiveShareB,56290.71788350672,56290.71788350672,0.0,0.0,interval,rel <= 1e-9 (abs <= 1e-6 when near zero),True
+X10S3off,ReserveErrorA,-3.259629011154175e-09,-3.259629011154175e-09,0.0,0.0,residual,abs <= 1e-6,True
+X10S3off,ReserveErrorB,9.313225746154785e-10,-9.313225746154785e-10,1.862645149230957e-09,2.0,residual,abs <= 1e-6,True
+X10S3off,AccountingErrorB,-1.6763806343078613e-08,-1.860462361946702e-08,1.8408172763884068e-09,0.09894407508799374,residual,abs <= 1e-6,True

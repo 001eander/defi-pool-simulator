@@ -118,7 +118,7 @@ CALENDAR_TABLES: tuple[str, ...] = (
     "MarketInputs",
 )
 
-CALENDAR_MODES: frozenset[str] = frozenset({"common", "independent"})
+CALENDAR_MODES: frozenset[str] = frozenset({"common", "independent", "extreme"})
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 

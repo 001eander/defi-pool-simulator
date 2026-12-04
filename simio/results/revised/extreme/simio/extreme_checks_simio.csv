@@ -1,0 +1,233 @@
+﻿scenario,check,expected,actual,passed,kind
+X1,snapshots,169,169.0,True,invariant
+X1,queue_mean_zero,0,0.0,True,invariant
+X1,completed_events_eq_recorded,170.0,170.0,True,invariant
+X1,recorded_events_identity,170.0,170.0,True,invariant
+X1,filled_path_eq_success,1.0,1.0,True,invariant
+X1,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X1,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X1,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X1,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X1,accounting_error_b_le_1e-6,<= 1e-6,-2.0679515313825692e-24,True,residual
+X1,success,1,1.0,True,categorical
+X1,slip_reject,0,0.0,True,categorical
+X1,stock_reject,0,0.0,True,categorical
+X1,slippage_near_zero,|SmallAvgSlip| <= 1e-12,9.992007221626409e-16,True,interval
+X1,xy_product,|x*y - 2e12| / 2e12 <= 1e-12,2000000000000.0,True,interval
+X2,snapshots,169,169.0,True,invariant
+X2,queue_mean_zero,0,0.0,True,invariant
+X2,completed_events_eq_recorded,170.0,170.0,True,invariant
+X2,recorded_events_identity,170.0,170.0,True,invariant
+X2,filled_path_eq_success,0.0,0.0,True,invariant
+X2,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X2,slippage_failure_path_eq_slip_reject,1.0,1.0,True,invariant
+X2,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X2,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X2,accounting_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X2,success,0,0.0,True,categorical
+X2,slip_reject,1,1.0,True,categorical
+X2,reserve_unchanged,"x=1000000.0, y=2000000.0","x=1000000.0, y=2000000.0",True,invariant
+X2,slippage_above_tolerance,> 0.03,0.8334168755221387,True,interval
+X2,quote_output_below_reserve,< 2000000.0,1665831.244778613,True,interval
+X3,snapshots,169,169.0,True,invariant
+X3,queue_mean_zero,0,0.0,True,invariant
+X3,completed_events_eq_recorded,171.0,171.0,True,invariant
+X3,recorded_events_identity,171.0,171.0,True,invariant
+X3,filled_path_eq_success,1.0,1.0,True,invariant
+X3,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X3,slippage_failure_path_eq_slip_reject,1.0,1.0,True,invariant
+X3,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X3,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X3,accounting_error_b_le_1e-6,<= 1e-6,5.093170329928398e-11,True,residual
+X3,success,1,1.0,True,categorical
+X3,slip_reject,1,1.0,True,categorical
+X3,small_slippage_below_tolerance,<= 0.03,0.029999999000000055,True,interval
+X3,medium_slippage_above_tolerance,> 0.03,0.03000000100000011,True,interval
+X3,reserve_matches_out_formula,"rel <= 1e-9, expected y=1940000.002",1940000.002,True,interval
+X4,snapshots,169,169.0,True,invariant
+X4,queue_mean_zero,0,0.0,True,invariant
+X4,completed_events_eq_recorded,171.0,171.0,True,invariant
+X4,recorded_events_identity,171.0,171.0,True,invariant
+X4,filled_path_eq_success,1.0,1.0,True,invariant
+X4,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X4,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X4,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X4,reserve_error_b_le_1e-6,<= 1e-6,4.729372449219227e-11,True,residual
+X4,accounting_error_b_le_1e-6,<= 1e-6,-4.5594084063793616e-11,True,residual
+X4,shares_at_floor,1,1.0,True,categorical
+X4,lp_removes_one,1,1.0,True,categorical
+X4,lp_shortfall_positive,> 0,1010000.0,True,invariant
+X4,reserves_positive,"x > 0, y > 0","x=10100.0, y=19802.56839312059",True,invariant
+X5,snapshots,169,169.0,True,invariant
+X5,queue_mean_zero,0,0.0,True,invariant
+X5,completed_events_eq_recorded,170.0,170.0,True,invariant
+X5,recorded_events_identity,170.0,170.0,True,invariant
+X5,filled_path_eq_success,1.0,1.0,True,invariant
+X5,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X5,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X5,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X5,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X5,accounting_error_b_le_1e-6,<= 1e-6,-1.234695679031006e-10,True,residual
+X5,external_price_flat,2.0,2.0,True,categorical
+X5,arb_trades_zero,0,0.0,True,categorical
+X5,loss_zero,0,0.0,True,interval
+X5,theory_il_zero,0,0.0,True,interval
+X5,market_input_flat,RunID 5 Price 全为 2.0,True,True,invariant
+X6a,snapshots,169,169.0,True,invariant
+X6a,queue_mean_zero,0,0.0,True,invariant
+X6a,completed_events_eq_recorded,169.0,169.0,True,invariant
+X6a,recorded_events_identity,169.0,169.0,True,invariant
+X6a,filled_path_eq_success,0.0,0.0,True,invariant
+X6a,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X6a,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X6a,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X6a,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X6a,accounting_error_b_le_1e-6,<= 1e-6,-2.3283064365386963e-10,True,residual
+X6a,external_price_floor,>= 1e-9,1e-09,True,invariant
+X6a,external_price_expected,1e-09,1e-09,True,categorical
+X6a,theory_il_analytic,"rel <= 1e-12, analytic=0.9999552786404723",0.9999552786404723,True,interval
+X6a,theory_il_high,0.9999 <= TheoryIL < 1,0.9999552786404723,True,interval
+X6a,ideal_pool_finite,"finite, >= 0",89.44271909999159,True,invariant
+X6a,passive_share_finite,"finite, >= 0",20000.00001,True,invariant
+X6a,reserves_positive,"x > 0, y > 0","x=1000000.0, y=2000000.0",True,invariant
+X6b,snapshots,169,169.0,True,invariant
+X6b,queue_mean_zero,0,0.0,True,invariant
+X6b,completed_events_eq_recorded,169.0,169.0,True,invariant
+X6b,recorded_events_identity,169.0,169.0,True,invariant
+X6b,filled_path_eq_success,0.0,0.0,True,invariant
+X6b,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X6b,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X6b,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X6b,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X6b,accounting_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X6b,external_price_floor,>= 1e-9,1000000000000.0,True,invariant
+X6b,external_price_expected,1000000000000.0,1000000000000.0,True,categorical
+X6b,theory_il_analytic,"rel <= 1e-12, analytic=0.9999971715728753",0.9999971715728753,True,interval
+X6b,theory_il_high,0.9999 <= TheoryIL < 1,0.9999971715728753,True,interval
+X6b,ideal_pool_finite,"finite, >= 0",2828427124746.19,True,invariant
+X6b,passive_share_finite,"finite, >= 0",1.000000000002e+16,True,invariant
+X6b,reserves_positive,"x > 0, y > 0","x=1000000.0, y=2000000.0",True,invariant
+X7,snapshots,169,169.0,True,invariant
+X7,queue_mean_zero,0,0.0,True,invariant
+X7,completed_events_eq_recorded,171.0,171.0,True,invariant
+X7,recorded_events_identity,171.0,171.0,True,invariant
+X7,filled_path_eq_success,0.0,0.0,True,invariant
+X7,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X7,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X7,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X7,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X7,accounting_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X7,shares_at_floor,1,1.0,True,categorical
+X7,lp_removes_one,1,1.0,True,categorical
+X7,lp_skipped_one,1,1.0,True,categorical
+X7,lp_shortfall_accumulated,2010000.0,2010000.0,True,interval
+X7,reserves_at_floor,"x=10000.0, y=20000.0","x=10000.0, y=20000.0",True,invariant
+X8base,snapshots,169,169.0,True,invariant
+X8base,queue_mean_zero,0,0.0,True,invariant
+X8base,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X8base,recorded_events_identity,2417.0,2417.0,True,invariant
+X8base,filled_path_eq_success,2051.0,2051.0,True,invariant
+X8base,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X8base,slippage_failure_path_eq_slip_reject,48.0,48.0,True,invariant
+X8base,reserve_error_a_le_1e-6,<= 1e-6,4.656612873077393e-10,True,residual
+X8base,reserve_error_b_le_1e-6,<= 1e-6,1.4901161193847656e-08,True,residual
+X8base,accounting_error_b_le_1e-6,<= 1e-6,2.200249582529068e-08,True,residual
+X8base,order_demand_conserved,10194721.0,10194721.0,True,invariant
+X8base,order_demand_atob_conserved,4805489.0,4805489.0,True,invariant
+X8base,arrivals_conserved,2099,2099.0,True,invariant
+X8mix,snapshots,169,169.0,True,invariant
+X8mix,queue_mean_zero,0,0.0,True,invariant
+X8mix,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X8mix,recorded_events_identity,2417.0,2417.0,True,invariant
+X8mix,filled_path_eq_success,2083.0,2083.0,True,invariant
+X8mix,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X8mix,slippage_failure_path_eq_slip_reject,16.0,16.0,True,invariant
+X8mix,reserve_error_a_le_1e-6,<= 1e-6,-4.656612873077393e-10,True,residual
+X8mix,reserve_error_b_le_1e-6,<= 1e-6,-1.1175870895385742e-08,True,residual
+X8mix,accounting_error_b_le_1e-6,<= 1e-6,-2.6338966563344002e-08,True,residual
+X8mix,order_demand_conserved,10194721.0,10194721.0,True,invariant
+X8mix,order_demand_atob_conserved,4805489.0,4805489.0,True,invariant
+X8mix,arrivals_conserved,2099,2099.0,True,invariant
+X8mix,base_mix_order_demand_equal,10194721.0,10194721.0,True,invariant
+X8mix,base_mix_order_demand_atob_equal,4805489.0,4805489.0,True,invariant
+X8mix,base_mix_arrivals_equal,2099.0,2099.0,True,invariant
+X9a,snapshots,169,169.0,True,invariant
+X9a,queue_mean_zero,0,0.0,True,invariant
+X9a,completed_events_eq_recorded,169.0,169.0,True,invariant
+X9a,recorded_events_identity,169.0,169.0,True,invariant
+X9a,filled_path_eq_success,0.0,0.0,True,invariant
+X9a,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X9a,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X9a,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X9a,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X9a,accounting_error_b_le_1e-6,<= 1e-6,1.3096723705530167e-10,True,residual
+X9a,arb_trades_expected,0,0.0,True,categorical
+X9a,external_price_at_target,2.0202064508387156,2.0202064508387156,True,categorical
+X9a,profit_boundary,< 25 且 |profit-25| <= 1e-6,24.999999998998646,True,interval
+X9a,t0_price_baseline,RunID 首行价格 2.0,2.0,True,invariant
+X9b,snapshots,169,169.0,True,invariant
+X9b,queue_mean_zero,0,0.0,True,invariant
+X9b,completed_events_eq_recorded,169.0,169.0,True,invariant
+X9b,recorded_events_identity,169.0,169.0,True,invariant
+X9b,filled_path_eq_success,0.0,0.0,True,invariant
+X9b,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X9b,slippage_failure_path_eq_slip_reject,0.0,0.0,True,invariant
+X9b,reserve_error_a_le_1e-6,<= 1e-6,0.0,True,residual
+X9b,reserve_error_b_le_1e-6,<= 1e-6,0.0,True,residual
+X9b,accounting_error_b_le_1e-6,<= 1e-6,-1.2824230566366168e-10,True,residual
+X9b,arb_trades_expected,1,1.0,True,categorical
+X9b,external_price_at_target,2.020206450839284,2.020206450839284,True,categorical
+X9b,profit_boundary,> 25 且 |profit-25| <= 1e-6,25.000000000999535,True,interval
+X9b,t0_price_baseline,RunID 首行价格 2.0,2.0,True,invariant
+X9b,gap_narrowed,< 0.020206450839284074,0.006039299257502684,True,interval
+X10S1on,snapshots,169,169.0,True,invariant
+X10S1on,queue_mean_zero,0,0.0,True,invariant
+X10S1on,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X10S1on,recorded_events_identity,2417.0,2417.0,True,invariant
+X10S1on,filled_path_eq_success,2051.0,2051.0,True,invariant
+X10S1on,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X10S1on,slippage_failure_path_eq_slip_reject,48.0,48.0,True,invariant
+X10S1on,reserve_error_a_le_1e-6,<= 1e-6,4.656612873077393e-10,True,residual
+X10S1on,reserve_error_b_le_1e-6,<= 1e-6,1.4901161193847656e-08,True,residual
+X10S1on,accounting_error_b_le_1e-6,<= 1e-6,2.200249582529068e-08,True,residual
+X10S1on,arb_trades_positive,> 0,144.0,True,categorical
+X10S1off,snapshots,169,169.0,True,invariant
+X10S1off,queue_mean_zero,0,0.0,True,invariant
+X10S1off,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X10S1off,recorded_events_identity,2417.0,2417.0,True,invariant
+X10S1off,filled_path_eq_success,2079.0,2079.0,True,invariant
+X10S1off,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X10S1off,slippage_failure_path_eq_slip_reject,20.0,20.0,True,invariant
+X10S1off,reserve_error_a_le_1e-6,<= 1e-6,-3.259629011154175e-09,True,residual
+X10S1off,reserve_error_b_le_1e-6,<= 1e-6,-9.313225746154785e-10,True,residual
+X10S1off,accounting_error_b_le_1e-6,<= 1e-6,-6.30825525149703e-09,True,residual
+X10S1off,arb_trades_zero,0,0.0,True,categorical
+X10S3on,snapshots,169,169.0,True,invariant
+X10S3on,queue_mean_zero,0,0.0,True,invariant
+X10S3on,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X10S3on,recorded_events_identity,2417.0,2417.0,True,invariant
+X10S3on,filled_path_eq_success,2041.0,2041.0,True,invariant
+X10S3on,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X10S3on,slippage_failure_path_eq_slip_reject,58.0,58.0,True,invariant
+X10S3on,reserve_error_a_le_1e-6,<= 1e-6,-1.862645149230957e-09,True,residual
+X10S3on,reserve_error_b_le_1e-6,<= 1e-6,-1.862645149230957e-09,True,residual
+X10S3on,accounting_error_b_le_1e-6,<= 1e-6,3.4924596548080444e-10,True,residual
+X10S3on,arb_trades_positive,> 0,158.0,True,categorical
+X10S3off,snapshots,169,169.0,True,invariant
+X10S3off,queue_mean_zero,0,0.0,True,invariant
+X10S3off,completed_events_eq_recorded,2417.0,2417.0,True,invariant
+X10S3off,recorded_events_identity,2417.0,2417.0,True,invariant
+X10S3off,filled_path_eq_success,2079.0,2079.0,True,invariant
+X10S3off,reserve_failure_path_eq_stock_reject,0.0,0.0,True,invariant
+X10S3off,slippage_failure_path_eq_slip_reject,20.0,20.0,True,invariant
+X10S3off,reserve_error_a_le_1e-6,<= 1e-6,-3.259629011154175e-09,True,residual
+X10S3off,reserve_error_b_le_1e-6,<= 1e-6,-9.313225746154785e-10,True,residual
+X10S3off,accounting_error_b_le_1e-6,<= 1e-6,-1.860462361946702e-08,True,residual
+X10S3off,arb_trades_zero,0,0.0,True,categorical
+X8mix,per_direction_count,"{1: 1006, 2: 1093}","{1: 1006, 2: 1093}",True,invariant
+X8mix,nominal_totals_conserved,每方向 Amount == HighMixAmount,"{1: (4805489.0, 4805489.0), 2: (5389232.0, 5389232.0)}",True,invariant
+X8mix,large_count_formula,"{1: 201, 2: 219}","{1: 201, 2: 219}",True,categorical
+X8mix,promoted_sizes_in_range,"[10000, 14000]","(10010.0, 13981.0)",True,invariant
+X10S1off,off_volume_equal,9311215.0,9311215.0,True,invariant
+X10S1off,off_reserve_a_equal,3235524.7778412686,3235524.7778412686,True,invariant
+X10S1off,off_reserve_b_equal,5972042.532558369,5972042.532558369,True,invariant

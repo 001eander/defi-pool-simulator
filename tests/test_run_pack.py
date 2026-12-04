@@ -171,6 +171,28 @@ def test_seed_resolution_supports_calendar_run_rewrite(export_module) -> None:
     with pytest.raises(ValueError, match="seed-base"):
         export_module.resolve_seed("Seed20261026", 1, seed_from_calendar_run=True)
 
+    # 极端值场景用 base + CalendarRun（offset=0），保持独立日历的 base+run-1 不变。
+    assert (
+        export_module.resolve_seed(
+            "X1",
+            1,
+            seed_base=90000000,
+            seed_from_calendar_run=True,
+            seed_offset=0,
+        )
+        == 90000001
+    )
+    assert (
+        export_module.resolve_seed(
+            "X16",
+            16,
+            seed_base=90000000,
+            seed_from_calendar_run=True,
+            seed_offset=0,
+        )
+        == 90000016
+    )
+
 
 def test_export_cli_parses_seed_rewrite_options(export_module) -> None:
     args = export_module.parse_args(
@@ -226,6 +248,136 @@ class _FakeSimioClient:
         if name == "get_scenario_response_value_for_replication":
             return {"available": True, "value": self.values[arguments["responseName"]]}
         raise AssertionError(f"unexpected tool call: {name}")
+
+
+def test_build_result_row_can_label_with_scenario_name(export_module) -> None:
+    values = {name: 0.0 for name in EXPECTED_METRIC_COLUMNS}
+
+    row = export_module.build_result_row(
+        "Revised_S1",
+        90000002,
+        2,
+        {"CalendarRun": 2, "FeeRate": 0.003},
+        values,
+        scenario_label_override="X2",
+    )
+
+    assert row["scenario"] == "X2"
+    assert row["input_id"] == 2
+
+
+def test_export_cli_parses_extreme_options(export_module) -> None:
+    args = export_module.parse_args(
+        [
+            "--mode",
+            "extreme",
+            "--scenario-prefix",
+            "X",
+            "--label-from-scenario",
+            "--seed-base",
+            "90000000",
+            "--seed-from-calendar-run",
+            "--output",
+            "out.csv",
+            "--manifest",
+            "manifest.json",
+        ]
+    )
+
+    assert args.mode == "extreme"
+    assert args.scenario_prefix == "X"
+    assert args.label_from_scenario is True
+
+
+class _FakeExtremeClient:
+    """离线假客户端：一个实验包含两个 X 场景（另有一个非 X 场景）。"""
+
+    def __init__(self, values: dict[str, float]) -> None:
+        self.values = values
+        self.calls: list[str] = []
+
+    def call_tool(self, name, arguments=None):
+        self.calls.append(name)
+        arguments = dict(arguments or {})
+        if name == "get_experiment_scenarios":
+            base = {
+                "active": True,
+                "ReplicationsRequired": 1,
+                "FeeRate": 0.003,
+                "HighVolatility": 0,
+                "HighLargeMix": 0,
+                "EnableArbitrage": 0,
+                "ArbFixedCostB": 25,
+                "CustomerTolerance": 0.03,
+            }
+            return [
+                {**base, "name": "Seed20261026", "CalendarRun": 1},
+                {**base, "name": "X1", "CalendarRun": 1},
+                {**base, "name": "X2", "CalendarRun": 2},
+            ]
+        if name == "describe_target":
+            return {"name": "experiment", "properties": []}
+        if name == "get_scenario_response_value_for_replication":
+            return {"available": True, "value": self.values[arguments["responseName"]]}
+        raise AssertionError(f"unexpected tool call: {name}")
+
+
+def test_export_extreme_filters_prefix_and_labels_from_scenario(
+    tmp_path, export_module
+) -> None:
+    calendar_dir = tmp_path / "extreme"
+    calendar_dir.mkdir()
+    for table in CALENDAR_TABLES:
+        (calendar_dir / f"{table}.csv").write_text(
+            "Time,RunID\n0,1\n", encoding="utf-8"
+        )
+    model_file = tmp_path / "DeFiPool_Revised_20261127.spfx"
+    model_file.write_bytes(b"model bytes")
+    output = tmp_path / "results.csv"
+    manifest_path = tmp_path / "manifest.json"
+
+    args = export_module.parse_args(
+        [
+            "--experiments",
+            "Revised_S1",
+            "--mode",
+            "extreme",
+            "--scenario-prefix",
+            "X",
+            "--label-from-scenario",
+            "--seed-base",
+            "90000000",
+            "--seed-from-calendar-run",
+            "--calendar-dir",
+            str(calendar_dir),
+            "--model",
+            str(model_file),
+            "--output",
+            str(output),
+            "--manifest",
+            str(manifest_path),
+            "--operator",
+            "pytest",
+        ]
+    )
+    values = {name: float(index) for index, name in enumerate(EXPECTED_METRIC_COLUMNS)}
+    client = _FakeExtremeClient(values)
+
+    export_module.export_results(args, client)
+
+    frame = pd.read_csv(output, encoding="utf-8-sig")
+    assert list(frame["scenario"]) == ["X1", "X2"]
+    assert list(frame["seed"]) == [90000001, 90000002]
+    assert list(frame["input_id"]) == [1, 2]
+
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert payload["calendar_mode"] == "extreme"
+    assert payload["calendar_seed_base"] == 90000000
+    assert payload["scenario_grid"] == ["X1", "X2"]
+    assert payload["results_rows"] == 2
+
+    manifest = load_manifest(manifest_path)
+    validate_manifest(manifest, output, calendar_dir=calendar_dir)
 
 
 def test_export_writes_independent_manifest_with_rewritten_seed(tmp_path, export_module) -> None:

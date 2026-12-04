@@ -16,8 +16,9 @@
 | `SHA256SUMS` | 四张表、`scenarios.json` 与 `README.md` 的哈希 |
 
 `seed` 是日历标签（calendar label），不是 Simio 随机数种子。每个子场景在
-表中占一个 `RunID`，Simio 实验场景的 `CalendarRun` 必须等于
-`scenarios.json` 中的 `calendar_run`。
+表中占一个 `RunID`；Simio 实验场景的 `CalendarRun` 必须等于
+`scenarios.json` 中的 `calendar_run`。两侧统一标定为
+`seed = 90000000 + CalendarRun`（1–16 → 90000001–90000016）。
 
 ## 在 Simio 中导入与运行
 
@@ -60,7 +61,7 @@ EXPERIMENTS=$(python -c "import json; print(','.join( \
 python simio/run_pack/export_simio_results.py \
   --experiments "$EXPERIMENTS" \
   --mode common \
-  --seed-from-calendar-run --seed-base 20300000 \
+  --seed-from-calendar-run --seed-base 90000000 \
   --calendar-dir simio/run_pack/extreme \
   --output simio/results/revised/extreme/simio/Simio逐次运行结果.csv \
   --manifest simio/results/revised/extreme/simio/manifest.json

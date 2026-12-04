@@ -31,6 +31,7 @@ from defi_pool_simulator.contract import (  # noqa: E402
     calendar_set_sha256 as compute_calendar_set_sha256,
 )
 from defi_pool_simulator.parameters import (  # noqa: E402
+    ALL_SCENARIOS,
     DEFAULT_PARAMETERS,
     SEEDS_PER_SET,
     CalendarSet,
@@ -40,18 +41,8 @@ from defi_pool_simulator.parameters import (  # noqa: E402
 
 SIMIO_VERSION = "21.298.57236.0"
 DEFAULT_MODEL_FILE = _REPO_ROOT / "simio" / "model" / "DeFiPool_Revised_20261127.spfx"
-SCENARIO_GRID: tuple[str, ...] = (
-    "S1",
-    "S2",
-    "S3",
-    "S4",
-    "S5",
-    "S6",
-    "S7",
-    "S8",
-    "ArbOffS1",
-    "ArbOffS3",
-)
+#: 方案网格来自 ``parameters.ALL_SCENARIOS`` 的唯一方案表。
+SCENARIO_GRID: tuple[str, ...] = tuple(scenario.name for scenario in ALL_SCENARIOS)
 REPLICATION_COUNTS: dict[str, int] = {name: SEEDS_PER_SET for name in SCENARIO_GRID}
 
 _TABLE_ATTRS = {
@@ -186,6 +177,7 @@ def _runbook(common: CalendarSetInfo, independent: CalendarSetInfo, model_file: 
     independent_rows = ", ".join(
         f"{name} {count:,}" for name, count in independent.row_counts.items()
     )
+    experiments = ",".join(f"Revised_{name}" for name in SCENARIO_GRID)
     return f"""# Simio 运行手册（T5 运行包）
 
 - 建模规范版本：`{SPEC_VERSION}`
@@ -235,7 +227,7 @@ Simio 读取同一批 CSV；独立集只用于非配对 Welch 复核，不能与
 
 ```bash
 python simio/run_pack/export_simio_results.py \\
-  --experiments Revised_S1,Revised_S2,Revised_S3,Revised_S4,Revised_S5,Revised_S6,Revised_S7,Revised_S8,Revised_ArbOffS1,Revised_ArbOffS3 \\
+  --experiments {experiments} \\
   --mode common \\
   --calendar-dir simio/run_pack/common \\
   --output simio/results/revised/common/Simio逐次运行结果.csv \\
@@ -252,7 +244,7 @@ python simio/run_pack/export_simio_results.py \\
 
 ```bash
 python simio/run_pack/export_simio_results.py \\
-  --experiments Revised_S1,Revised_S2,Revised_S3,Revised_S4,Revised_S5,Revised_S6,Revised_S7,Revised_S8,Revised_ArbOffS1,Revised_ArbOffS3 \\
+  --experiments {experiments} \\
   --mode independent \\
   --seed-base 20281026 \\
   --seed-from-calendar-run \\

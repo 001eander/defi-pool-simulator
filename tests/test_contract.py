@@ -1,7 +1,7 @@
 """Simio 宽表与 manifest 的 schema/哈希契约。
 
-fixture 直接取自归档的修订版逐次结果 CSV（246×74），只取前 3 行；
-manifest 使用临时模型文件与四张日历表构造，不依赖 Simio。
+fixture 用 ``EXPECTED_RESULT_COLUMNS`` 构造合成宽表；manifest 使用临时模型
+文件与四张日历表构造，不依赖 Simio，也不读取归档结果。
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import pytest
 
 from defi_pool_simulator.contract import (
     EXPECTED_METRIC_COLUMNS,
+    EXPECTED_RESULT_COLUMNS,
     RESULT_CONTROL_COLUMNS,
     ManifestError,
     SchemaError,
@@ -29,24 +30,35 @@ from defi_pool_simulator.contract import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_CSV = REPO_ROOT / "simio" / "results" / "revised" / "Simio逐次运行结果.csv"
 SPEC_VERSION = "1.0.0"
 
 CALENDAR_TABLES = ("TradeInputs", "AddInputs", "RemoveInputs", "MarketInputs")
 
 
-@pytest.fixture(scope="module")
-def archive_frame() -> pd.DataFrame:
-    return pd.read_csv(ARCHIVE_CSV, encoding="utf-8-sig")
+def _synthetic_frame(rows: int = 3) -> pd.DataFrame:
+    """构造满足 74 列契约的合成宽表，不依赖归档结果。"""
+    data: list[dict[str, object]] = []
+    for index in range(rows):
+        row: dict[str, object] = {
+            column: float(index + 1)
+            for column in (*RESULT_CONTROL_COLUMNS, *EXPECTED_METRIC_COLUMNS)
+        }
+        row.update(
+            scenario="S1",
+            seed=20261026 + index,
+            input_id=index + 1,
+            fee=0.003,
+            sigma=0.02,
+            mix_level=0,
+            arbitrage_enabled=1,
+        )
+        data.append(row)
+    return pd.DataFrame(data, columns=list(EXPECTED_RESULT_COLUMNS))
 
 
 @pytest.fixture
-def result_frame(archive_frame: pd.DataFrame) -> pd.DataFrame:
-    frame = archive_frame.head(3).copy().reset_index(drop=True)
-    frame["scenario"] = ["S1", "S1", "S1"]
-    frame["seed"] = [20261026, 20261027, 20261028]
-    frame["input_id"] = [1, 2, 3]
-    return frame
+def result_frame() -> pd.DataFrame:
+    return _synthetic_frame(3)
 
 
 @pytest.fixture
@@ -121,14 +133,13 @@ def _load_manifest(
     return load_manifest(path)
 
 
-def test_expected_metric_columns_match_archive_header_exactly(
-    archive_frame: pd.DataFrame,
-) -> None:
-    header = tuple(archive_frame.columns)
-
-    assert header[: len(RESULT_CONTROL_COLUMNS)] == RESULT_CONTROL_COLUMNS
-    assert header[len(RESULT_CONTROL_COLUMNS) :] == EXPECTED_METRIC_COLUMNS
+def test_expected_metric_columns_are_the_frozen_74_column_contract() -> None:
     assert len(EXPECTED_METRIC_COLUMNS) == 67
+    assert len(set(EXPECTED_METRIC_COLUMNS)) == 67
+    assert (
+        *RESULT_CONTROL_COLUMNS,
+        *EXPECTED_METRIC_COLUMNS,
+    ) == EXPECTED_RESULT_COLUMNS
 
 
 def test_valid_results_and_manifest_are_accepted(
@@ -183,15 +194,15 @@ def test_duplicate_control_key_is_rejected(result_frame: pd.DataFrame) -> None:
         check_schema(frame)
 
 
-def test_legacy_experiment_triple_duplicate_is_rejected(result_frame: pd.DataFrame) -> None:
+def test_legacy_key_columns_are_not_accepted(result_frame: pd.DataFrame) -> None:
+    """US43：不再提供 legacy 模式；缺少 seed/input_id 的旧三键宽表必须被拒绝。"""
     frame = result_frame.drop(
         columns=["seed", "input_id", "fee", "sigma", "mix_level", "arbitrage_enabled"]
     )
     frame["experiment"] = "Revised_S1"
     frame["replication"] = 1
-    frame = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)
 
-    with pytest.raises(SchemaError, match="重复"):
+    with pytest.raises(SchemaError, match="缺少"):
         check_schema(frame)
 
 

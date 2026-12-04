@@ -2,7 +2,9 @@
 
 组件内部不抽样：交易、LP 添加、LP 移除与市场时钟都从 ``SeedInputs``
 读取预生成事件，只用 ``hold(till=..., priority=...)`` 推进时间。同一时刻
-固定顺序为市场（0）> LP（1）> 普通交易（2），处理时长为 0，无等待队列。
+固定顺序为市场 > LP > 普通交易；同优先级内再按 ``calendar.events`` 的
+全局行序处理（salabim 的 priority 是浮点数，用 ``BASE + index * 1e-6``
+编码行序）。处理时长为 0，无等待队列。
 
 ``MarketTicker`` 每小时更新外部价后，若方案开启套利且利润严格大于固定
 成本，执行至多一笔套利，再记录快照；t=0 只记录初始快照。
@@ -23,6 +25,13 @@ from .parameters import DEFAULT_PARAMETERS, Scenario, SimulationParameters
 MARKET_PRIORITY = 0
 LP_PRIORITY = 1
 TRADE_PRIORITY = 2
+#: 同一时刻按 `calendar.events` 全局索引编码行序；远小于 1，跨类别顺序不变。
+PRIORITY_ROW_STEP = 1e-6
+
+
+def _row_priority(base: int, index: int) -> float:
+    """把全局日历行索引编码进 salabim 的浮点 priority。"""
+    return base + index * PRIORITY_ROW_STEP
 
 
 class OrderOutcome(StrEnum):
@@ -131,12 +140,17 @@ class TradeArrivals(sim.Component):
         self.calendar = calendar
         self.state = state
         self.events = tuple(
-            event for event in calendar.events if event.kind is EventKind.TRADE
+            (index, event)
+            for index, event in enumerate(calendar.events)
+            if event.kind is EventKind.TRADE
         )
 
     def process(self) -> None:
-        for event in self.events:
-            self.hold(event.time - self.env.now(), priority=TRADE_PRIORITY)
+        for index, event in self.events:
+            self.hold(
+                event.time - self.env.now(),
+                priority=_row_priority(TRADE_PRIORITY, index),
+            )
             trade_class = event.mix_class if self.state.scenario.mix_level else event.trade_class
             amount_a = (
                 event.mix_amount_a if self.state.scenario.mix_level else event.amount_a
@@ -158,11 +172,18 @@ class LpAddArrivals(sim.Component):
     def setup(self, calendar: SeedInputs, state: _SimulationState) -> None:
         self.calendar = calendar
         self.state = state
-        self.events = tuple(event for event in calendar.events if event.kind is EventKind.ADD)
+        self.events = tuple(
+            (index, event)
+            for index, event in enumerate(calendar.events)
+            if event.kind is EventKind.ADD
+        )
 
     def process(self) -> None:
-        for event in self.events:
-            self.hold(event.time - self.env.now(), priority=LP_PRIORITY)
+        for index, event in self.events:
+            self.hold(
+                event.time - self.env.now(),
+                priority=_row_priority(LP_PRIORITY, index),
+            )
             execute_lp_add(
                 self.state.pool,
                 self.state.recorder,
@@ -178,12 +199,17 @@ class LpRemoveArrivals(sim.Component):
         self.calendar = calendar
         self.state = state
         self.events = tuple(
-            event for event in calendar.events if event.kind is EventKind.REMOVE
+            (index, event)
+            for index, event in enumerate(calendar.events)
+            if event.kind is EventKind.REMOVE
         )
 
     def process(self) -> None:
-        for event in self.events:
-            self.hold(event.time - self.env.now(), priority=LP_PRIORITY)
+        for index, event in self.events:
+            self.hold(
+                event.time - self.env.now(),
+                priority=_row_priority(LP_PRIORITY, index),
+            )
             execute_lp_remove(
                 self.state.pool,
                 self.state.recorder,
@@ -204,12 +230,23 @@ class MarketTicker(sim.Component):
             raise ValueError(
                 f"价格路径长度 {len(self.prices)} 不足以覆盖 {state.params.duration_hours} 小时"
             )
+        # 正式日历每小时都有一个市场事件；合成日历可省略市场事件，此时
+        # 退回固定优先级（无同刻市场行序需要区分）。
+        self.market_indices = tuple(
+            index
+            for index, event in enumerate(calendar.events)
+            if event.kind is EventKind.MARKET
+        )
 
     def process(self) -> None:
         state = self.state
         state.recorder.record_snapshot(0.0, state.pool, state.external_price, state.params)
         for hour in range(1, state.params.duration_hours + 1):
-            self.hold(1.0, priority=MARKET_PRIORITY)
+            index = self.market_indices[hour] if hour < len(self.market_indices) else 0
+            self.hold(
+                1.0,
+                priority=_row_priority(MARKET_PRIORITY, index),
+            )
             new_price = self.prices[hour]
             # 先按变动前的储备记录价格重估，再更新外部价。
             state.recorder.record_price_move(state.pool.reserve_a, state.external_price, new_price)

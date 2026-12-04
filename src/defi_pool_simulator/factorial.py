@@ -4,7 +4,7 @@
 
 - 8 个正式方案的单元格均值与 95% t 区间；
 - 三个主效应、三个二阶交互、三阶交互的配对区间与标准化效应量；
-- 以每次日历运行为观测的平衡固定效应 ANOVA 表（残差 df = 232）；
+- 以每次日历运行为观测的平衡固定效应 ANOVA 表（残差 df 由 8×(n−1) 决定）；
 - Python 独立日历与 Simio 独立日历的非配对 Welch 等价复核；
 - 关闭套利对照效应与 Python/Simio 跨实现效应等价。
 
@@ -31,28 +31,59 @@ from .contract import (
     EXPECTED_METRIC_COLUMNS,
     ManifestError,
     SchemaError,
-    StaleManifestError,
-    sha256_file,
 )
-from .parameters import FORMAL_SCENARIOS
-from .validation import NON_INVARIANT_METRICS, bh_fdr, delta_for
+from .parameters import (
+    FORMAL_SCENARIOS,
+    CalendarSet,
+    Scenario,
+    seeds_for,
+)
+from .validation import (
+    NON_INVARIANT_METRICS,
+    AlignmentError,
+    bh_fdr,
+    delta_for,
+    metric_unit,
+    validate_seed_pairs,
+)
 
 ALPHA = 0.05
 FORMAL_SCENARIO_NAMES: tuple[str, ...] = tuple(
     scenario.name for scenario in FORMAL_SCENARIOS
 )
 
-#: 2×2×2 效应编码：A=费率、B=波动、C=大单（spec §8.6）。
-EFFECT_SIGNS: dict[str, tuple[int, int, int]] = {
-    "S1": (-1, -1, -1),
-    "S2": (-1, -1, 1),
-    "S3": (-1, 1, -1),
-    "S4": (-1, 1, 1),
-    "S5": (1, -1, -1),
-    "S6": (1, -1, 1),
-    "S7": (1, 1, -1),
-    "S8": (1, 1, 1),
-}
+def _two_level_sign(value: float, levels: tuple[float, ...], *, label: str) -> int:
+    """把因子的两个水平编码为 −1 / +1；水平数不是 2 时直接失败。"""
+    if len(levels) != 2:
+        raise ValueError(f"正式网格的{label}必须有且仅有两个水平，实际为 {levels}")
+    low, high = levels
+    if value == low:
+        return -1
+    if value == high:
+        return 1
+    raise ValueError(f"{label}取值 {value!r} 不在水平 {levels} 内")
+
+
+def _derive_effect_signs(scenarios: Sequence[Scenario]) -> dict[str, tuple[int, int, int]]:
+    """从方案表推导 2×2×2 效应编码（A=费率、B=波动、C=大单，spec §8.6）。"""
+    fees = tuple(sorted({scenario.fee for scenario in scenarios}))
+    sigmas = tuple(sorted({scenario.sigma for scenario in scenarios}))
+    mixes = tuple(sorted({float(scenario.mix_level) for scenario in scenarios}))
+    signs = {
+        scenario.name: (
+            _two_level_sign(scenario.fee, fees, label="费率"),
+            _two_level_sign(scenario.sigma, sigmas, label="波动率"),
+            _two_level_sign(float(scenario.mix_level), mixes, label="大单占比"),
+        )
+        for scenario in scenarios
+    }
+    if len(signs) != 8 or len(set(signs.values())) != 8:
+        raise ValueError("正式方案必须构成完整的 2×2×2 网格")
+    return signs
+
+
+#: 2×2×2 效应编码：A=费率、B=波动、C=大单（spec §8.6），由参数方案表推导。
+EFFECT_SIGNS: dict[str, tuple[int, int, int]] = _derive_effect_signs(FORMAL_SCENARIOS)
 
 #: 正式对比效应（不含 grand mean）。
 FACTOR_EFFECTS: tuple[str, ...] = (
@@ -87,103 +118,9 @@ ARB_METRICS: tuple[str, ...] = (
 DEFAULT_METRICS: tuple[str, ...] = NON_INVARIANT_METRICS
 
 DEFAULT_OUTPUT_DIR = Path("simio/results/revised/analysis")
-
-_UNIT_SETS: dict[str, frozenset[str]] = {
-    "枚 A": frozenset(
-        {
-            "VolumeA",
-            "LPShortfall",
-            "ReserveA",
-            "OrderDemandA",
-            "OrderDemandAtoB",
-            "SwapNetA",
-            "FeeTokenA",
-            "LpInA",
-            "LpOutA",
-            "ReserveErrorA",
-        }
-    ),
-    "枚 B": frozenset(
-        {
-            "FeeB",
-            "ReserveB",
-            "LossB",
-            "LPNetIncomeB",
-            "PoolValueB",
-            "SwapNetB",
-            "FeeTokenB",
-            "LpInB",
-            "LpOutB",
-            "LpInValueB",
-            "LpOutValueB",
-            "PriceRevaluationB",
-            "SwapNonFeeValueB",
-            "ArbNetProfitB",
-            "ArbFeeMarketB",
-            "CustomerFeeMarketB",
-            "MarketFeeB",
-            "HoldInitialB",
-            "IdealPoolB",
-            "PassivePnlB",
-            "PassiveShareB",
-            "PassiveHoldB",
-            "PassiveHoldShortfallB",
-            "ReserveErrorB",
-            "AccountingErrorB",
-        }
-    ),
-    "比例": frozenset(
-        {
-            "SmallAvgSlip",
-            "MediumAvgSlip",
-            "LargeAvgSlip",
-            "TheoryIL",
-            "ExternalPrice",
-            "PoolPrice",
-        }
-    ),
-    "百分点": frozenset({"PassiveVsHoldPct", "RejectPct"}),
-    "计数": frozenset(
-        {
-            "Arrivals",
-            "Success",
-            "SlipReject",
-            "StockReject",
-            "LPAdds",
-            "LPRemoves",
-            "LPSkipped",
-            "Shares",
-            "SmallCount",
-            "SmallFailures",
-            "MediumCount",
-            "MediumFailures",
-            "LargeCount",
-            "LargeFailures",
-            "RecordedEvents",
-            "Snapshots",
-            "CompletedEvents",
-            "FilledPath",
-            "ReserveFailurePath",
-            "SlippageFailurePath",
-            "QueueMean",
-            "AtoBOrders",
-            "ArbTrades",
-            "ArbGapNarrowed",
-        }
-    ),
-}
-
-_METRIC_UNIT: dict[str, str] = {
-    metric: unit for unit, metrics in _UNIT_SETS.items() for metric in metrics
-}
-
-
-def metric_unit(metric: str) -> str:
-    """返回指标单位：枚 A / 枚 B / 比例 / 百分点 / 计数。"""
-    try:
-        return _METRIC_UNIT[metric]
-    except KeyError as error:
-        raise ValueError(f"未知指标 {metric!r}，无法确定单位") from error
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_COMMON_CALENDAR_DIR = _REPO_ROOT / "simio" / "run_pack" / "common"
+DEFAULT_INDEPENDENT_CALENDAR_DIR = _REPO_ROOT / "simio" / "run_pack" / "independent"
 
 
 def _selected_metrics(metrics: Iterable[str] | None) -> tuple[str, ...]:
@@ -217,11 +154,6 @@ def _formal_frame(frame: pd.DataFrame, *, require_all: bool = True) -> pd.DataFr
     if formal.empty:
         raise ValueError("输入不包含任何正式方案 S1–S8")
 
-    duplicates = formal.duplicated(subset=["scenario", "seed"], keep=False)
-    if bool(duplicates.any()):
-        sample = formal.loc[duplicates, ["scenario", "seed"]].head(5).to_dict("records")
-        raise ValueError(f"正式方案存在重复配对键 (scenario, seed): {sample}")
-
     present = set(formal["scenario"])
     if require_all:
         missing = [name for name in FORMAL_SCENARIO_NAMES if name not in present]
@@ -232,18 +164,17 @@ def _formal_frame(frame: pd.DataFrame, *, require_all: bool = True) -> pd.DataFr
                 f"缺失 {missing or '无'}，多余 {extra or '无'}"
             )
 
-    counts = formal.groupby("scenario", sort=False).size()
-    if require_all and counts.nunique() != 1:
-        raise ValueError(f"8 个正式方案的日历数不一致: {counts.to_dict()}")
-
-    seed_sets = {
-        scenario: set(group["seed"].tolist())
-        for scenario, group in formal.groupby("scenario", sort=False)
-    }
-    reference = next(iter(seed_sets.values()))
-    for scenario, seeds in seed_sets.items():
-        if seeds != reference:
-            raise ValueError(f"方案 {scenario} 与其他方案的日历标签不一致")
+    scenarios_to_check = (
+        list(FORMAL_SCENARIO_NAMES)
+        if require_all
+        else list(formal["scenario"].drop_duplicates())
+    )
+    validate_seed_pairs(
+        formal,
+        label="正式方案",
+        scenarios=scenarios_to_check,
+        require_same_seeds=True,
+    )
 
     return formal
 
@@ -694,8 +625,18 @@ def arb_control_effects(df: pd.DataFrame) -> pd.DataFrame:
         )
         if merged.empty:
             raise ValueError(f"{treatment} 与 {control} 没有同日历配对")
-        treated_seeds = set(treated["seed"])
-        control_seeds = set(controlled["seed"])
+        treated_seeds = validate_seed_pairs(
+            treated,
+            label=treatment,
+            scenarios=[treatment],
+            require_same_seeds=False,
+        )[treatment]
+        control_seeds = validate_seed_pairs(
+            controlled,
+            label=control,
+            scenarios=[control],
+            require_same_seeds=False,
+        )[control]
         if treated_seeds != control_seeds:
             missing = sorted(control_seeds - treated_seeds)
             extra = sorted(treated_seeds - control_seeds)
@@ -866,36 +807,107 @@ class AnalysisResult:
     output_dir: Path
 
 
-def _load_evidence(
-    path: str | Path, *, calendar_mode: str | None = None
+def _load_simio_evidence(
+    path: str | Path,
+    *,
+    calendar_mode: str,
+    calendar_dir: str | Path | None = None,
 ) -> pd.DataFrame:
-    """读取结果宽表并做 schema 校验；同目录有 manifest 时校验摘要与行数。"""
+    """读取 Simio 证据：manifest 必须存在，且模型/日历/结果哈希都必须匹配。"""
     csv_path = Path(path)
     if not csv_path.is_file():
-        raise FileNotFoundError(f"结果 CSV 不存在: {csv_path}")
-    frame = contract.load_results(csv_path)
-
+        raise FileNotFoundError(f"Simio 结果 CSV 不存在: {csv_path}")
     manifest_path = csv_path.parent / "manifest.json"
-    if manifest_path.is_file():
-        manifest = contract.load_manifest(manifest_path)
-        if manifest.spec_version != contract.SPEC_VERSION:
-            raise StaleManifestError(
-                f"manifest 规范版本 {manifest.spec_version!r} 与当前 "
-                f"{contract.SPEC_VERSION!r} 不一致"
+    if not manifest_path.is_file():
+        raise ManifestError(f"Simio 证据缺少 manifest.json: {manifest_path}")
+    manifest = contract.load_manifest(manifest_path)
+    if manifest.calendar_mode != calendar_mode:
+        raise ManifestError(
+            f"manifest calendar_mode={manifest.calendar_mode!r}，期望 {calendar_mode!r}"
+        )
+    directory = (
+        Path(calendar_dir)
+        if calendar_dir is not None
+        else (
+            DEFAULT_COMMON_CALENDAR_DIR
+            if calendar_mode == "common"
+            else DEFAULT_INDEPENDENT_CALENDAR_DIR
+        )
+    )
+    contract.validate_manifest(manifest, csv_path, calendar_dir=directory)
+    return contract.load_results(csv_path, manifest)
+
+
+def _load_python_evidence(
+    path: str | Path, *, calendar_mode: str
+) -> pd.DataFrame:
+    """读取 Python 证据；provenance 校验由 ``contract.load_python_results`` 统一完成。"""
+    return contract.load_python_results(path, calendar_mode=calendar_mode)
+
+
+def _validate_common_evidence(
+    python_frame: pd.DataFrame, simio_frame: pd.DataFrame
+) -> None:
+    """共同日历：Python 与 Simio 的 (scenario, seed) 集合必须完全相同。"""
+    validate_seed_pairs(
+        python_frame,
+        label="Python 共同",
+        scenarios=FORMAL_SCENARIO_NAMES,
+        replications=30,
+    )
+    validate_seed_pairs(
+        simio_frame,
+        label="Simio 共同",
+        scenarios=FORMAL_SCENARIO_NAMES,
+        replications=30,
+    )
+
+    def pairs(frame: pd.DataFrame) -> set[tuple[str, int]]:
+        return set(
+            zip(
+                frame["scenario"].astype(str),
+                frame["seed"].astype(int),
+                strict=True,
             )
-        if calendar_mode is not None and manifest.calendar_mode != calendar_mode:
-            raise ManifestError(
-                f"manifest calendar_mode={manifest.calendar_mode!r}，"
-                f"期望 {calendar_mode!r}"
-            )
-        if manifest.results_rows != len(frame):
-            raise ManifestError(
-                f"结果行数与 manifest 不符: manifest={manifest.results_rows}, "
-                f"实际={len(frame)}"
-            )
-        if manifest.results_sha256 != sha256_file(csv_path):
-            raise StaleManifestError("结果 CSV 哈希与 manifest 不一致")
-    return frame
+        )
+
+    python_pairs = pairs(python_frame)
+    simio_pairs = pairs(simio_frame)
+    if python_pairs != simio_pairs:
+        missing = sorted(simio_pairs - python_pairs)[:5]
+        extra = sorted(python_pairs - simio_pairs)[:5]
+        raise AlignmentError(
+            "共同日历 (scenario, seed) 配对不一致："
+            f"Python 缺失 {missing}，Simio 缺失 {extra}"
+        )
+
+
+def _validate_independent_evidence(
+    python_frame: pd.DataFrame, simio_frame: pd.DataFrame
+) -> None:
+    """独立日历：两侧各 30 个指定 seed，且互不相交。"""
+    python_seeds = set(seeds_for(CalendarSet.PYTHON_INDEPENDENT))
+    simio_seeds = set(seeds_for(CalendarSet.SIMIO_INDEPENDENT))
+    if python_seeds & simio_seeds:
+        raise AlignmentError("Python 与 Simio 独立日历 seed 集合重叠")
+    validate_seed_pairs(
+        python_frame,
+        label="Python 独立",
+        scenarios=FORMAL_SCENARIO_NAMES,
+        replications=30,
+        expected_seeds=sorted(python_seeds),
+    )
+    validate_seed_pairs(
+        simio_frame,
+        label="Simio 独立",
+        scenarios=FORMAL_SCENARIO_NAMES,
+        replications=30,
+        expected_seeds=sorted(simio_seeds),
+    )
+    if set(python_frame["seed"].astype(int)) != python_seeds:
+        raise AlignmentError("Python 独立结果包含非 20271026–20271055 的 seed")
+    if set(simio_frame["seed"].astype(int)) != simio_seeds:
+        raise AlignmentError("Simio 独立结果包含非 20281026–20281055 的 seed")
 
 
 def _write_frame(frame: pd.DataFrame, path: Path, columns: Sequence[str] | None = None) -> None:
@@ -944,18 +956,28 @@ def analyze_all(
     independent_python_csv: str | Path | None,
     independent_simio_csv: str | Path | None,
     output_dir: str | Path = DEFAULT_OUTPUT_DIR,
+    *,
+    common_calendar_dir: str | Path | None = None,
+    independent_calendar_dir: str | Path | None = None,
 ) -> AnalysisResult:
     """读取共同/独立证据，写出全因子、ANOVA、Welch 与跨实现分析产物。
 
     主分析使用 Python 共同日历结果；Simio 共同日历结果用于跨实现效应。
+    输入证据必须带可校验的 provenance：Simio 侧要求 ``manifest.json`` 与
+    模型/日历/结果哈希；Python 侧要求 ``experiment.json`` 的版本、行数与哈希。
     独立日历 Simio 证据缺失时跳过 Welch 复核并在 ``summary.json`` 与
     ``README.md`` 中说明，不伪造任何数值。
     """
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
 
-    python_common = _load_evidence(common_python_csv, calendar_mode="common")
-    simio_common = _load_evidence(common_simio_csv, calendar_mode="common")
+    python_common = _load_python_evidence(common_python_csv, calendar_mode="common")
+    simio_common = _load_simio_evidence(
+        common_simio_csv,
+        calendar_mode="common",
+        calendar_dir=common_calendar_dir,
+    )
+    _validate_common_evidence(python_common, simio_common)
 
     cell = cell_means(python_common)
     python_effects = factorial_effects(python_common)
@@ -983,19 +1005,22 @@ def analyze_all(
     simio_independent: pd.DataFrame | None = None
     skipped_reasons: list[str] = []
     if independent_python_path is not None and independent_python_path.is_file():
-        python_independent = _load_evidence(
+        python_independent = _load_python_evidence(
             independent_python_path, calendar_mode="independent"
         )
     else:
         skipped_reasons.append("缺少 Python 独立日历结果 CSV")
     if independent_simio_path is not None and independent_simio_path.is_file():
-        simio_independent = _load_evidence(
-            independent_simio_path, calendar_mode="independent"
+        simio_independent = _load_simio_evidence(
+            independent_simio_path,
+            calendar_mode="independent",
+            calendar_dir=independent_calendar_dir,
         )
     else:
         skipped_reasons.append("缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）")
 
     if python_independent is not None and simio_independent is not None:
+        _validate_independent_evidence(python_independent, simio_independent)
         simio_common_means = simio_common.groupby("scenario")[list(DEFAULT_METRICS)].mean()
         welch = pd.concat(
             [
@@ -1265,8 +1290,9 @@ def _render_readme(
             f"- 可解释判定：equivalent {independent['verdict_counts']['equivalent']}，"
             f"inconclusive {independent['verdict_counts']['inconclusive']}，"
             f"differs {independent['verdict_counts']['differs']}。",
-            "- n=30 非配对检验对 1% δ 的功效限制；共同日历配对主门槛仍 480/480 等价，"
-            "跨实现效应 480/480 等价。",
+            "- n=30 非配对检验对 1% δ 的功效限制；共同日历配对主门槛见 "
+            f"`alignment/common/summary.json`；跨实现效应 "
+            f"{cross_summary['equivalent_count']}/{cross_summary['rows']} 等价。",
             "",
             "按指标汇总的未等价情况（passed / total）：",
             "",

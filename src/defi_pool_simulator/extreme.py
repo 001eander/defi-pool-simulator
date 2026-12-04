@@ -44,10 +44,10 @@ from .parameters import (
     SimulationParameters,
 )
 
-#: 极端值场景日历标签块的起始值；RunID 1 对应 ``EXTREME_SEED_BASE``。
-#: 这与导出脚本 ``--seed-base 20300000 --seed-from-calendar-run`` 的
-#: ``seed = seed_base + (CalendarRun - 1)`` 约定一致。
-EXTREME_SEED_BASE = 20_300_000
+#: 极端值场景日历标签块的起始值；RunID 1–16 对应 90000001–90000016。
+#: 与导出脚本 ``--seed-base 90000000 --seed-from-calendar-run`` 的
+#: ``seed = seed_base + CalendarRun`` 约定一致；Python 与 Simio 两侧 seed 相同。
+EXTREME_SEED_BASE = 90_000_000
 #: 滑点与套利利润边界使用 1e-9 的等价 epsilon（与规范一致）。
 EPSILON = 1e-9
 #: 外部价格下限（规范 X6）。
@@ -56,8 +56,8 @@ PRICE_FLOOR = 1e-9
 ARB_FIXED_COST_B = 25.0
 #: 普通订单统一 3% 滑点容忍度。
 CUSTOMER_TOLERANCE = 0.03
-#: X6 连续断言的等价下界。规范写 0.999998，但 p=1e12、初始价 2.0 时
-#: 解析值为 0.99999717，故使用可被两套实现共同满足的 0.9999。
+#: X6 连续断言的保守下界（spec §7）。解析值：p=1e12、初始价 2.0 时约
+#: 0.99999717；p=1e-9 时约 0.9999553。0.9999 可被两套实现共同满足。
 THEORY_IL_MIN = 0.9999
 
 DEFAULT_EXTREME_PACK_DIR = (
@@ -822,7 +822,7 @@ def scenario_calendar(
     params: SimulationParameters = DEFAULT_PARAMETERS,
 ) -> SeedInputs:
     """返回一个子场景的 ``SeedInputs``；标准日历场景只改 RunID 与种子标签。"""
-    seed_label = EXTREME_SEED_BASE + scenario.run_id - 1
+    seed_label = EXTREME_SEED_BASE + scenario.run_id
     if scenario.source_seed is not None:
         base = build_calendar(scenario.source_seed, CalendarSet.COMMON, params)
         tables = scenario_tables(scenario, params)
@@ -1675,7 +1675,8 @@ def _scenarios_manifest(
             "边界场景独立归档，不进入主实验均值/置信区间。",
             "seed 是日历标签，不是 Simio 随机数种子。",
             "X1 的 1e-9 与 X3 的小数订单要求 Amount 列支持实数。",
-            "X6 的 TheoryIL 下界使用 0.9999：p=1e12、初始价 2.0 时解析值为 0.99999717。",
+            "X6 的 TheoryIL 下界使用 0.9999（保守下界）：p=1e12、初始价 2.0 时"
+            "解析值约 0.99999717；p=1e-9 时约 0.9999553。",
         ],
         "scenarios": payload,
     }
@@ -1706,8 +1707,9 @@ def _readme(scenarios: Iterable[ExtremeScenario]) -> str:
 | `SHA256SUMS` | 四张表、`scenarios.json` 与 `README.md` 的哈希 |
 
 `seed` 是日历标签（calendar label），不是 Simio 随机数种子。每个子场景在
-表中占一个 `RunID`，Simio 实验场景的 `CalendarRun` 必须等于
-`scenarios.json` 中的 `calendar_run`。
+表中占一个 `RunID`；Simio 实验场景的 `CalendarRun` 必须等于
+`scenarios.json` 中的 `calendar_run`。两侧统一标定为
+`seed = 90000000 + CalendarRun`（1–16 → 90000001–90000016）。
 
 ## 在 Simio 中导入与运行
 
@@ -1750,7 +1752,7 @@ EXPERIMENTS=$(python -c "import json; print(','.join( \\
 python simio/run_pack/export_simio_results.py \\
   --experiments "$EXPERIMENTS" \\
   --mode common \\
-  --seed-from-calendar-run --seed-base 20300000 \\
+  --seed-from-calendar-run --seed-base 90000000 \\
   --calendar-dir simio/run_pack/extreme \\
   --output simio/results/revised/extreme/simio/Simio逐次运行结果.csv \\
   --manifest simio/results/revised/extreme/simio/manifest.json

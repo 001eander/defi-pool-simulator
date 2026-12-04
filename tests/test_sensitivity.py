@@ -6,12 +6,17 @@
 
 from __future__ import annotations
 
+import json
 import math
 
 import pandas as pd
 import pytest
 
-from defi_pool_simulator.contract import EXPECTED_METRIC_COLUMNS
+from defi_pool_simulator.contract import (
+    EXPECTED_METRIC_COLUMNS,
+    calendar_set_sha256,
+    sha256_file,
+)
 from defi_pool_simulator.sensitivity import (
     ARB_CONTROL_LABELS,
     CONTROL_SCENARIOS,
@@ -19,6 +24,8 @@ from defi_pool_simulator.sensitivity import (
     compute_sensitivity,
     run_sensitivity,
 )
+
+CALENDAR_TABLES = ("TradeInputs", "AddInputs", "RemoveInputs", "MarketInputs")
 
 FORMAL = FORMAL_SCENARIOS
 CONTROL = CONTROL_SCENARIOS
@@ -173,17 +180,82 @@ def test_missing_formal_scenario_is_rejected() -> None:
         compute_sensitivity({"python": frame})
 
 
+def _write_provenance(tmp_path, python_csv, simio_csv) -> tuple:
+    calendar_dir = tmp_path / "calendar"
+    calendar_dir.mkdir()
+    for name in CALENDAR_TABLES:
+        (calendar_dir / f"{name}.csv").write_text(
+            "Time,RunID,Class,Direction,Amount,Price\n0,1,0,0,0,2.0\n",
+            encoding="utf-8",
+        )
+    model_file = tmp_path / "model.spfx"
+    model_file.write_bytes(b"fixture model bytes")
+    (python_csv.parent / "experiment.json").write_text(
+        json.dumps(
+            {
+                "spec_version": "1.0.0",
+                "calendar_mode": "common",
+                "seeds": [1, 2],
+                "results_sha256": sha256_file(python_csv),
+                "rows": len(pd.read_csv(python_csv, encoding="utf-8-sig")),
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    frame = pd.read_csv(simio_csv, encoding="utf-8-sig")
+    (simio_csv.parent / "manifest.json").write_text(
+        json.dumps(
+            {
+                "spec_version": "1.0.0",
+                "model_file": str(model_file),
+                "model_sha256": sha256_file(model_file),
+                "simio_version": "21.298.57236.0",
+                "calendar_mode": "common",
+                "calendar_seed_base": 1,
+                "calendar_set_sha256": calendar_set_sha256(calendar_dir),
+                "scenario_grid": sorted(frame["scenario"].unique().tolist()),
+                "replication_counts": frame.groupby("scenario")
+                .size()
+                .astype(int)
+                .to_dict(),
+                "input_table_row_counts": {name: 1 for name in CALENDAR_TABLES},
+                "exported_at": "2026-12-04T00:00:00+00:00",
+                "operator": "pytest",
+                "seed_semantics": "seed 是日历标签（calendar label）",
+                "results_sha256": sha256_file(simio_csv),
+                "results_rows": int(len(frame)),
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    return calendar_dir
+
+
 def test_run_sensitivity_writes_both_tables(tmp_path) -> None:
     frame = _known_effect_frame()
+    # 原始结果必须满足 74 列契约，才能通过 contract 的 provenance 校验。
+    frame["input_id"] = frame.groupby("scenario").cumcount() + 1
+    frame["fee"] = 0.003
+    frame["sigma"] = 0.02
+    frame["mix_level"] = 0
+    frame["arbitrage_enabled"] = 1
+    frame = frame[
+        ["scenario", "seed", "input_id", "fee", "sigma", "mix_level",
+         "arbitrage_enabled", *EXPECTED_METRIC_COLUMNS]
+    ]
     python_csv = tmp_path / "python.csv"
     simio_csv = tmp_path / "simio.csv"
     frame.to_csv(python_csv, index=False, encoding="utf-8-sig")
     frame.to_csv(simio_csv, index=False, encoding="utf-8-sig")
+    calendar_dir = _write_provenance(tmp_path, python_csv, simio_csv)
 
     result = run_sensitivity(
         tmp_path / "sensitivity",
         python_csv=python_csv,
         simio_csv=simio_csv,
+        calendar_dir=calendar_dir,
     )
 
     sensitivity = pd.read_csv(result.sensitivity_path, encoding="utf-8-sig")

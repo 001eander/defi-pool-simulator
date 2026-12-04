@@ -115,6 +115,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Simio 独立日历逐次结果 CSV（可选；缺失则跳过 Welch）",
     )
     analyze.add_argument(
+        "--common-calendar-dir",
+        type=Path,
+        default=None,
+        help="共同日历目录（默认 simio/run_pack/common）",
+    )
+    analyze.add_argument(
+        "--independent-calendar-dir",
+        type=Path,
+        default=None,
+        help="独立日历目录（默认 simio/run_pack/independent）",
+    )
+    analyze.add_argument(
         "--output-dir",
         type=Path,
         default=Path("simio/results/revised/analysis"),
@@ -172,6 +184,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 args.independent_python,
                 args.independent_simio,
                 args.output_dir,
+                common_calendar_dir=args.common_calendar_dir,
+                independent_calendar_dir=args.independent_calendar_dir,
             )
         except (contract.ContractError, ValueError, FileNotFoundError) as error:
             print(f"分析失败：{error}", file=sys.stderr)

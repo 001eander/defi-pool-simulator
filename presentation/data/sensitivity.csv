@@ -89,9 +89,9 @@ python,large_mix,RejectPct,percentage point,30,-0.6469440414087377,-0.7651007865
 python,fee,OrderDemandA,A,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
 python,volatility,OrderDemandA,A,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
 python,large_mix,OrderDemandA,A,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
-python,fee,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
-python,volatility,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
-python,large_mix,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
+python,fee,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
+python,volatility,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
+python,large_mix,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
 python,fee,AtoBOrders,count,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
 python,volatility,AtoBOrders,count,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
 python,large_mix,AtoBOrders,count,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
@@ -170,9 +170,9 @@ python,large_mix,PassiveVsHoldPct,percentage point,30,0.09882428210320351,0.0750
 python,fee,PassivePnlB,B,30,255.75368039001938,227.8128685384201,283.69449224161866,S1->S5;S2->S6;S3->S7;S4->S8
 python,volatility,PassivePnlB,B,30,-938.807902157882,-4150.454307352493,2272.838503036729,S1->S3;S2->S4;S5->S7;S6->S8
 python,large_mix,PassivePnlB,B,30,41.835276466790795,29.583211589836182,54.08734134374541,S1->S2;S3->S4;S5->S6;S7->S8
-python,fee,ReserveErrorA,B (residual),30,-5.975986520449321e-10,-1.8369441653922258e-09,6.417468613023615e-10,S1->S5;S2->S6;S3->S7;S4->S8
-python,volatility,ReserveErrorA,B (residual),30,-3.104408582051595e-10,-1.439923978310225e-09,8.190422618999061e-10,S1->S3;S2->S4;S5->S7;S6->S8
-python,large_mix,ReserveErrorA,B (residual),30,-4.811833302179973e-10,-1.8157456175927133e-09,8.533789571567189e-10,S1->S2;S3->S4;S5->S6;S7->S8
+python,fee,ReserveErrorA,A (residual),30,-5.975986520449321e-10,-1.8369441653922258e-09,6.417468613023615e-10,S1->S5;S2->S6;S3->S7;S4->S8
+python,volatility,ReserveErrorA,A (residual),30,-3.104408582051595e-10,-1.439923978310225e-09,8.190422618999061e-10,S1->S3;S2->S4;S5->S7;S6->S8
+python,large_mix,ReserveErrorA,A (residual),30,-4.811833302179973e-10,-1.8157456175927133e-09,8.533789571567189e-10,S1->S2;S3->S4;S5->S6;S7->S8
 python,fee,ReserveErrorB,B (residual),30,2.5921811660130818e-09,-1.197293849913391e-09,6.3816561819395545e-09,S1->S5;S2->S6;S3->S7;S4->S8
 python,volatility,ReserveErrorB,B (residual),30,1.5056381622950236e-09,-1.6586213732673373e-09,4.669897697857384e-09,S1->S3;S2->S4;S5->S7;S6->S8
 python,large_mix,ReserveErrorB,B (residual),30,4.454826315244039e-09,1.0783386331540526e-09,7.831313997334025e-09,S1->S2;S3->S4;S5->S6;S7->S8
@@ -269,9 +269,9 @@ simio,large_mix,RejectPct,percentage point,30,-0.6469440414087377,-0.76510078657
 simio,fee,OrderDemandA,A,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
 simio,volatility,OrderDemandA,A,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
 simio,large_mix,OrderDemandA,A,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
-simio,fee,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
-simio,volatility,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
-simio,large_mix,OrderDemandAtoB,B,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
+simio,fee,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
+simio,volatility,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
+simio,large_mix,OrderDemandAtoB,A,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
 simio,fee,AtoBOrders,count,30,0.0,0.0,0.0,S1->S5;S2->S6;S3->S7;S4->S8
 simio,volatility,AtoBOrders,count,30,0.0,0.0,0.0,S1->S3;S2->S4;S5->S7;S6->S8
 simio,large_mix,AtoBOrders,count,30,0.0,0.0,0.0,S1->S2;S3->S4;S5->S6;S7->S8
@@ -350,9 +350,9 @@ simio,large_mix,PassiveVsHoldPct,percentage point,30,0.09882428210320109,0.07507
 simio,fee,PassivePnlB,B,30,255.75368039002308,227.81286853842153,283.69449224162463,S1->S5;S2->S6;S3->S7;S4->S8
 simio,volatility,PassivePnlB,B,30,-938.8079021578866,-4150.454307352499,2272.838503036726,S1->S3;S2->S4;S5->S7;S6->S8
 simio,large_mix,PassivePnlB,B,30,41.83527646678958,29.58321158983548,54.08734134374368,S1->S2;S3->S4;S5->S6;S7->S8
-simio,fee,ReserveErrorA,B (residual),30,-6.946114202340444e-10,-1.9558280377412653e-09,5.666051972731765e-10,S1->S5;S2->S6;S3->S7;S4->S8
-simio,volatility,ReserveErrorA,B (residual),30,-5.316299696763356e-10,-1.6950008200508304e-09,6.317408806981592e-10,S1->S3;S2->S4;S5->S7;S6->S8
-simio,large_mix,ReserveErrorA,B (residual),30,-5.704350769519806e-10,-1.957401645352008e-09,8.165314914480466e-10,S1->S2;S3->S4;S5->S6;S7->S8
+simio,fee,ReserveErrorA,A (residual),30,-6.946114202340444e-10,-1.9558280377412653e-09,5.666051972731765e-10,S1->S5;S2->S6;S3->S7;S4->S8
+simio,volatility,ReserveErrorA,A (residual),30,-5.316299696763356e-10,-1.6950008200508304e-09,6.317408806981592e-10,S1->S3;S2->S4;S5->S7;S6->S8
+simio,large_mix,ReserveErrorA,A (residual),30,-5.704350769519806e-10,-1.957401645352008e-09,8.165314914480466e-10,S1->S2;S3->S4;S5->S6;S7->S8
 simio,fee,ReserveErrorB,B (residual),30,2.8638169169425966e-09,-8.529578530933077e-10,6.580591686978501e-09,S1->S5;S2->S6;S3->S7;S4->S8
 simio,volatility,ReserveErrorB,B (residual),30,1.7384688059488933e-09,-1.3563469225203735e-09,4.8332845344181605e-09,S1->S3;S2->S4;S5->S7;S6->S8
 simio,large_mix,ReserveErrorB,B (residual),30,4.237517714500427e-09,8.807934877773742e-10,7.59424194122348e-09,S1->S2;S3->S4;S5->S6;S7->S8

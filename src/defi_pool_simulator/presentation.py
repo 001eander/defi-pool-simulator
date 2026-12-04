@@ -22,9 +22,16 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from .contract import load_python_results
+from .parameters import ALL_SCENARIOS as _ALL_SCENARIO_SPECS
+from .parameters import FORMAL_SCENARIOS as _FORMAL_SCENARIO_SPECS
+from .sensitivity import FACTOR_PAIRS as _OFAT_FACTOR_PAIRS
+from .validation import metric_unit
+
 T_CRIT_29 = 2.045229642132704
-FORMAL_SCENARIOS = [f"S{index}" for index in range(1, 9)]
-ALL_SCENARIOS = [*FORMAL_SCENARIOS, "ArbOffS1", "ArbOffS3"]
+#: 方案名来自 ``parameters`` 的唯一方案表，不在本模块硬编码 S1–S8 网格。
+FORMAL_SCENARIOS = [scenario.name for scenario in _FORMAL_SCENARIO_SPECS]
+ALL_SCENARIOS = [scenario.name for scenario in _ALL_SCENARIO_SPECS]
 
 KEY_METRICS = [
     "Arrivals",
@@ -58,20 +65,11 @@ PAIRED_METRICS = [
     "LargeAvgSlip",
 ]
 
+#: 复用灵敏度模块从方案表推导的配对；``large_mix`` 在展示层称为 ``mix``。
 FACTOR_PAIRS: dict[str, list[tuple[str, str]]] = {
-    "fee": [("S1", "S5"), ("S2", "S6"), ("S3", "S7"), ("S4", "S8")],
-    "volatility": [("S1", "S3"), ("S2", "S4"), ("S5", "S7"), ("S6", "S8")],
-    "mix": [("S1", "S2"), ("S3", "S4"), ("S5", "S6"), ("S7", "S8")],
-}
-
-METRIC_UNITS = {
-    "MarketFeeB": "枚 B",
-    "PassiveVsHoldPct": "百分点",
-    "TheoryIL": "比率",
-    "VolumeA": "枚 A",
-    "LPNetIncomeB": "枚 B",
-    "LargeCount": "计数",
-    "LargeAvgSlip": "比率",
+    "fee": list(_OFAT_FACTOR_PAIRS["fee"]),
+    "volatility": list(_OFAT_FACTOR_PAIRS["volatility"]),
+    "mix": list(_OFAT_FACTOR_PAIRS["large_mix"]),
 }
 
 FIGURE_SCRIPTS = [
@@ -126,7 +124,10 @@ def _mean(summary: pd.DataFrame, scenario: str, metric: str) -> float:
 
 
 def _unit(metric: str) -> str:
-    return METRIC_UNITS.get(metric, "数值")
+    try:
+        return metric_unit(metric)
+    except ValueError:
+        return "数值"
 
 
 def _x_id(scenario: str) -> str:
@@ -323,6 +324,7 @@ def _welch_summary(results_dir: Path) -> pd.DataFrame:
 def _prepare_data(results_dir: Path, data_dir: Path, run_pack_dir: Path | None) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     python_common = results_dir / "python" / "common"
+    # 派生表（方案汇总、快照）直接复制；原始逐次结果必须走 contract 校验 provenance。
     summary = _read_csv(python_common / "方案汇总.csv")
     _write_csv(summary, data_dir / "scenario_summary.csv")
 
@@ -353,7 +355,9 @@ def _prepare_data(results_dir: Path, data_dir: Path, run_pack_dir: Path | None) 
     shutil.copyfile(extreme / "simio" / "comparison.csv", data_dir / "extreme_comparison.csv")
     shutil.copyfile(extreme / "sensitivity" / "sensitivity.csv", data_dir / "sensitivity.csv")
 
-    raw = _read_csv(python_common / "Python逐次运行结果.csv")
+    raw = load_python_results(
+        python_common / "Python逐次运行结果.csv", calendar_mode="common"
+    )
     _write_csv(_paired_effects(raw), data_dir / "paired_effects.csv")
     _write_csv(_accounting_decomposition(summary), data_dir / "accounting_decomposition.csv")
     _write_csv(_big_order_conservation(run_pack_dir), data_dir / "big_order_conservation.csv")
@@ -389,8 +393,12 @@ def _anova_key_table(results_dir: Path) -> pd.DataFrame:
 
 
 def _closure_table(results_dir: Path) -> pd.DataFrame:
+    # 方案汇总为派生表；原始逐次结果用 contract 校验 experiment.json。
     summary = _read_csv(results_dir / "python" / "common" / "方案汇总.csv")
-    raw = _read_csv(results_dir / "python" / "common" / "Python逐次运行结果.csv")
+    raw = load_python_results(
+        results_dir / "python" / "common" / "Python逐次运行结果.csv",
+        calendar_mode="common",
+    )
     arb = _read_csv(results_dir / "analysis" / "arb_control_effects.csv")
     effects = _read_csv(results_dir / "analysis" / "factorial_effects.csv")
     conservation = _big_order_conservation(results_dir.parents[1] / "run_pack")
@@ -420,6 +428,11 @@ def _closure_table(results_dir: Path) -> pd.DataFrame:
     large_ab = f"{int(run1.loc[1, 'base_large_count'])}→{int(run1.loc[1, 'mix_large_count'])}"
     large_ba = f"{int(run1.loc[2, 'base_large_count'])}→{int(run1.loc[2, 'mix_large_count'])}"
 
+    alignment = json.loads(
+        (results_dir / "alignment" / "common" / "summary.json").read_text(
+            encoding="utf-8"
+        )
+    )
     interaction = effects.loc[
         (effects["metric"] == "PassiveVsHoldPct") & (effects["effect"] == "fee:sigma")
     ].iloc[0]
@@ -427,6 +440,9 @@ def _closure_table(results_dir: Path) -> pd.DataFrame:
     interaction_rows = interactions.loc[
         (interactions["source"].str.contains(":")) & (interactions["p"] < 0.05)
     ]
+    residual_df = int(
+        interactions.loc[interactions["source"] == "residual", "df"].iloc[0]
+    )
     paired_interaction_p = float(
         interactions.loc[
             (interactions["metric"] == "PassiveVsHoldPct")
@@ -501,7 +517,9 @@ def _closure_table(results_dir: Path) -> pd.DataFrame:
                 "key_metrics": "全因子主效应 / 交互 / ANOVA",
                 "artifacts": "图 4、5、7；表 factorial_effects.csv、anova_key.csv",
                 "actual_result": (
-                    "共同 30 日历配对 480/480 等价；ANOVA 残差 df = 232；经典 ANOVA "
+                    "共同 30 日历配对 "
+                    f"{int(alignment['equivalent_count'])}/{int(alignment['family_size'])} "
+                    f"等价；ANOVA 残差 df = {residual_df}；经典 ANOVA "
                     f"显著交互 {len(interaction_rows)} 项；同日历配对下费率×波动对 "
                     f"PassiveVsHoldPct 的交互 {float(interaction['estimate']):+.3f} pp"
                     f"（95% CI [{float(interaction['ci95_low']):+.3f}, "
@@ -812,7 +830,8 @@ def _md_cell(value: object) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def _teacher_feedback_markdown(closure: pd.DataFrame) -> str:
+def _teacher_feedback_markdown(closure: pd.DataFrame, welch: pd.DataFrame) -> str:
+    overall = welch.loc[welch["scope"] == "overall"].iloc[0]
     lines = [
         "# 教师五条反馈闭环",
         "",
@@ -836,8 +855,9 @@ def _teacher_feedback_markdown(closure: pd.DataFrame) -> str:
             "- 所有数字来自已归档的 Python 共同日历 300 次结果（8 方案 × 30 日历 = 240，"
             "加 ArbOffS1/S3 各 30 = 60）与 Simio 共同 / 独立 300 次结果，不重新抽样、不手填。",
             "- 边界场景（X1–X10）独立归档，不进入主实验均值、配对区间或置信区间。",
-            "- 独立 Welch 只作复核：82 等价 / 398 不确定 / 0 不同；n=30 非配对检验对 1% δ "
-            "的功效有限，未等价不等于实现不一致。",
+            f"- 独立 Welch 只作复核：{int(overall['equivalent'])} 等价 / "
+            f"{int(overall['inconclusive'])} 不确定 / {int(overall['differs'])} 不同；"
+            "n=30 非配对检验对 1% δ 的功效有限，未等价不等于实现不一致。",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -848,10 +868,15 @@ def _presentation_readme(
     welch: pd.DataFrame,
     alignment: dict[str, Any],
     manifest: dict[str, Any],
+    cross: pd.DataFrame,
 ) -> str:
     overall = welch.loc[welch["scope"] == "overall"].iloc[0]
     simio_version = manifest.get("simio_version", "21.298.57236.0")
     model_file = manifest.get("model_file", "simio/model/DeFiPool_Revised_20261127.spfx")
+    equivalent = int(alignment["equivalent_count"])
+    family = int(alignment["family_size"])
+    cross_equivalent = int(cross["equivalent"].sum()) if not cross.empty else 0
+    cross_total = int(len(cross))
     return f"""# Presentation 交付包（T11）
 
 > 本目录不包含 PPT / slides 源文件。它提供 slides 同学可直接使用的图、表、动画、
@@ -859,9 +884,11 @@ def _presentation_readme(
 
 ## 0. 一句话结论
 
-两套实现共享同一建模规范与共同日历：**共同日历配对主门槛 480/480 等价**；
-独立日历非配对 Welch 复核为 **82 等价 / 398 不确定 / 0 不同**，属 n=30 对 1% δ
-的功效限制，**没有系统性差异证据**；极端值 X1–X10 双实现全部通过。
+两套实现共享同一建模规范与共同日历：**共同日历配对主门槛
+{equivalent}/{family} 等价**；独立日历非配对 Welch 复核为
+**{int(overall['equivalent'])} 等价 / {int(overall['inconclusive'])} 不确定 /
+{int(overall['differs'])} 不同**，属 n=30 对 1% δ 的功效限制，
+**没有系统性差异证据**；极端值 X1–X10 双实现全部通过。
 
 ## 1. 目录
 
@@ -884,11 +911,11 @@ def _presentation_readme(
 | 4 | 外部价与池内价 | `fig02_price_paths.png` | 套利把池内价拉回外部价；高波动下价差与套利笔数都更大。 |
 | 5 | 入池 vs 持币 | `fig03_passive_vs_hold.png` | 固定 1 份份额对照：高波动方案入池明显少于持币。 |
 | 6 | 费率效应 | `fig04_fee_effect.png` | 费率 0.3%→0.5% 显著抬高手续费，但入池相对持币的改善有限。 |
-| 7 | 波动效应与交互 | `fig05_volatility_effect.png`、`fig07_interaction.png` | 波动 2%→5% 是入池表现恶化的主因；同日历配对下费率×波动交互仅约 0.055 pp，经典 ANOVA 未列为显著。 |
+| 7 | 波动效应与交互 | `fig05_volatility_effect.png`、`fig07_interaction.png` | 波动 2%→5% 是入池表现恶化的主因；同日历配对下费率×波动交互幅度很小，经典 ANOVA 未列为显著。 |
 | 8 | 大单效应与守恒 | `fig06_big_order.png` | 大单占比提高只改规模分布，每方向笔数与名义 A 总量守恒。 |
-| 9 | 全因子与 ANOVA | `tables/anova_key.csv`、`factorial_effects.csv` | 手续费、波动、大单的主效应与少数交互；残差 df=232。 |
-| 10 | LP 净收益会计 | `fig10_accounting.png` | 净收益 = 价格重估 + 成交净变动 + 留池手续费，残差 ≤ 5.3e-8 B。 |
-| 11 | 统计等价 | `fig08_equivalence.png` | 主门槛 480/480；独立 Welch 82/398/0，不能写成全部通过。 |
+| 9 | 全因子与 ANOVA | `tables/anova_key.csv`、`factorial_effects.csv` | 手续费、波动、大单的主效应与少数交互；残差自由度见 `anova_key.csv`。 |
+| 10 | LP 净收益会计 | `fig10_accounting.png` | 净收益 = 价格重估 + 成交净变动 + 留池手续费，残差远低于 1e-6 阈值。 |
+| 11 | 统计等价 | `fig08_equivalence.png` | 主门槛 {equivalent}/{family}；独立 Welch {int(overall['equivalent'])}/{int(overall['inconclusive'])}/{int(overall['differs'])}，不能写成全部通过。 |
 | 12 | 极端值与稳健性 | `fig09_extreme_matrix.png` | X1–X10 在 Python 与 Simio 两侧全部通过。 |
 | 13 | 过程演示 | `animations/pool_trajectory.gif` + Simio 录屏 | 左屏数据真值，右屏 3D 过程直观。 |
 | 14 | 结论、限制与建议 | `README.md` §4 | 波动是主风险；费率是收益杠杆；大单守恒支持方案可比。 |
@@ -903,7 +930,7 @@ def _presentation_readme(
   {int(overall['point_within_delta'])} 项，其余主要因区间过宽未判等价。
   **不要把独立 Welch 写成全部通过**；它是 n=30 非配对检验，对 1% δ 功效有限，
   只作复核，不替代主门槛。
-- **跨实现效应**：480/480 等价（`analysis/cross_implementation_effects.csv`）。
+- **跨实现效应**：{cross_equivalent}/{cross_total} 等价（`analysis/cross_implementation_effects.csv`）。
 - **边界场景**：X1–X10 独立归档，**不混入**主实验均值、配对区间或置信区间。
 - **模型版本**：Simio `{simio_version}`，模型 `{model_file}`。
 
@@ -916,15 +943,15 @@ def _presentation_readme(
 3. **fig03 入池 vs 持币**：PassiveVsHoldPct 为负表示入池期末价值低于持币；
    高波动方案（S3/S4/S7/S8）明显为负，低波动方案接近 0。
 4. **fig04 费率效应**：同日历配对差（高费率 − 低费率）；手续费显著上升，
-   PassiveVsHoldPct 改善约 0.6 pp。
-5. **fig05 波动效应**：同日历配对差（高波动 − 低波动）；PassiveVsHoldPct 约
-   −4.6 pp，TheoryIL 约 +4.85 pp。
+   PassiveVsHoldPct 有改善，具体数值以图内区间为准。
+5. **fig05 波动效应**：同日历配对差（高波动 − 低波动）；PassiveVsHoldPct
+   下降、TheoryIL 上升，具体数值以图内区间为准。
 6. **fig06 大单守恒**：每方向笔数与名义 A 总量在高清前后完全一致；变的是大单数
    与规模分布。
-7. **fig07 交互**：2×2 单元格均值；两条线近似平行。同日历配对交互项 +0.055 pp
-   （95% CI [+0.043, +0.067]），经典 ANOVA 未利用配对（p≈0.934）；幅度远小于
-   波动主效应，实用意义有限。
-8. **fig08 等价**：左边主门槛 480/480；右边独立 Welch 82/398/0，明确功效限制。
+7. **fig07 交互**：2×2 单元格均值；两条线近似平行。同日历配对交互项幅度很小，
+   经典 ANOVA 未利用配对；实用意义有限。
+8. **fig08 等价**：左边主门槛 {equivalent}/{family}；右边独立 Welch
+   {int(overall['equivalent'])}/{int(overall['inconclusive'])}/{int(overall['differs'])}，明确功效限制。
 9. **fig09 极端值矩阵**：X1–X10 × Python/Simio，单元格为通过数/检查数。
 10. **fig10 会计分解**：堆叠三项分解，黑菱形为 LPNetIncomeB；三项和与合计的
     残差远低于 1e-6 阈值。
@@ -979,8 +1006,9 @@ uv run --script presentation/scripts/plot_03_passive_vs_hold.py \\
 - **内嵌表与仓库旧 CSV 差异**：修订版模型内嵌四张输入表（约 60,506 / 2,523 /
   1,698 / 5,239 行，含历史边界日历），仓库 `simio/inputs/*.csv` 只覆盖旧 11-06
   基准子集，不能用来重放 30 个正式日历。
-- **独立 Welch 功效**：n=30 非配对、δ=1% 时区间较宽；82/398/0 的正确解读是
-  “没有证据表明存在系统性差异”，不是“已证明全部等价”。
+- **独立 Welch 功效**：n=30 非配对、δ=1% 时区间较宽；
+  {int(overall['equivalent'])}/{int(overall['inconclusive'])}/{int(overall['differs'])}
+  的正确解读是“没有证据表明存在系统性差异”，不是“已证明全部等价”。
 - **ANOVA 假设**：平衡设计固定效应模型，假设观测独立同分布；配对稳健性由同日历
   配对区间单独承担。
 - **动画代表性**：GIF 取 S3 单个代表性日历（seed 20261026），不代表 30 日历均值。
@@ -1046,9 +1074,16 @@ def build_presentation_kit(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     welch = _read_csv(data_dir / "independent_welch_summary.csv")
     alignment = json.loads((data_dir / "alignment_summary.json").read_text(encoding="utf-8"))
+    # 派生分析表：直接读取并注明来源，原始结果已由 _prepare_data 通过 contract 校验。
+    cross = _read_csv(results / "analysis" / "cross_implementation_effects.csv")
 
-    _write_text(_presentation_readme(closure, welch, alignment, manifest), output / "README.md")
-    _write_text(_teacher_feedback_markdown(closure), output / "teacher_feedback_closure.md")
+    _write_text(
+        _presentation_readme(closure, welch, alignment, manifest, cross), output / "README.md"
+    )
+    _write_text(
+        _teacher_feedback_markdown(closure, welch),
+        output / "teacher_feedback_closure.md",
+    )
 
     if not skip_animation:
         _write_trajectory_gif(results, animations_dir / "pool_trajectory.gif")

@@ -1,14 +1,39 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["matplotlib>=3.11.2"]
+# dependencies = ["matplotlib>=3.11.2", "pandas>=3.1.0"]
 # ///
-"""图 1：双实现与规范架构示意（无需结果数据）。"""
+"""图 1：双实现与规范架构示意；验收数字从 data 目录读取，缺失时用通用表述。"""
 
 from __future__ import annotations
+
+import json
+from pathlib import Path
 
 import _plot_common as pc
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+
+def _acceptance_lines(data_dir: Path) -> tuple[str, str]:
+    """从归档摘要读取验收数字；数据缺失时返回不写死数字的通用表述。"""
+    alignment_path = data_dir / "alignment_summary.json"
+    welch_path = data_dir / "independent_welch_summary.csv"
+    if alignment_path.is_file() and welch_path.is_file():
+        alignment = json.loads(alignment_path.read_text(encoding="utf-8"))
+        welch = pc.read_data(data_dir, "independent_welch_summary.csv")
+        overall = welch.loc[welch["scope"] == "overall"].iloc[0]
+        gate = (
+            "主门槛：共同日历配对 "
+            f"{int(alignment['equivalent_count'])}/{int(alignment['family_size'])} 等价"
+        )
+        review = (
+            "复核：独立 Welch "
+            f"{int(overall['equivalent'])} 等价 / "
+            f"{int(overall['inconclusive'])} 不确定 / "
+            f"{int(overall['differs'])} 不同"
+        )
+        return gate, review
+    return "主门槛：共同日历配对统计等价", "复核：独立日历非配对 Welch"
 
 
 def _box(axis, x, y, w, h, title, body, color):
@@ -68,6 +93,7 @@ def main() -> None:
     pc.setup_style()
     args = pc.parse_args("双实现与规范架构示意", "fig01_architecture.png")
 
+    gate, review = _acceptance_lines(Path(args.data_dir))
     fig, axis = plt.subplots(figsize=(11.2, 6.8))
     axis.set_xlim(0, 1)
     axis.set_ylim(0, 1)
@@ -126,9 +152,7 @@ def main() -> None:
         0.78,
         0.22,
         "统计等价验收",
-        "主门槛：共同日历配对 480 / 480 等价\n"
-        "复核：独立 Welch 82 等价 / 398 不确定 / 0 不同\n"
-        "极端值 X1–X10：Python 与 Simio 双侧通过",
+        f"{gate}\n{review}\n极端值 X1–X10：Python 与 Simio 双侧通过",
         pc.GREEN,
     )
 
@@ -151,8 +175,8 @@ def main() -> None:
     )
     pc.footer(
         fig,
-        "来源：docs/modeling-spec.md §8 / §10；共同 480/480 与独立 Welch "
-        "82/398/0 见 simio/results/revised/alignment 与 analysis。",
+        "来源：docs/modeling-spec.md §8 / §10；共同配对与独立 Welch "
+        "见 simio/results/revised/alignment 与 analysis。",
     )
     pc.save(fig, args.out)
 

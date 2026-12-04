@@ -1,10 +1,10 @@
 # 全因子、ANOVA 与独立复核分析
 
-- 生成时间：2026-12-03T23:45:47.007402+00:00
+- 生成时间：2026-12-03T23:59:12.146271+00:00
 - 主分析来源：Python 共同日历（`simio/results/revised/python/common/Python逐次运行结果.csv`）
 - 跨实现参照：Simio 共同日历（`simio/results/revised/common/Simio逐次运行结果.csv`）
 - Python 独立：`simio/results/revised/python/independent/Python逐次运行结果.csv`
-- Simio 独立：`None`
+- Simio 独立：`simio/results/revised/independent/Simio逐次运行结果.csv`
 
 ## 产出规模
 
@@ -13,7 +13,7 @@
 | `cell_means.csv` | 480 | 8 方案 × 60 指标 |
 | `factorial_effects.csv` | 480 | 7 个正式对比 + grand mean 参考行 × 指标 |
 | `anova.csv` | 480 | 60 指标 × 8 个来源 |
-| `independent_welch.csv` | 0 | 独立日历 Welch（skipped） |
+| `independent_welch.csv` | 480 | 独立日历 Welch（complete） |
 | `arb_control_effects.csv` | 10 | S1−ArbOffS1 与 S3−ArbOffS3 |
 | `cross_implementation_effects.csv` | 480 | Python vs Simio 效应差 |
 
@@ -78,7 +78,66 @@
 
 ## 独立日历 Welch 复核
 
-- 状态：跳过。原因：缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）。
+- family：480 个方案×指标
+- 等价：82 / 480
+- 等价比例：0.1708
+- BH-FDR 拒绝（q=0.05）：80
+- 点估计落在 δ 内：197 / 480；其中 115 个因 95% 区间过宽未判等价。
+
+按指标汇总的未等价情况（passed / total）：
+
+| 指标 | 等价方案数 | 说明 |
+| --- | ---: | --- |
+| `ArbFeeMarketB` | 0 / 8 | 未全部等价 |
+| `ArbGapNarrowed` | 0 / 8 | 未全部等价 |
+| `ArbNetProfitB` | 0 / 8 | 未全部等价 |
+| `ArbTrades` | 0 / 8 | 未全部等价 |
+| `Arrivals` | 0 / 8 | 未全部等价 |
+| `AtoBOrders` | 0 / 8 | 未全部等价 |
+| `CustomerFeeMarketB` | 0 / 8 | 未全部等价 |
+| `ExternalPrice` | 0 / 8 | 未全部等价 |
+| `FeeB` | 0 / 8 | 未全部等价 |
+| `FeeTokenA` | 0 / 8 | 未全部等价 |
+| `FeeTokenB` | 0 / 8 | 未全部等价 |
+| `HoldInitialB` | 0 / 8 | 未全部等价 |
+| `IdealPoolB` | 0 / 8 | 未全部等价 |
+| `LPAdds` | 0 / 8 | 未全部等价 |
+| `LPNetIncomeB` | 0 / 8 | 未全部等价 |
+| `LPRemoves` | 0 / 8 | 未全部等价 |
+| `LargeCount` | 0 / 8 | 未全部等价 |
+| `LargeFailures` | 0 / 8 | 未全部等价 |
+| `LossB` | 0 / 8 | 未全部等价 |
+| `LpInA` | 0 / 8 | 未全部等价 |
+| `LpInB` | 0 / 8 | 未全部等价 |
+| `LpInValueB` | 0 / 8 | 未全部等价 |
+| `LpOutA` | 0 / 8 | 未全部等价 |
+| `LpOutB` | 0 / 8 | 未全部等价 |
+| `LpOutValueB` | 0 / 8 | 未全部等价 |
+| `MarketFeeB` | 0 / 8 | 未全部等价 |
+| `MediumCount` | 0 / 8 | 未全部等价 |
+| `OrderDemandA` | 0 / 8 | 未全部等价 |
+| `OrderDemandAtoB` | 0 / 8 | 未全部等价 |
+| `PassiveHoldB` | 0 / 8 | 未全部等价 |
+| `PassiveHoldShortfallB` | 0 / 8 | 未全部等价 |
+| `PassivePnlB` | 0 / 8 | 未全部等价 |
+| `PassiveShareB` | 0 / 8 | 未全部等价 |
+| `PassiveVsHoldPct` | 0 / 8 | 未全部等价 |
+| `PoolPrice` | 0 / 8 | 未全部等价 |
+| `PoolValueB` | 0 / 8 | 未全部等价 |
+| `PriceRevaluationB` | 0 / 8 | 未全部等价 |
+| `RejectPct` | 0 / 8 | 未全部等价 |
+| `ReserveA` | 0 / 8 | 未全部等价 |
+| `ReserveB` | 0 / 8 | 未全部等价 |
+| `Shares` | 0 / 8 | 未全部等价 |
+| `SlipReject` | 0 / 8 | 未全部等价 |
+| `SmallCount` | 0 / 8 | 未全部等价 |
+| `Success` | 0 / 8 | 未全部等价 |
+| `SwapNetA` | 0 / 8 | 未全部等价 |
+| `SwapNetB` | 0 / 8 | 未全部等价 |
+| `SwapNonFeeValueB` | 0 / 8 | 未全部等价 |
+| `TheoryIL` | 0 / 8 | 未全部等价 |
+| `VolumeA` | 0 / 8 | 未全部等价 |
+| `LargeAvgSlip` | 2 / 8 | 未全部等价 |
 
 ## 跨实现效应等价
 
@@ -105,5 +164,5 @@
 
 - ANOVA 为平衡设计固定效应模型，假设观测独立同分布；配对稳健性由配对区间单独承担。
 - 跨实现效应在内存中有逐日历对比时用同日历配对区间；只有汇总表时退化为 Welch 合成标准误。
-- 独立 Welch 的 δ 以 Simio 独立日历均值为参考均值；独立复核不替代共同日历配对主门槛。
-- 独立 Welch 未运行：缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）。
+- 独立 Welch 的 δ 参考均值取 Simio 共同日历均值（§8.3）；独立复核不替代共同日历配对主门槛。
+- 独立 Welch 是异日历非配对复核：对跨日历方差大的指标（如 LPNetIncomeB、PriceRevaluationB、SwapNetB），n=30 下 1% δ 的检验功效有限；未等价不等于实现不一致，需结合共同日历配对主门槛解读。

@@ -1,12 +1,12 @@
 {
   "spec_version": "1.0.0",
-  "generated_at": "2026-12-03T23:45:47.007402+00:00",
+  "generated_at": "2026-12-03T23:59:12.146271+00:00",
   "factorial_source": "python_common",
   "inputs": {
     "common_python": "simio/results/revised/python/common/Python逐次运行结果.csv",
     "common_simio": "simio/results/revised/common/Simio逐次运行结果.csv",
     "independent_python": "simio/results/revised/python/independent/Python逐次运行结果.csv",
-    "independent_simio": null
+    "independent_simio": "simio/results/revised/independent/Simio逐次运行结果.csv"
   },
   "cell_means": {
     "rows": 480,
@@ -1016,13 +1016,79 @@
     }
   },
   "independent_welch": {
-    "status": "skipped",
-    "reason": "缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）",
-    "family_size": 0,
-    "equivalent_count": 0,
-    "equivalent_ratio": null,
+    "status": "complete",
+    "reason": "",
+    "family_size": 480,
+    "equivalent_count": 82,
+    "equivalent_ratio": 0.17083333333333334,
+    "equivalent_metrics": [
+      "AccountingErrorB",
+      "LPShortfall",
+      "LPSkipped",
+      "MediumAvgSlip",
+      "MediumFailures",
+      "ReserveErrorA",
+      "ReserveErrorB",
+      "SmallAvgSlip",
+      "SmallFailures",
+      "StockReject"
+    ],
+    "non_equivalent_metrics": [
+      "ArbFeeMarketB",
+      "ArbGapNarrowed",
+      "ArbNetProfitB",
+      "ArbTrades",
+      "Arrivals",
+      "AtoBOrders",
+      "CustomerFeeMarketB",
+      "ExternalPrice",
+      "FeeB",
+      "FeeTokenA",
+      "FeeTokenB",
+      "HoldInitialB",
+      "IdealPoolB",
+      "LPAdds",
+      "LPNetIncomeB",
+      "LPRemoves",
+      "LargeAvgSlip",
+      "LargeCount",
+      "LargeFailures",
+      "LossB",
+      "LpInA",
+      "LpInB",
+      "LpInValueB",
+      "LpOutA",
+      "LpOutB",
+      "LpOutValueB",
+      "MarketFeeB",
+      "MediumCount",
+      "OrderDemandA",
+      "OrderDemandAtoB",
+      "PassiveHoldB",
+      "PassiveHoldShortfallB",
+      "PassivePnlB",
+      "PassiveShareB",
+      "PassiveVsHoldPct",
+      "PoolPrice",
+      "PoolValueB",
+      "PriceRevaluationB",
+      "RejectPct",
+      "ReserveA",
+      "ReserveB",
+      "Shares",
+      "SlipReject",
+      "SmallCount",
+      "Success",
+      "SwapNetA",
+      "SwapNetB",
+      "SwapNonFeeValueB",
+      "TheoryIL",
+      "VolumeA"
+    ],
+    "point_within_delta_count": 197,
+    "non_equivalent_point_within_delta": 115,
     "bh_q": 0.05,
-    "bh_reject_count": 0
+    "bh_reject_count": 80
   },
   "cross_implementation": {
     "rows": 480,
@@ -1039,7 +1105,7 @@
   "limitations": [
     "ANOVA 为平衡设计固定效应模型，假设观测独立同分布；配对稳健性由配对区间单独承担。",
     "跨实现效应在内存中有逐日历对比时用同日历配对区间；只有汇总表时退化为 Welch 合成标准误。",
-    "独立 Welch 的 δ 以 Simio 独立日历均值为参考均值；独立复核不替代共同日历配对主门槛。",
-    "独立 Welch 未运行：缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）。"
+    "独立 Welch 的 δ 参考均值取 Simio 共同日历均值（§8.3）；独立复核不替代共同日历配对主门槛。",
+    "独立 Welch 是异日历非配对复核：对跨日历方差大的指标（如 LPNetIncomeB、PriceRevaluationB、SwapNetB），n=30 下 1% δ 的检验功效有限；未等价不等于实现不一致，需结合共同日历配对主门槛解读。"
   ]
 }

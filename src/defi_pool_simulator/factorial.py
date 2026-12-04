@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -535,14 +535,13 @@ def anova_table(df: pd.DataFrame, metric: str) -> pd.DataFrame:
 
 def _tost_welch(
     mean_diff: float, se: float, degrees: float, delta: float
-) -> tuple[float, bool]:
+) -> float:
+    """返回 Welch TOST 的双单侧 p 值；等价判定另行使用 95% CI。"""
     if se <= 0.0:
-        inside = abs(mean_diff) < delta
-        return (0.0 if inside else 1.0, inside)
+        return 0.0 if abs(mean_diff) < delta else 1.0
     p_low = float(stats.t.sf((mean_diff + delta) / se, degrees))
     p_high = float(stats.t.cdf((mean_diff - delta) / se, degrees))
-    tost_p = max(p_low, p_high)
-    return tost_p, bool(tost_p <= ALPHA)
+    return max(p_low, p_high)
 
 
 _WELCH_COLUMNS: tuple[str, ...] = (
@@ -568,11 +567,15 @@ _WELCH_COLUMNS: tuple[str, ...] = (
 
 
 def welch_unpaired(
-    python_ind_df: pd.DataFrame, simio_ind_df: pd.DataFrame, metric: str
+    python_ind_df: pd.DataFrame,
+    simio_ind_df: pd.DataFrame,
+    metric: str,
+    reference_means: Mapping[str, float] | None = None,
 ) -> pd.DataFrame:
     """按 spec §8.2 对正式方案做 Python vs Simio 的非配对 Welch 复核。
 
-    返回每个方案一行；δ 以 Simio 独立日历均值为参考均值（§8.3）。
+    返回每个方案一行。δ 的参考均值按 §8.3 优先取调用方给出的 Simio
+    共同日历均值；未提供时退化为 Simio 独立日历均值。
     """
     validator = _selected_metrics([metric])
     assert validator == (metric,)
@@ -619,8 +622,21 @@ def welch_unpaired(
         else:
             degrees = float(n_python + n_simio - 2)
         t_critical = float(stats.t.ppf(1.0 - ALPHA / 2.0, degrees))
-        delta = delta_for(metric, simio_mean)
-        tost_p, equivalent = _tost_welch(mean_diff, se, degrees, delta)
+        reference_mean = (
+            float(reference_means[scenario])
+            if reference_means is not None and scenario in reference_means
+            else simio_mean
+        )
+        delta = delta_for(metric, reference_mean)
+        tost_p = _tost_welch(mean_diff, se, degrees, delta)
+        ci95_low = mean_diff - t_critical * se
+        ci95_high = mean_diff + t_critical * se
+        if se <= 0.0:
+            equivalent = abs(mean_diff) < delta
+        else:
+            equivalent = bool(
+                ci95_low >= -delta and ci95_high <= delta and tost_p <= ALPHA
+            )
         rows.append(
             {
                 "scenario": scenario,
@@ -634,8 +650,8 @@ def welch_unpaired(
                 "se": se,
                 "df": degrees,
                 "t_critical": t_critical,
-                "ci95_low": mean_diff - t_critical * se,
-                "ci95_high": mean_diff + t_critical * se,
+                "ci95_low": ci95_low,
+                "ci95_high": ci95_high,
                 "delta": delta,
                 "tost_p": tost_p,
                 "equivalent": equivalent,
@@ -970,9 +986,18 @@ def analyze_all(
         skipped_reasons.append("缺少 Simio 独立日历结果 CSV（T7 证据尚未归档）")
 
     if python_independent is not None and simio_independent is not None:
+        simio_common_means = simio_common.groupby("scenario")[list(DEFAULT_METRICS)].mean()
         welch = pd.concat(
             [
-                welch_unpaired(python_independent, simio_independent, metric)
+                welch_unpaired(
+                    python_independent,
+                    simio_independent,
+                    metric,
+                    reference_means={
+                        str(scenario): float(value)
+                        for scenario, value in simio_common_means[metric].items()
+                    },
+                )
                 for metric in DEFAULT_METRICS
             ],
             ignore_index=True,
@@ -1011,6 +1036,32 @@ def analyze_all(
         welch_equivalent / len(welch) if not welch.empty else None
     )
     cross_ratio = cross_equivalent / len(cross) if not cross.empty else None
+    if not welch.empty:
+        point_within_delta = int(
+            (welch["mean_diff"].abs() <= welch["delta"]).sum()
+        )
+        non_equivalent_point_within_delta = int(
+            (
+                (~welch["equivalent"].astype(bool))
+                & (welch["mean_diff"].abs() <= welch["delta"])
+            ).sum()
+        )
+        metric_stats = welch.groupby("metric")["equivalent"].agg(["sum", "count"])
+        welch_equivalent_metrics = sorted(
+            str(metric)
+            for metric, row in metric_stats.iterrows()
+            if int(row["sum"]) == int(row["count"])
+        )
+        welch_non_equivalent_metrics = sorted(
+            str(metric)
+            for metric, row in metric_stats.iterrows()
+            if int(row["sum"]) != int(row["count"])
+        )
+    else:
+        welch_equivalent_metrics = []
+        welch_non_equivalent_metrics = []
+        point_within_delta = 0
+        non_equivalent_point_within_delta = 0
 
     summary: dict[str, object] = {
         "spec_version": contract.SPEC_VERSION,
@@ -1056,6 +1107,10 @@ def analyze_all(
             "family_size": len(welch),
             "equivalent_count": welch_equivalent,
             "equivalent_ratio": welch_ratio,
+            "equivalent_metrics": welch_equivalent_metrics,
+            "non_equivalent_metrics": welch_non_equivalent_metrics,
+            "point_within_delta_count": point_within_delta,
+            "non_equivalent_point_within_delta": non_equivalent_point_within_delta,
             "bh_q": 0.05,
             "bh_reject_count": int(welch["bh_reject"].sum()) if not welch.empty else 0,
         },
@@ -1071,7 +1126,8 @@ def analyze_all(
         "limitations": [
             "ANOVA 为平衡设计固定效应模型，假设观测独立同分布；配对稳健性由配对区间单独承担。",
             "跨实现效应在内存中有逐日历对比时用同日历配对区间；只有汇总表时退化为 Welch 合成标准误。",
-            "独立 Welch 的 δ 以 Simio 独立日历均值为参考均值；独立复核不替代共同日历配对主门槛。",
+            "独立 Welch 的 δ 参考均值取 Simio 共同日历均值（§8.3）；独立复核不替代共同日历配对主门槛。",
+            "独立 Welch 是异日历非配对复核：对跨日历方差大的指标（如 LPNetIncomeB、PriceRevaluationB、SwapNetB），n=30 下 1% δ 的检验功效有限；未等价不等于实现不一致，需结合共同日历配对主门槛解读。",
             *(
                 [f"独立 Welch 未运行：{welch_reason}。"]
                 if welch_status == "skipped"
@@ -1187,7 +1243,23 @@ def _render_readme(
             f"- 等价：{independent['equivalent_count']} / {independent['family_size']}",
             f"- 等价比例：{independent['equivalent_ratio']:.4f}",
             f"- BH-FDR 拒绝（q=0.05）：{independent['bh_reject_count']}",
+            f"- 点估计落在 δ 内：{independent['point_within_delta_count']} / "
+            f"{independent['family_size']}；其中 "
+            f"{independent['non_equivalent_point_within_delta']} 个因 95% 区间过宽未判等价。",
+            "",
+            "按指标汇总的未等价情况（passed / total）：",
+            "",
+            "| 指标 | 等价方案数 | 说明 |",
+            "| --- | ---: | --- |",
         ]
+        metric_stats = welch.groupby("metric")["equivalent"].agg(["sum", "count"])
+        failed = metric_stats[metric_stats["sum"] < metric_stats["count"]].sort_values(
+            ["sum", "count"], ascending=[True, False]
+        )
+        for metric, row in failed.iterrows():
+            lines.append(
+                f"| `{metric}` | {int(row['sum'])} / {int(row['count'])} | 未全部等价 |"
+            )
     else:
         lines.append(f"- 状态：跳过。原因：{independent['reason']}。")
 

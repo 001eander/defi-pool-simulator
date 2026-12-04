@@ -336,6 +336,17 @@ def test_welch_unpaired_known_means_and_interval() -> None:
     assert row.delta == pytest.approx(0.01 * abs(s.mean()))
 
 
+def test_welch_unpaired_accepts_common_calendar_reference_mean() -> None:
+    python, simio = _independent_frames(python_shift=-10.0, noise=2.0)
+
+    result = welch_unpaired(
+        python, simio, "VolumeA", reference_means={"S1": 2_000.0}
+    )
+    row = result.iloc[0]
+
+    assert row.delta == pytest.approx(20.0)
+
+
 def test_welch_unpaired_equivalence_decision() -> None:
     python, simio = _independent_frames(python_shift=-10.0, noise=2.0)
     outside = welch_unpaired(python, simio, "VolumeA").iloc[0]
@@ -499,9 +510,11 @@ def _write_common_fixture(directory: Path, source: str) -> Path:
 
 
 def _write_independent_fixture(directory: Path, source: str, shift: float) -> Path:
-    def values(_scenario: str, seed: int) -> dict[str, float]:
-        t = float(seed - 20261026)
-        return {"VolumeA": 1_000.0 + shift + t}
+    cells = _cell_values()
+
+    def values(scenario: str, _seed: int) -> dict[str, float]:
+        base = cells.get(scenario, 0.0)
+        return {"VolumeA": base + shift}
 
     frame = _frame((*SIGNS, "ArbOffS1", "ArbOffS3"), n=30, value_fn=values)
     return _write_csv(directory / f"{source}.csv", frame)
@@ -513,7 +526,7 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
     simio_common = _write_common_fixture(common_dir, "simio")
     independent_dir = tmp_path / "independent"
     python_independent = _write_independent_fixture(independent_dir, "python", 0.0)
-    simio_independent = _write_independent_fixture(independent_dir, "simio", 0.5)
+    simio_independent = _write_independent_fixture(independent_dir, "simio", 0.01)
     output_dir = tmp_path / "analysis"
 
     result = analyze_all(
@@ -551,6 +564,9 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
     assert summary["anova"]["metrics"] == 60
     assert summary["independent_welch"]["status"] == "complete"
     assert summary["independent_welch"]["equivalent_count"] == 480
+    assert summary["independent_welch"]["equivalent_ratio"] == pytest.approx(1.0)
+    assert len(summary["independent_welch"]["equivalent_metrics"]) == 60
+    assert summary["independent_welch"]["non_equivalent_metrics"] == []
     assert summary["cross_implementation"]["rows"] == 480
     assert summary["factorial_source"] == "python_common"
 
@@ -719,6 +735,12 @@ def test_real_evidence_factorial_analysis(tmp_path: Path) -> None:
         assert summary["independent_welch"]["status"] == "complete"
         assert len(result.independent_welch) == 8 * 60
         assert summary["independent_welch"]["equivalent_ratio"] is not None
+        assert summary["independent_welch"]["equivalent_count"] == int(
+            result.independent_welch["equivalent"].sum()
+        )
+        assert isinstance(
+            summary["independent_welch"]["non_equivalent_metrics"], list
+        )
     else:
         assert summary["independent_welch"]["status"] == "skipped"
         assert len(result.independent_welch) == 0

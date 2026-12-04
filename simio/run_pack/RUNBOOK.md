@@ -11,6 +11,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 共同 | `common/` | 20261026–20261055 | 1–10、12–31 | TradeInputs 60,503, AddInputs 2,522, RemoveInputs 1,696, MarketInputs 5,070 | `5b9dcdc4d2ce53b2983cec9a28a45878fd79cb89e7d801eef56f920f756b39c6` |
 | 独立 | `independent/` | 20281026–20281055 | 1–30 | TradeInputs 60,169, AddInputs 2,565, RemoveInputs 1,656, MarketInputs 5,070 | `4654ca76bd85ad386ba5b5f6bb2454c999f0c56b0d8e1a17221e127df9d46c80` |
+| 极端 | `extreme/` | 90000001–90000016（标签） | 1–16 | TradeInputs 12,600, AddInputs 516, RemoveInputs 381, MarketInputs 2,704 | `21a00dff8ffeeb23eb07289011f00f806a4c8741e53cb52337669555b43eb7c3` |
 
 `seed` 是日历标签（calendar label），不是 Simio 随机数种子。共同集由 Python 与
 Simio 读取同一批 CSV；独立集只用于非配对 Welch 复核，不能与共同集混用。
@@ -73,10 +74,41 @@ python simio/run_pack/export_simio_results.py \
   --manifest simio/results/revised/independent/manifest.json
 ```
 
-## 6. 失败停止规则
+## 6. 极端值运行与导出
+
+极端值使用独立的 `extreme/` 运行包，RunID 1–16，不得与主实验混合。
+
+1. 用 `set_table_data` 分批导入四张表（`clearExisting=true`、`startRow=0`）。
+2. 在现有 `Revised_S1` 中保留 30 个 `Seed*` 场景但设为 `Active=false`；按
+   `extreme/scenarios.json` 新增 16 个场景（`X1` … `X10S3off`），设置
+   `CalendarRun = run_id` 与六个控制值，`ReplicationsRequired=1`、`Active=true`。
+3. 运行 `Revised_S1`，确认只运行 16 个 X 场景且各完成 1 次 replication。
+4. 导出时用 `--mode extreme`、`--scenario-prefix X`、`--label-from-scenario`；
+   seed 标签为 `90000000 + CalendarRun`：
+
+```bash
+python simio/run_pack/export_simio_results.py \
+  --mode extreme \
+  --experiments Revised_S1 \
+  --scenario-prefix X \
+  --label-from-scenario \
+  --seed-base 90000000 \
+  --seed-from-calendar-run \
+  --calendar-dir simio/run_pack/extreme \
+  --output simio/results/revised/extreme/simio/Simio逐次运行结果.csv \
+  --manifest simio/results/revised/extreme/simio/manifest.json \
+  --model simio/model/DeFiPool_Revised_20261127.spfx
+```
+
+`--seed-from-calendar-run` 在 common/independent 下仍为
+`seed_base + (CalendarRun - 1)`；在 extreme 下为 `seed_base + CalendarRun`。
+边界场景独立归档，不进入主实验均值/区间。
+
+## 7. 失败停止规则
 
 - 不启动、不修改、不保存业务逻辑；只做只读导出与输入表导入。
-- `set_table_data` 失败、实验未完成、响应不可用、场景数不是 30、或导出行数不是 300：
-  **立即停止**，保留运行包与错误报告，不覆盖已有归档，不伪造任何结果。
+- `set_table_data` 失败、实验未完成、响应不可用、主实验场景数不是 30（极端值不是 16）、
+  或主实验导出行数不是 300（极端值不是 16）：**立即停止**，保留运行包与错误报告，
+  不覆盖已有归档，不伪造任何结果。
 - 重跑共同日历时若与 246 行归档的 240 个正式行不一致：停止并报告，不覆盖归档。
 - 导出后用 `contract.validate_manifest` 校验行数、唯一键、67 列顺序与三个 SHA256。

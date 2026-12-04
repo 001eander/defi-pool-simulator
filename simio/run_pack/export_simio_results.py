@@ -106,15 +106,20 @@ def resolve_seed(
     calendar_run: int,
     seed_base: int | None = None,
     seed_from_calendar_run: bool = False,
+    seed_offset: int = -1,
 ) -> int:
-    """共同日历从场景名解析 seed；独立日历按 RunID 重写 seed 标签。"""
+    """共同日历从场景名解析 seed；独立/极端日历按 RunID 重写 seed 标签。
+
+    ``seed_offset`` 默认 ``-1`` 保持独立日历的 ``base + RunID - 1`` 语义；
+    极端值场景传入 ``0``，使用 ``base + RunID``（标定 90000000 + CalendarRun）。
+    """
     if seed_from_calendar_run:
         if seed_base is None:
             raise ValueError("--seed-from-calendar-run 需要同时提供 --seed-base")
         run = int(calendar_run)
         if run < 1:
             raise ValueError(f"CalendarRun 必须从 1 开始，实际为 {calendar_run!r}")
-        return int(seed_base) + run - 1
+        return int(seed_base) + run + int(seed_offset)
     return parse_seed_from_name(scenario_name)
 
 
@@ -172,15 +177,21 @@ def build_result_row(
     calendar_run: int,
     controls: Mapping[str, Any],
     values: Mapping[str, float],
+    scenario_label_override: str | None = None,
 ) -> dict[str, Any]:
-    """拼装一行宽表；响应缺失时立即失败，绝不填零伪造。"""
+    """拼装一行宽表；响应缺失时立即失败，绝不填零伪造。
+
+    ``scenario`` 始终是 Simio 实验名（用于控制值兜底），而结果 ``scenario``
+    默认取去掉 ``Revised_`` 前缀的实验名；极端值场景传入
+    ``scenario_label_override`` 以改用场景名。
+    """
     missing = [name for name in EXPECTED_METRIC_COLUMNS if name not in values]
     if missing:
         raise ValueError(f"缺少响应: {', '.join(missing)}")
 
     fee, sigma, mix_level, arbitrage_enabled = resolve_control_columns(scenario, controls)
     row: dict[str, Any] = {
-        "scenario": scenario_label(scenario),
+        "scenario": scenario_label_override or scenario_label(scenario),
         "seed": int(seed),
         "input_id": int(calendar_run),
         "fee": fee,
@@ -444,8 +455,15 @@ def collect_experiment_rows(
     limit_scenarios: int | None = None,
     seed_base: int | None = None,
     seed_from_calendar_run: bool = False,
+    label_from_scenario: bool = False,
+    scenario_prefix: str | None = None,
+    seed_offset: int = -1,
 ) -> ExperimentExport:
-    """枚举一个实验的全部场景与 replication，读取 67 项响应。"""
+    """枚举一个实验的全部场景与 replication，读取 67 项响应。
+
+    ``scenario_prefix`` 只保留名称以该前缀开头的场景（在 ``limit_scenarios``
+    之前应用）；``label_from_scenario`` 让结果 ``scenario`` 取场景名而非实验名。
+    """
     experiment_path = f"{simio_model_path.rstrip('/')}/Experiments/{experiment_name}"
     entries = [
         entry
@@ -454,20 +472,29 @@ def collect_experiment_rows(
         )
         if _is_active(entry)
     ]
+    named_entries = [
+        (_scenario_name(entry, index), entry) for index, entry in enumerate(entries)
+    ]
+    if scenario_prefix:
+        named_entries = [
+            (name, entry) for name, entry in named_entries
+            if name.startswith(scenario_prefix)
+        ]
     if limit_scenarios is not None:
-        entries = entries[: max(0, int(limit_scenarios))]
+        named_entries = named_entries[: max(0, int(limit_scenarios))]
 
     rows: list[dict[str, Any]] = []
     replication_count = 0
-    for index, entry in enumerate(entries):
-        name = _scenario_name(entry, index)
+    for position, (name, entry) in enumerate(named_entries):
         controls = _scenario_controls(entry)
         scenario_path = _scenario_path(entry, experiment_path, name)
         calendar_run = _as_int(
-            _control(controls, "CalendarRun", index + 1),
-            default=index + 1,
+            _control(controls, "CalendarRun", position + 1),
+            default=position + 1,
         )
-        seed = resolve_seed(name, calendar_run, seed_base, seed_from_calendar_run)
+        seed = resolve_seed(
+            name, calendar_run, seed_base, seed_from_calendar_run, seed_offset
+        )
         replications = _replications(entry)
         replication_count = max(replication_count, replications)
         for replication in range(1, replications + 1):
@@ -475,7 +502,16 @@ def collect_experiment_rows(
                 response: read_response_value(client, scenario_path, response, replication)
                 for response in response_names
             }
-            rows.append(build_result_row(experiment_name, seed, calendar_run, controls, values))
+            rows.append(
+                build_result_row(
+                    experiment_name,
+                    seed,
+                    calendar_run,
+                    controls,
+                    values,
+                    scenario_label_override=name if label_from_scenario else None,
+                )
+            )
 
     return ExperimentExport(
         experiment=experiment_name,
@@ -508,7 +544,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--output", type=Path, required=True, help="输出宽表 CSV")
     parser.add_argument("--manifest", type=Path, required=True, help="输出 manifest JSON")
-    parser.add_argument("--mode", choices=("common", "independent"), default="common")
+    parser.add_argument("--mode", choices=("common", "independent", "extreme"), default="common")
     parser.add_argument(
         "--model",
         type=Path,
@@ -529,6 +565,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--limit-scenarios", type=int, default=None, help="每实验仅导出前 N 个场景")
     parser.add_argument(
+        "--scenario-prefix",
+        default=None,
+        help="只导出名称以此前缀开头的场景，例如极端值场景用 X",
+    )
+    parser.add_argument(
+        "--label-from-scenario",
+        action="store_true",
+        help="结果 scenario 使用场景名，而不是去掉 Revised_ 前缀的实验名",
+    )
+    parser.add_argument(
         "--seed-base",
         type=int,
         default=None,
@@ -539,7 +585,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--seed-from-run",
         dest="seed_from_calendar_run",
         action="store_true",
-        help="按 seed_base + (CalendarRun - 1) 重写 seed，而不是从场景名解析",
+        help=(
+            "按 RunID 重写 seed；common/independent 为 seed_base + (CalendarRun - 1)，"
+            "extreme 为 seed_base + CalendarRun"
+        ),
     )
     parser.add_argument("--operator", default=None, help="导出者（默认取系统用户名）")
     parser.add_argument("--timeout", type=float, default=120.0)
@@ -603,10 +652,21 @@ def export_results(
             limit_scenarios=args.limit_scenarios,
             seed_base=args.seed_base,
             seed_from_calendar_run=bool(args.seed_from_calendar_run),
+            label_from_scenario=bool(args.label_from_scenario),
+            scenario_prefix=args.scenario_prefix,
+            seed_offset=0 if args.mode == "extreme" else -1,
         )
         all_rows.extend(exported.rows)
-        scenario_grid.append(exported.scenario)
-        replication_counts[exported.scenario] = exported.replication_count
+        if args.label_from_scenario:
+            labels = list(dict.fromkeys(row["scenario"] for row in exported.rows))
+            scenario_grid.extend(labels)
+            for label in labels:
+                replication_counts[label] = sum(
+                    1 for row in exported.rows if row["scenario"] == label
+                )
+        else:
+            scenario_grid.append(exported.scenario)
+            replication_counts[exported.scenario] = exported.replication_count
 
     frame = pd.DataFrame(all_rows, columns=list(EXPECTED_RESULT_COLUMNS))
     output = Path(args.output)

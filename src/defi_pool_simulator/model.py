@@ -231,8 +231,14 @@ def run_once(
     scenario: Scenario,
     calendar: SeedInputs,
     params: SimulationParameters = DEFAULT_PARAMETERS,
+    *,
+    animate: bool = False,
 ) -> RunResult:
-    """用四个 salabim 组件跑完一个预生成日历，返回指标与 169 条快照。"""
+    """用四个 salabim 组件跑完一个预生成日历，返回指标与 169 条快照。
+
+    ``animate`` 只打开 salabim 的可视化窗口，不改变事件顺序、随机流或任何
+    数值结果；默认关闭，测试与批量运行不受影响。
+    """
     pool = LiquidityPool(
         reserve_a=params.initial_reserve_a,
         reserve_b=params.initial_reserve_b,
@@ -247,7 +253,7 @@ def run_once(
         recorder=recorder,
         external_price=params.initial_external_price,
     )
-    env = sim.Environment(trace=False, time_unit="hours")
+    env = sim.Environment(trace=False, time_unit="hours", animate=animate)
     TradeArrivals(env=env, calendar=calendar, state=state)
     LpAddArrivals(env=env, calendar=calendar, state=state)
     LpRemoveArrivals(env=env, calendar=calendar, state=state)

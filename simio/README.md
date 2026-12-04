@@ -6,13 +6,32 @@
 
 - **模型**：`model/DeFiPool_Revised_20261127.spfx`（Git LFS），对应 2026-11-27 修订版。
 - **Simio 版本**：**21.298.57236.0**。此前的文档记录的 20.290 / 20.290.53766.0 已过时。
-- **归档结果**：`results/revised/Simio逐次运行结果.csv`，**246 行 × 74 列**（7 个控制列 + 67 个响应指标）。
-  - 8 个正式方案（`Revised_S1` … `Revised_S8`）× 30 个共同日历 = 240 次；
-  - 关闭套利对照 `Revised_ArbOffS1`、`Revised_ArbOffS3` 各 3 次 = 6 次。
-- **逐格核对记录**：`validation/revised_alignment.json`，记录 246 × 67 = 16,482 个单元格与独立复算的逐格差异（0 mismatch），绑定结果 CSV 的 SHA256。它是 **provenance（历史核对）**，不是当前验收标准；当前验收标准是 `docs/modeling-spec.md` §8 的统计等价。
-- **哈希清单**：`SHA256SUMS` 覆盖本目录归档文件。
+- **共同日历 300 次**：`results/revised/common/Simio逐次运行结果.csv`（7 控制列 + 67 指标），
+  `manifest.json` 绑定 `calendar_mode=common`、日历集合 SHA256 与模型 SHA256。
+  8 个正式方案 × 30 日历 = 240，加 `Revised_ArbOffS1` / `Revised_ArbOffS3` 各 30 = 60。
+- **独立日历 300 次**：`results/revised/independent/Simio逐次运行结果.csv` + `manifest.json`
+  （`calendar_mode=independent`，种子 20281026–20281055，RunID 1–30）。
+- **极端值 16 个场景**：`results/revised/extreme/simio/`，X1–X10（含 X6a/X6b、X8base/X8mix、
+  X9a/X9b、X10 四组），`comparison.csv` 与 Python 侧逐指标对照 528/528 通过。
+- **分析产物**：`results/revised/analysis/`（全因子、ANOVA、独立 Welch、套利对照、跨实现效应）；
+  **对齐产物**：`results/revised/alignment/common/`（共同配对主门槛 480/480 等价）。
+- **逐格核对记录**：`validation/revised_alignment.json`，记录历史 246 × 67 单元格与独立复算的
+  逐格差异（0 mismatch），绑定结果 CSV 的 SHA256。它是 **provenance（历史核对）**，不是当前
+  验收标准；当前验收标准是 `docs/modeling-spec.md` §8 的统计等价。
+- **哈希清单**：`SHA256SUMS` 覆盖本目录归档文件；各结果目录另有 manifest 与 README。
 
-正式日历标签为 20261026–20261055（30 个），Simio `CalendarRun` 取 1–10、12–31；RunID 11 是历史边界日历，正式实验排除。`seed` 是日历标签，不是 Simio 随机数种子。
+正式日历标签为 20261026–20261055（30 个），Simio `CalendarRun` 取 1–10、12–31；RunID 11 是历史边界日历，正式实验排除。独立日历标签为 20281026–20281055，RunID 1–30。`seed` 是日历标签，不是 Simio 随机数种子。
+
+## 运行包与 live 模型状态
+
+- `run_pack/common/`、`run_pack/independent/`、`run_pack/extreme/`：四张输入表 CSV、
+  `SHA256SUMS` 与说明；重跑时按 `run_pack/RUNBOOK.md` 用 `set_table_data` 导入对应集合。
+- **三套日历不能混用**：共同集用于配对主门槛，独立集只用于非配对 Welch 复核，
+  极端集独立归档且不进入主实验均值 / 置信区间。
+- **live 模型内存状态**：T10b 跑极端值时，Simio 内存中的四张输入表已被替换为
+  `extreme/` 包，`Revised_S1` 增加了 16 个 X 场景；**未保存 `.spfx`**，磁盘模型
+  SHA256 `34bab7bf…` 未变。重新运行 common / independent 证据前，必须重新导入对应运行包。
+- 模型内嵌表与仓库 `inputs/*.csv` 的差异见下节；不要用仓库旧 CSV 重放正式日历。
 
 ## 内嵌输入表与仓库 CSV 的不一致（重要）
 
@@ -32,7 +51,12 @@
 | 路径 | 状态 | 内容 |
 | --- | --- | --- |
 | `model/DeFiPool_Revised_20261127.spfx` | **当前** | 修订版模型：S1–S8 + ArbOffS1/S3、每小时套利、固定份额对照、池级损益、67 项响应 |
-| `results/revised/Simio逐次运行结果.csv` | **当前** | 246 次修订版归档结果，7 控制列 + 67 指标 |
+| `results/revised/common/` | **当前** | 共同日历 300 次 + manifest（10 方案 × 30 日历） |
+| `results/revised/independent/` | **当前** | 独立日历 300 次 + manifest（10 方案 × 30 日历） |
+| `results/revised/extreme/` | **当前** | 极端值 X1–X10 的 Python / Simio 结果、检查与对照 |
+| `results/revised/analysis/` | **当前** | 全因子效应、ANOVA、独立 Welch、套利对照、跨实现效应 |
+| `results/revised/alignment/common/` | **当前** | 共同日历配对等价报告（480/480）与不变量检查 |
+| `results/revised/Simio逐次运行结果.csv` | 历史合并归档 | 246 次修订版归档结果（240 正式 + 6 ArbOff），保留追溯 |
 | `validation/revised_alignment.json` | **当前 provenance** | 修订版逐格核对记录与结果哈希；不作为验收标准 |
 | `inputs/TradeInputs.csv` 等 4 张 | 历史基准子集 | 旧 11-06 日历（20,237 / 853 / 604 / 1,859 行），与修订版内嵌表不同 |
 | `model/DeFiPool_Final_20261106.spfx` | 历史 | 旧已验证模型，对应 `validation/validation.json` |

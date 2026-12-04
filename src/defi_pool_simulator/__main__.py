@@ -120,6 +120,33 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("simio/results/revised/analysis"),
         help="分析产物输出目录",
     )
+
+    presentation = subparsers.add_parser(
+        "presentation",
+        help="构建 presentation 交付包：数据、表、图、动画、README、闭环表",
+    )
+    presentation.add_argument(
+        "--results-dir",
+        type=Path,
+        default=Path("simio/results/revised"),
+        help="归档结果根目录（默认 simio/results/revised）",
+    )
+    presentation.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("presentation"),
+        help="交付包输出目录",
+    )
+    presentation.add_argument(
+        "--skip-animation",
+        action="store_true",
+        help="跳过 GIF 与动画素材，便于快速测试",
+    )
+    presentation.add_argument(
+        "--skip-figures",
+        action="store_true",
+        help="只生成数据、表与文档，不运行画图脚本",
+    )
     return parser
 
 
@@ -218,6 +245,18 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(f"OFAT 效应行数：{len(result.sensitivity)}")
         print(f"套利关闭对照行数：{len(result.arb_control_effects)}")
         print(f"结果目录：{args.output_dir}")
+        return
+
+    if args.command == "presentation":
+        from .presentation import build_presentation_kit
+
+        build_presentation_kit(
+            args.results_dir,
+            args.out_dir,
+            skip_animation=args.skip_animation,
+            skip_figures=args.skip_figures,
+        )
+        print(f"交付包目录：{args.out_dir}")
         return
 
     if args.command != "run":  # pragma: no cover - argparse 已限制

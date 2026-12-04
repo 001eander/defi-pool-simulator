@@ -347,6 +347,24 @@ def test_welch_unpaired_accepts_common_calendar_reference_mean() -> None:
     assert row.delta == pytest.approx(20.0)
 
 
+def test_welch_unpaired_verdict_categories() -> None:
+    cases = {
+        "equivalent": _independent_frames(python_shift=0.5, noise=0.0),
+        "inconclusive_precision": _independent_frames(python_shift=0.5, noise=200.0),
+        "inconclusive_weak_bias": _independent_frames(python_shift=15.0, noise=35.0),
+        "differs": _independent_frames(python_shift=100.0, noise=2.0),
+    }
+    verdicts = {}
+    for name, (python, simio) in cases.items():
+        row = welch_unpaired(python, simio, "VolumeA").iloc[0]
+        verdicts[name] = str(row.verdict)
+
+    assert verdicts["equivalent"] == "equivalent"
+    assert verdicts["inconclusive_precision"] == "inconclusive"
+    assert verdicts["inconclusive_weak_bias"] == "inconclusive"
+    assert verdicts["differs"] == "differs"
+
+
 def test_welch_unpaired_equivalence_decision() -> None:
     python, simio = _independent_frames(python_shift=-10.0, noise=2.0)
     outside = welch_unpaired(python, simio, "VolumeA").iloc[0]
@@ -558,6 +576,7 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
     assert len(result.arb_control_effects) == 10
     assert len(result.cross_implementation_effects) == 8 * 60
     assert set(result.independent_welch["bh_reject"].unique()) <= {True, False}
+    assert set(result.independent_welch["verdict"].unique()) == {"equivalent"}
 
     summary = json.loads((output_dir / "summary.json").read_text(encoding="utf-8"))
     assert summary["factorial_effects"]["rows"] == 480
@@ -567,6 +586,11 @@ def test_analyze_all_writes_expected_files_and_rows(tmp_path: Path) -> None:
     assert summary["independent_welch"]["equivalent_ratio"] == pytest.approx(1.0)
     assert len(summary["independent_welch"]["equivalent_metrics"]) == 60
     assert summary["independent_welch"]["non_equivalent_metrics"] == []
+    assert summary["independent_welch"]["verdict_counts"] == {
+        "equivalent": 480,
+        "inconclusive": 0,
+        "differs": 0,
+    }
     assert summary["cross_implementation"]["rows"] == 480
     assert summary["factorial_source"] == "python_common"
 

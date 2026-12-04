@@ -1,6 +1,6 @@
 {
   "spec_version": "1.0.0",
-  "generated_at": "2026-12-03T23:59:12.146271+00:00",
+  "generated_at": "2026-12-04T00:04:02.213801+00:00",
   "factorial_source": "python_common",
   "inputs": {
     "common_python": "simio/results/revised/python/common/Python逐次运行结果.csv",
@@ -1087,6 +1087,11 @@
     ],
     "point_within_delta_count": 197,
     "non_equivalent_point_within_delta": 115,
+    "verdict_counts": {
+      "equivalent": 82,
+      "inconclusive": 398,
+      "differs": 0
+    },
     "bh_q": 0.05,
     "bh_reject_count": 80
   },

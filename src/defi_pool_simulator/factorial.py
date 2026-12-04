@@ -561,6 +561,7 @@ _WELCH_COLUMNS: tuple[str, ...] = (
     "delta",
     "tost_p",
     "equivalent",
+    "verdict",
     "bh_adjusted_p",
     "bh_reject",
 )
@@ -637,6 +638,14 @@ def welch_unpaired(
             equivalent = bool(
                 ci95_low >= -delta and ci95_high <= delta and tost_p <= ALPHA
             )
+        if equivalent:
+            verdict = "equivalent"
+        elif se <= 0.0 or (
+            abs(mean_diff) > delta and abs(mean_diff) / se > 3.0
+        ):
+            verdict = "differs"
+        else:
+            verdict = "inconclusive"
         rows.append(
             {
                 "scenario": scenario,
@@ -655,6 +664,7 @@ def welch_unpaired(
                 "delta": delta,
                 "tost_p": tost_p,
                 "equivalent": equivalent,
+                "verdict": verdict,
                 "bh_adjusted_p": float("nan"),
                 "bh_reject": False,
             }
@@ -1046,6 +1056,10 @@ def analyze_all(
                 & (welch["mean_diff"].abs() <= welch["delta"])
             ).sum()
         )
+        verdict_counts = {
+            verdict: int((welch["verdict"] == verdict).sum())
+            for verdict in ("equivalent", "inconclusive", "differs")
+        }
         metric_stats = welch.groupby("metric")["equivalent"].agg(["sum", "count"])
         welch_equivalent_metrics = sorted(
             str(metric)
@@ -1062,6 +1076,7 @@ def analyze_all(
         welch_non_equivalent_metrics = []
         point_within_delta = 0
         non_equivalent_point_within_delta = 0
+        verdict_counts = {"equivalent": 0, "inconclusive": 0, "differs": 0}
 
     summary: dict[str, object] = {
         "spec_version": contract.SPEC_VERSION,
@@ -1111,6 +1126,7 @@ def analyze_all(
             "non_equivalent_metrics": welch_non_equivalent_metrics,
             "point_within_delta_count": point_within_delta,
             "non_equivalent_point_within_delta": non_equivalent_point_within_delta,
+            "verdict_counts": verdict_counts,
             "bh_q": 0.05,
             "bh_reject_count": int(welch["bh_reject"].sum()) if not welch.empty else 0,
         },
@@ -1246,6 +1262,11 @@ def _render_readme(
             f"- 点估计落在 δ 内：{independent['point_within_delta_count']} / "
             f"{independent['family_size']}；其中 "
             f"{independent['non_equivalent_point_within_delta']} 个因 95% 区间过宽未判等价。",
+            f"- 可解释判定：equivalent {independent['verdict_counts']['equivalent']}，"
+            f"inconclusive {independent['verdict_counts']['inconclusive']}，"
+            f"differs {independent['verdict_counts']['differs']}。",
+            "- n=30 非配对检验对 1% δ 的功效限制；共同日历配对主门槛仍 480/480 等价，"
+            "跨实现效应 480/480 等价。",
             "",
             "按指标汇总的未等价情况（passed / total）：",
             "",

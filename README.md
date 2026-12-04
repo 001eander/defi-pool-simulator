@@ -30,13 +30,29 @@ uv run ruff check .        # 静态检查
 
 课程当前证据基线是修订版 Simio 模型 `DeFiPool_Revised_20261127.spfx`（Simio **21.298.57236.0**）：
 
-- 8 个正式方案（S1–S8）× 30 份输入日历 = 240 次，加 `ArbOffS1` / `ArbOffS3` 各 3 次，共 **246 次**归档运行；
-- 每次运行 **67 项响应**，列名与 Python 结果一致；
-- 归档：`simio/results/revised/Simio逐次运行结果.csv`；
+- **共同日历 300 次**：8 个正式方案（S1–S8）× 30 份共同日历 = 240 次，加 `ArbOffS1` / `ArbOffS3` 各 30 次 = 60 次；Python 与 Simio 各一套，归档在 `simio/results/revised/common/` 与 `simio/results/revised/python/common/`；
+- **独立日历 300 次**：Python 独立日历 30 份 + Simio 独立日历 30 份，各 10 个方案 × 30 日历；归档在 `simio/results/revised/independent/` 与 `simio/results/revised/python/independent/`；
+- **极端值 16 个场景**：X1–X10（含 X6a/X6b、X8base/X8mix、X9a/X9b、X10 四组）在 Python 与 Simio 两侧独立运行，归档在 `simio/results/revised/extreme/`；
+- 每次正式运行 **67 项响应**，列名与 Python 结果一致；每次 Python 运行另输出 **169 条小时快照**；
+- **验收结论**：共同日历配对主门槛 **480/480 等价**；跨实现效应 **480/480 等价**；独立日历非配对 Welch 复核 **82 等价 / 398 不确定 / 0 不同**（n=30 对 1% δ 的功效限制，无系统性差异证据）；极端值 Python **87/87**、Simio **232/232**、双实现对照 **528/528** 通过；
+- 分析产物：`simio/results/revised/analysis/`（全因子效应、ANOVA、独立 Welch、套利对照、跨实现效应）；
+- 对齐产物：`simio/results/revised/alignment/common/`；
 - 模型：`simio/model/DeFiPool_Revised_20261127.spfx`（Git LFS）；
 - 逐格核对记录：`simio/validation/revised_alignment.json`（历史 provenance，不作为当前验收标准）。
 
-修订版模型内嵌输入表；仓库 `simio/inputs/*.csv` **只覆盖旧基准子集**，不是修订版的运行输入。正式验收会扩展到 10 个方案的 30 份共同日历，并另跑 30 份独立日历。
+修订版模型内嵌输入表；仓库 `simio/inputs/*.csv` **只覆盖旧基准子集**，不是修订版的运行输入。重跑共同 / 独立 / 极端证据时按 `simio/run_pack/RUNBOOK.md` 导入对应运行包，三套日历不能混用。
+
+## Presentation 交付包
+
+面向 slides 同学的图表、指标表、动画与讲法在 [`presentation/`](presentation/)：
+
+- `presentation/figures/`：10 张中文 PNG（架构、价格路径、入池 vs 持币、费率 / 波动 / 大单效应、交互、等价检验、极端值矩阵、损益分解）；
+- `presentation/tables/`：`key_metrics.csv`、`factorial_effects.csv`、`anova_key.csv`、`independent_welch_summary.csv`、`extreme_checks.csv`、`teacher_feedback_closure.csv`；
+- `presentation/data/`：画图所需最小数据，脚本不重新跑仿真；
+- `presentation/scripts/`：每图一个带 PEP 723 metadata 的独立脚本，可 `uv run --script` 改标签 / 颜色 / 子集；
+- `presentation/animations/`：`pool_trajectory.gif`、`salabim_walkthrough.py`、`simio_3d_material_list.md`；
+- `presentation/README.md`：建议 slide 顺序、每图讲法、复现命令与已知限制；
+- `presentation/teacher_feedback_closure.md`：教师五条反馈逐条闭环表。
 
 ## 两种实现
 
@@ -62,17 +78,45 @@ uv run ruff check .        # 静态检查
 | `validation.py` | 统计等价：配对/非配对 Welch、δ 分档、BH-FDR、Bonferroni、极端值、参数灵敏度 |
 | `factorial.py` | 2×2×2 主效应、交互、效应量与经典 ANOVA |
 | `presentation.py` | presentation kit：图、表、动画、README、闭环表 |
-| `__main__.py` | CLI：`run / validate / factorial / extreme / presentation` |
+| `__main__.py` | CLI：`run / validate / analyze / extreme / sensitivity / presentation` |
 
 ## 运行与测试
 
 ```bash
-# 运行正式方案网格（示意；具体参数以建模规范为准）
-uv run python -m defi_pool_simulator run --calendars common --output-dir results/run
+# Python 共同 / 独立日历证据运行（一次性命令，默认测试不跑 300 次）
+uv run python -m defi_pool_simulator run --calendar common --scenarios all \
+  --output-dir simio/results/revised/python/common
+uv run python -m defi_pool_simulator run --calendar python_independent --scenarios all \
+  --output-dir simio/results/revised/python/independent
 
-# 统计等价与全因子分析（读取归档结果文件）
-uv run python -m defi_pool_simulator validate --archive simio/results/revised/Simio逐次运行结果.csv
-uv run python -m defi_pool_simulator factorial --results results/run
+# Simio 侧按 simio/run_pack/RUNBOOK.md 导入四张表并导出宽表 + manifest
+
+# 统计等价（共同日历配对主门槛）
+uv run python -m defi_pool_simulator validate \
+  --python simio/results/revised/python/common/Python逐次运行结果.csv \
+  --simio simio/results/revised/common/Simio逐次运行结果.csv \
+  --manifest simio/results/revised/common/manifest.json \
+  --calendar-dir simio/run_pack/common \
+  --output-dir simio/results/revised/alignment/common
+
+# 全因子效应、经典 ANOVA、独立 Welch 与跨实现效应
+uv run python -m defi_pool_simulator analyze \
+  --common-python simio/results/revised/python/common/Python逐次运行结果.csv \
+  --common-simio simio/results/revised/common/Simio逐次运行结果.csv \
+  --independent-python simio/results/revised/python/independent/Python逐次运行结果.csv \
+  --independent-simio simio/results/revised/independent/Simio逐次运行结果.csv \
+  --output-dir simio/results/revised/analysis
+
+# 极端值与参数灵敏度
+uv run python -m defi_pool_simulator extreme --output-dir simio/results/revised/extreme/python
+uv run python -m defi_pool_simulator sensitivity --output-dir simio/results/revised/extreme/sensitivity
+
+# 构建 presentation（--skip-animation 可跳过 GIF，快速测试）
+uv run python -m defi_pool_simulator presentation --out-dir presentation --skip-animation
+
+# 单张图独立运行
+uv run --script presentation/scripts/plot_02_price_paths.py \
+  --data-dir presentation/data --out /tmp/fig02.png --scenarios S1,S3
 
 # 快速测试与静态检查
 uv run pytest -m "not alignment"
